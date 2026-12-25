@@ -1,0 +1,167 @@
+{"title": "Accueil", "size": [1440, 1580], "props": {"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "guest": {"editor": "boolean", "default": false}, "first": {"editor": "boolean", "default": false}, "later": {"editor": "boolean", "default": false}, "creating": {"editor": "boolean", "default": false}, "open": {"editor": null}, "shell": {"editor": null}, "go": {"editor": null}, "onTheme": {"editor": null}, "onLang": {"editor": null}, "read": {"editor": null}, "onRead": {"editor": null}, "saved": {"editor": null}}}
+---
+<div class="{{ rootClass }}" data-lang="{{ lang }}">
+<sc-if value="{{ creating }}" hint-placeholder-val="{{ false }}"><button class="scrim" aria-label="{{ a.close }}" onClick="{{ toggleCreate }}"></button></sc-if>
+<div class="scroll">
+  <dc-import name="Navbar" nested="{{ true }}" theme="{{ theme }}" lang="{{ lang }}" guest="{{ guest }}" open="{{ navOpen }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ onRead }}" hint-size="100%,68px"></dc-import>
+  <main class="wrap">
+    <sc-if value="{{ member }}" hint-placeholder-val="{{ true }}">
+      <div class="page-head">
+        <div>
+          <h1>[[t:Ma journée|My day]]</h1>
+          <p class="muted">[[t:Jeudi 24 décembre|Thursday, December 24]]</p>
+        </div>
+        <div class="nav-pop create">
+          <button class="btn btn-primary" aria-haspopup="menu" aria-expanded="{{ creating }}" onClick="{{ toggleCreate }}">[[i:plus]][[t:Créer|Create]]</button>
+          <sc-if value="{{ creating }}" hint-placeholder-val="{{ false }}">
+            <div class="pop" role="menu">
+              <button class="menu-item" role="menuitem" onClick="{{ goAddMeal }}">[[i:utensils]][[t:Un repas|A meal]]</button>
+              <button class="menu-item" role="menuitem" onClick="{{ goAddDay }}">[[i:days]][[t:Une journée|A day]]</button>
+              <button class="menu-item" role="menuitem" onClick="{{ goAdd }}">[[i:pill]][[t:Un complément|A supplement]]</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div class="home-grid">
+        <section class="{{ mainClass }}" aria-label="{{ a.day }}">
+          <sc-if value="{{ day }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ several }}" hint-placeholder-val="{{ true }}">
+              <div class="pick-day"><div class="segmented" role="group" aria-label="{{ a.pick }}"><sc-for list="{{ days }}" as="d" hint-placeholder-count="3"><button class="{{ d.className }}" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.name }}</button></sc-for></div><button class="link-btn" onClick="{{ goEdit }}">[[i:pencil]][[t:Modifier|Edit]]</button></div>
+            </sc-if>
+            <div class="hours big" aria-hidden="true">[[inc:hours day]]</div>
+            [[inc:scale scale]]
+            <div class="slots">
+              <sc-for list="{{ day.slots }}" as="m" hint-placeholder-count="5">
+                <button class="slot" onClick="{{ m.view }}">
+                  <span class="slot-time">{{ m.time }}</span>
+                  <span class="slot-name"><span class="slot-title"><b>{{ m.name }}</b><sc-if value="{{ m.next }}" hint-placeholder-val="{{ false }}"><span class="chip">[[t:Prochain|Next]]</span></sc-if></span><span class="muted">{{ m.sub }}</span></span>
+                  <span class="takes"><sc-for list="{{ m.takes }}" as="t" hint-placeholder-count="1"><span class="take">[[inc:mini t]]<span><b>{{ t.name }}</b><span class="muted">{{ t.q }}</span></span></span></sc-for><sc-if value="{{ m.length }}" hint-placeholder-val="{{ false }}"><span class="take"><span class="mini">[[i:dumbbell]]</span><span><b>[[t:Entraînement|Training]]</b><span class="muted">{{ m.length }}</span></span></span></sc-if></span>
+                  <span class="slot-kcal">{{ m.kcalText }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noDay }}" hint-placeholder-val="{{ false }}">
+            <div class="blank">
+              <div style="width: 100%"><div class="hours big" aria-hidden="true">[[inc:hours empty]]</div>[[inc:scale scale]]</div>
+              <div>
+                <h2>[[t:Compose ta première journée|Put your first day together]]</h2>
+                <p class="muted">[[t:Crée tes repas, puis place-les dans une journée avec leur heure. Tu verras ici quoi manger et quoi prendre.|Create your meals, then place them in a day with a time. You will see here what to eat and what to take.]]</p>
+              </div>
+              <div class="buy"><button class="btn btn-primary" onClick="{{ goAddMeal }}">[[i:plus]][[t:Créer un repas|Create a meal]]</button></div>
+            </div>
+          </sc-if>
+        </section>
+        <div class="home-side">
+          <sc-if value="{{ day }}" hint-placeholder-val="{{ true }}">
+            <section class="box">
+              <h3>[[t:Total de la journée|Total for the day]]</h3>
+              <p class="total"><b>{{ day.kcal }}</b></p>
+              [[inc:split day]]
+              <div class="macros list"><sc-for list="{{ day.macros }}" as="x" hint-placeholder-count="4"><span class="macro"><span><i class="{{ x.className }}"></i>{{ x.label }}</span><b>{{ x.value }}</b></span></sc-for></div>
+            </section>
+          </sc-if>
+          <sc-if value="{{ hasBuys }}" hint-placeholder-val="{{ true }}">
+            <section class="box">
+              <h3>[[t:À racheter|Running out]]</h3>
+              <div class="buys"><sc-for list="{{ buys }}" as="b" hint-placeholder-count="2"><button onClick="{{ b.view }}">[[inc:mini b]]<span>{{ b.name }}</span><span class="{{ b.className }}">{{ b.when }}</span></button></sc-for></div>
+            </section>
+          </sc-if>
+          <sc-if value="{{ later }}" hint-placeholder-val="{{ false }}">
+            <section class="box">
+              <h3>[[t:Santé|Health]]</h3>
+              <div class="facts-line"><span class="muted">[[t:Poids|Weight]]</span><b>[[t:63,4 kg|63.4 kg]]</b></div>
+              <div class="facts-line"><span class="muted">[[t:Sommeil|Sleep]]</span><b>7 h 20</b></div>
+            </section>
+          </sc-if>
+        </div>
+      </div>
+      <section class="section">
+        <div class="section-head"><h2>[[t:Dernières journées des membres|Latest days from members]]</h2></div>
+        <div class="supps shared"><sc-for list="{{ shared }}" as="j" hint-placeholder-count="3"><button class="eat" onClick="{{ j.view }}"><span class="by"><sc-if value="{{ j.photo }}" hint-placeholder-val="{{ true }}"><img class="avatar" src="{{ j.photo }}" alt=""></sc-if><span><b>{{ j.who }}</b>, {{ j.ago }}</span></span>[[inc:day-card j]]</button></sc-for></div>
+      </section>
+    </sc-if>
+    <sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}">
+      <div class="page-head"><div><h1>[[t:Dernières journées|Latest days]]</h1><p class="muted">[[t:Ce que les membres mangent, et les compléments qu'ils prennent avec.|What members eat, and the supplements they take with it.]]</p></div></div>
+      <div class="supps shared"><sc-for list="{{ shared }}" as="j" hint-placeholder-count="3"><button class="eat" onClick="{{ j.view }}"><span class="by"><sc-if value="{{ j.photo }}" hint-placeholder-val="{{ true }}"><img class="avatar" src="{{ j.photo }}" alt=""></sc-if><span><b>{{ j.who }}</b>, {{ j.ago }}</span></span>[[inc:day-card j]]</button></sc-for></div>
+    </sc-if>
+    <section class="section">
+      <div class="section-head"><h2>[[t:Membres|Members]]<span class="count">12</span></h2></div>
+      <div class="members">
+        <sc-for list="{{ members }}" as="m" hint-placeholder-count="12">
+          <button class="member" onClick="{{ m.view }}">
+            <sc-if value="{{ m.photo }}" hint-placeholder-val="{{ true }}"><img class="avatar" src="{{ m.photo }}" alt=""></sc-if>
+            <sc-if value="{{ m.initials }}" hint-placeholder-val="{{ false }}"><span class="avatar" aria-hidden="true">{{ m.initials }}</span></sc-if>
+            <span class="member-info">
+              <span class="member-name"><span>{{ m.username }}</span><sc-if value="{{ m.me }}" hint-placeholder-val="{{ false }}"><span class="chip">[[t:Toi|You]]</span></sc-if></span>
+              <span class="counts">
+                <span>[[i:pill]]{{ m.supps }}<span class="sr">[[t:compléments|supplements]]</span></span>
+                <sc-if value="{{ m.meals }}" hint-placeholder-val="{{ false }}"><span>[[i:utensils]]{{ m.meals }}<span class="sr">[[t:repas|meals]]</span></span></sc-if>
+                <sc-if value="{{ m.days }}" hint-placeholder-val="{{ false }}"><span>[[i:days]]{{ m.days }}<span class="sr">[[t:journées|days]]</span></span></sc-if>
+              </span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, lang: null, day: null, creating: null };
+  }
+  /*PARTAGE*/
+  renderVals() {
+    const p = this.props, s = this.state;
+    const yes = (v) => v === true || v === 'true';
+    const theme = s.theme ?? p.theme ?? 'light';
+    const lang = s.lang ?? p.lang ?? 'fr', fr = lang === 'fr';
+    const guest = yes(p.guest), first = yes(p.first), later = yes(p.later);
+    const creating = s.creating ?? yes(p.creating);
+    const go = (where, who) => { if (p.go) p.go(where, who); };
+    const pick = (where) => () => { this.setState({ creating: false }); go(where); };
+    const w = this.world(p.saved), people = this.people();
+    const mine = first ? [] : this.daysOf(w, 'camille').map((d) => this.dayView(d, w, fr));
+    const day = mine.find((d) => d.id === s.day) ?? mine[0] ?? null;
+    if (day) {
+      // It is 14:30 on the mockups.
+      const next = day.slots.find((m) => m.at >= '14:30');
+      if (later) {
+        // Not in v0.2.0: shows that a day can hold other things than meals.
+        day.slots = [...day.slots, { at: '18:00', time: this.time('18:00', fr), name: fr ? 'Séance haut du corps' : 'Upper body session', sub: fr ? 'Développé couché, tractions, rowing' : 'Bench press, pull-ups, rows', takes: [], length: '55\u00a0min' }].sort((a, b) => (a.at < b.at ? -1 : 1));
+        day.hours = day.hours.map((h, k) => (k === 18 ? { className: 'cap soft', parts: [0] } : h));
+      }
+      day.slots = day.slots.map((m) => ({ ...m, next: m === next, kcalText: m.some ? m.kcal : '', view: () => m.id && go(`meal:${m.id}`) }));
+    }
+    const buys = this.suppsOf(p.saved, 'camille').map((id) => ({ ...w.supps[id], restocks: (p.saved?.restocks ?? {})[id] ?? w.supps[id].restocks })).map((x) => ({ ...x, ...this.estimate(x) })).filter((x) => x.left != null && x.left <= 7).sort((a, b) => a.left - b.left).map((x) => ({
+      name: x.name, img: x.img, noImg: !x.img, className: x.left <= 0 ? 'tag out' : 'tag low', view: () => go(`stock:${x.id}`),
+      when: x.left <= 0 ? (fr ? 'Épuisé' : 'Out of stock') : fr ? `Fin dans ${x.left} jour${x.left > 1 ? 's' : ''}` : `Ends in ${x.left} day${x.left > 1 ? 's' : ''}`,
+    }));
+    const count = (kind, who) => (who === 'camille' && first ? 0 : Object.values(w[kind]).filter((x) => x.owner === who).length);
+    return {
+      theme, lang, guest, member: !guest, first, later, creating, go, read: p.read, onRead: p.onRead,
+      navOpen: p.open ?? 'none',
+      rootClass: ['app', theme === 'dark' && 'dark', yes(p.shell) && 'shell'].filter(Boolean).join(' '),
+      setTheme: (v) => (p.onTheme ? p.onTheme(v) : this.setState({ theme: v })),
+      setLang: (v) => (p.onLang ? p.onLang(v) : this.setState({ lang: v })),
+      toggleCreate: () => this.setState({ creating: !creating }),
+      goAdd: pick('add'), goAddMeal: pick('add-meal'), goAddDay: pick('add-day'),
+      day, noDay: !day, several: mine.length > 1, empty: { hours: this.hours([]) },
+      days: mine.map((d) => ({ name: d.name, on: d === day, className: d === day ? 'on' : '', pick: () => this.setState({ day: d.id }) })),
+      scale: fr ? ['0 h', '6 h', '12 h', '18 h'] : ['12 AM', '6 AM', '12 PM', '6 PM'],
+      buys, hasBuys: buys.length > 0, mainClass: day || buys.length || later ? 'box home-main' : 'box home-main wide', goEdit: () => go(`edit-day:${day.id}`),
+      shared: [['vege', 'nadia', 'hier', 'yesterday'], ['muscu', 'theo', 'il y a 3 j', '3 days ago'], ['course', 'sarah', 'il y a 5 j', '5 days ago']].map(([id, who, ago, agoEn]) => ({
+        ...this.dayView(w.days[id], w, fr), who: people[who][0], photo: people[who][1], ago: fr ? ago : agoEn, view: () => go(`day:${id}`, who),
+      })),
+      members: Object.entries(people).map(([id, [username, photo]]) => ({
+        username, photo, initials: photo ? '' : username.slice(0, 1), me: !guest && id === 'camille',
+        supps: this.suppsOf(p.saved, id).length, meals: count('meals', id), days: count('days', id),
+        view: () => go(!guest && id === 'camille' ? 'mine' : 'public', id),
+      })),
+      a: fr ? { close: 'Fermer', day: 'Ma journée', pick: 'Choisir une journée' } : { close: 'Close', day: 'My day', pick: 'Pick a day' },
+    };
+  }
+}

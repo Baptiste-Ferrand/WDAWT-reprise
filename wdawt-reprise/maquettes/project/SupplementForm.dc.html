@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ajouter un complément</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wdawt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog full" role="dialog" aria-modal="true" aria-label="{{ a.title }}" style="max-width: 720px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dialog-head">
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><h2><span lang="fr">Ajouter un complément</span><span lang="en">Add a supplement</span></h2></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><h2><span lang="fr">Modifier le complément</span><span lang="en">Edit the supplement</span></h2></sc-if>
+    </div>
+    <div class="dialog-body">
+      <div class="form-top">
+        <sc-if value="{{ photo }}" hint-placeholder-val="{{ false }}"><div class="drop with-photo"><img src="{{ photo }}" alt=""><button class="photo-chip" aria-label="{{ a.photo }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a2 2 0 0 1 1.76 1.05l.49.9A2 2 0 0 0 18 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 0 1.76-1.05l.49-.9A2 2 0 0 1 10 4z"/><circle cx="12" cy="13" r="3"/></svg><span lang="fr">Changer</span><span lang="en">Change</span></button><button class="photo-chip" title="{{ a.unphoto }}" aria-label="{{ a.unphoto }}" onClick="{{ dropPhoto }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button></div></sc-if>
+        <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}"><button class="drop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6M19 2v6M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/><circle cx="9" cy="9" r="2"/></svg><span><span lang="fr">Ajouter une photo</span><span lang="en">Add a photo</span><span class="hint" style="display: block"><span lang="fr">JPEG, PNG ou WebP, 5 Mo max</span><span lang="en">JPEG, PNG or WebP, 5 MB max</span></span></span></button></sc-if>
+        <div class="stack">
+          <div class="field"><label class="label" for="f-name"><span lang="fr">Nom</span><span lang="en">Name</span></label><input class="{{ nameClass }}" id="f-name" maxlength="100" value="{{ f.name }}" onChange="{{ set.name }}"><sc-if value="{{ nameMissing }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Il faut un nom.</span><span lang="en">Give it a name.</span></p></sc-if></div>
+          <div class="field"><label class="label" for="f-strength"><span lang="fr">Dosage</span><span lang="en">Strength</span> <span class="muted"><span lang="fr">(facultatif)</span><span lang="en">(optional)</span></span></label><input class="input" id="f-strength" maxlength="100" value="{{ f.strength }}" placeholder="{{ a.strength }}" onChange="{{ set.strength }}"></div>
+        </div>
+      </div>
+      <div class="intake">
+        <div class="intake-grid">
+          <div class="field"><label class="label" for="f-amount"><span lang="fr">Quantité</span><span lang="en">Amount</span></label><input class="input" id="f-amount" inputmode="decimal" value="{{ f.amount }}" onChange="{{ set.amount }}"></div>
+          <div class="field"><label class="label" for="f-unit"><span lang="fr">Unité</span><span lang="en">Unit</span></label><span class="input-wrap"><select class="input" id="f-unit" value="{{ f.unit }}" disabled="{{ locked }}" onChange="{{ set.unit }}"><option value="capsule">{{ u.capsule }}</option><option value="tablet">{{ u.tablet }}</option><option value="gram">{{ u.gram }}</option><option value="milliliter">{{ u.milliliter }}</option><option value="scoop">{{ u.scoop }}</option><option value="drop">{{ u.drop }}</option><option value="sachet">{{ u.sachet }}</option></select><span class="suffix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span></div>
+          <div class="field"><span class="label"><span lang="fr">Fois par jour</span><span lang="en">Times a day</span></span><div class="stepper"><button aria-label="{{ a.less }}" onClick="{{ less }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><output>{{ f.intakes }}</output><button aria-label="{{ a.more }}" onClick="{{ more }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+        </div>
+        <div class="field">
+          <span class="label"><span lang="fr">Jours par semaine</span><span lang="en">Days a week</span></span>
+          <div class="days" role="group" aria-label="{{ a.days }}"><sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button class="{{ d.className }}" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.n }}</button></sc-for></div>
+        </div>
+        <div class="recap">
+          <span class="rack big" aria-hidden="true"><sc-for list="{{ week }}" as="d" hint-placeholder-count="7"><span class="{{ d.className }}"><sc-for list="{{ d.parts }}" as="q" hint-placeholder-count="1"><i></i></sc-for></span></sc-for></span>
+          <div><b>{{ amountText }}</b><span class="muted">{{ fullText }}</span></div>
+        </div>
+        <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><p class="hint"><span lang="fr">La nouvelle dose compte à partir d'aujourd'hui.</span><span lang="en">The new dose starts today.</span> <sc-if value="{{ locked }}" hint-placeholder-val="{{ true }}"><span lang="fr">L'unité est bloquée, car tes achats et tes repas sont comptés dedans.</span><span lang="en">The unit is locked because your purchases and your meals are counted in it.</span></sc-if></p></sc-if>
+      </div>
+      <sc-if value="{{ nutOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="group">
+          <span class="label"><span>{{ nutLabel }}</span> <span class="muted"><span lang="fr">(facultatif)</span><span lang="en">(optional)</span></span></span>
+          <div class="values"><div class="field"><label class="label" for="f-kcal">Calories</label><span class="input-wrap kcal"><input class="{{ nutClass }}" id="f-kcal" inputmode="decimal" value="{{ f.kcal }}" onChange="{{ set.kcal }}"><span class="suffix">kcal</span></span></div><div class="field"><label class="label" for="f-carb"><span lang="fr">Glucides</span><span lang="en">Carbs</span></label><span class="input-wrap"><input class="{{ nutClass }}" id="f-carb" inputmode="decimal" value="{{ f.carb }}" onChange="{{ set.carb }}"><span class="suffix">g</span></span></div><div class="field"><label class="label" for="f-prot"><span lang="fr">Protéines</span><span lang="en">Protein</span></label><span class="input-wrap"><input class="{{ nutClass }}" id="f-prot" inputmode="decimal" value="{{ f.prot }}" onChange="{{ set.prot }}"><span class="suffix">g</span></span></div><div class="field"><label class="label" for="f-fib"><span lang="fr">Fibres</span><span lang="en">Fibre</span></label><span class="input-wrap"><input class="{{ nutClass }}" id="f-fib" inputmode="decimal" value="{{ f.fib }}" onChange="{{ set.fib }}"><span class="suffix">g</span></span></div><div class="field"><label class="label" for="f-fat"><span lang="fr">Lipides</span><span lang="en">Fat</span></label><span class="input-wrap"><input class="{{ nutClass }}" id="f-fat" inputmode="decimal" value="{{ f.fat }}" onChange="{{ set.fat }}"><span class="suffix">g</span></span></div></div>
+          <sc-if value="{{ nutFine }}" hint-placeholder-val="{{ true }}"><p class="hint"><span lang="fr">Elles comptent dans le total de tes repas.</span><span lang="en">They count in the total of your meals.</span></p></sc-if>
+          <sc-if value="{{ nutHalf }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Remplis les calories, les glucides, les protéines et les lipides, ou vide tout.</span><span lang="en">Fill in calories, carbs, protein and fat, or empty them all.</span></p></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ nutClosed }}" hint-placeholder-val="{{ true }}">
+        <div class="add-nut"><button class="link-btn" onClick="{{ openNut }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span lang="fr">Ajouter les valeurs nutritionnelles</span><span lang="en">Add the nutrition</span></button><p class="hint"><span lang="fr">Pour une whey ou un gainer : elles comptent dans tes repas.</span><span lang="en">For a whey or a gainer: they count in your meals.</span></p></div>
+      </sc-if>
+      <div class="field"><label class="label" for="f-timing"><span lang="fr">Moment de la prise</span><span lang="en">When you take it</span> <span class="muted"><span lang="fr">(facultatif)</span><span lang="en">(optional)</span></span></label><input class="input" id="f-timing" maxlength="200" value="{{ f.timing }}" placeholder="{{ a.timing }}" onChange="{{ set.timing }}"></div>
+      <div class="two">
+        <div class="field"><label class="label" for="f-url"><span lang="fr">Lien d'achat</span><span lang="en">Where to buy</span> <span class="muted"><span lang="fr">(facultatif)</span><span lang="en">(optional)</span></span></label><input class="input" id="f-url" type="url" value="{{ f.url }}" placeholder="https://" onChange="{{ set.url }}"></div>
+        <div class="field"><label class="label" for="f-code"><span lang="fr">Code d'affiliation</span><span lang="en">Affiliate code</span> <span class="muted"><span lang="fr">(facultatif)</span><span lang="en">(optional)</span></span></label><input class="input" id="f-code" maxlength="100" value="{{ f.code }}" onChange="{{ set.code }}"></div>
+      </div>
+      <div class="field"><label class="label" for="f-text">Description <span class="muted"><span lang="fr">(facultatif)</span><span lang="en">(optional)</span></span></label><textarea class="input" id="f-text" maxlength="2000" rows="3" value="{{ f.text }}" onChange="{{ set.text }}"></textarea></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" onClick="{{ onClose }}"><span lang="fr">Annuler</span><span lang="en">Cancel</span></button>
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ onSave }}"><span lang="fr">Ajouter le complément</span><span lang="en">Add the supplement</span></button></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{ onSave }}"><span lang="fr">Enregistrer</span><span lang="en">Save</span></button></sc-if>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"editing": {"editor": "boolean", "default": false}, "item": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onSave": {"editor": null}, "$preview": {"width": 1440, "height": 960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const editing = props.editing === true || props.editing === 'true';
+    const it = props.item;
+    this.state = editing && it
+      ? { name: it.name, strength: it.strength ?? '', amount: String(it.amount).replace('.', ','), unit: it.unit, intakes: it.intakes, days: it.days, timing: it.timing ?? '', url: it.shop ? `https://${it.shop}/` : '', code: it.code ?? '', text: it.description ?? '', ...this.nutrition(it.nut) }
+      : { name: 'Probiotiques', strength: '', amount: '1', unit: 'capsule', intakes: 2, days: 5, timing: '', url: '', code: '', text: '', ...this.nutrition() };
+  }
+  nutrition(nut) { const text = (n) => (n == null ? '' : String(n).replace('.', ',')); return Object.fromEntries(['kcal', 'carb', 'prot', 'fib', 'fat'].map((k) => [k, text(nut && nut[k])])); }
+  renderVals() {
+    const p = this.props, f = this.state;
+    const alone = !p.nested;
+    const editing = p.editing === true || p.editing === 'true';
+    const fr = (p.lang ?? 'fr') === 'fr';
+    const names = {
+      capsule: ['gélule', 'gélules', 'capsule', 'capsules'], tablet: ['comprimé', 'comprimés', 'tablet', 'tablets'], gram: ['g', 'g', 'g', 'g'],
+      milliliter: ['ml', 'ml', 'ml', 'ml'], scoop: ['dose', 'doses', 'scoop', 'scoops'], drop: ['goutte', 'gouttes', 'drop', 'drops'], sachet: ['sachet', 'sachets', 'sachet', 'sachets'],
+    };
+    const long = { gram: ['gramme', 'gram'], milliliter: ['millilitre', 'milliliter'] };
+    const n = Number(String(f.amount).replace(',', '.')) || 0;
+    const word = names[f.unit][fr ? (n >= 2 ? 1 : 0) : n === 1 ? 2 : 3];
+    const set = {};
+    for (const key of ['name', 'strength', 'amount', 'unit', 'timing', 'url', 'code', 'text', 'kcal', 'carb', 'prot', 'fib', 'fat']) set[key] = (e) => this.setState({ [key]: e.target.value });
+    const given = (k) => String(f[k]).trim() !== '', value = (k) => (given(k) ? Number(String(f[k]).replace(',', '.')) : null);
+    const main = ['kcal', 'carb', 'prot', 'fat'].filter(given).length, half = (main > 0 && main < 4) || (main === 0 && given('fib'));
+    const nutOpen = !!f.nut || main > 0 || given('fib');
+    const parts = Array(Math.min(f.intakes, 4)).fill(0);
+    const times = fr ? `${f.intakes} fois par jour` : f.intakes === 1 ? 'once a day' : f.intakes === 2 ? 'twice a day' : `${f.intakes} times a day`;
+    const week = f.days === 7 ? (fr ? 'tous les jours' : 'every day') : fr ? `${f.days} jour${f.days > 1 ? 's' : ''} par semaine` : `${f.days} day${f.days > 1 ? 's' : ''} a week`;
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined,
+      editing, adding: !editing, f, set, onClose: p.onClose,
+      photo: (!f.bare && editing && p.item && p.item.img) || '', noPhoto: !!f.bare || !(editing && p.item && p.item.img), dropPhoto: () => this.setState({ bare: true }),
+      locked: editing && !!(p.item && ((p.item.restocks && p.item.restocks.length) || p.item.inMeal)),
+      nutOpen, nutClosed: !nutOpen, openNut: () => this.setState({ nut: true }), nutHalf: !!f.tried && half, nutFine: !(f.tried && half), nutClass: f.tried && half ? 'input bad' : 'input',
+      nutLabel: `${fr ? 'Valeurs nutritionnelles' : 'Nutrition'} ` + (f.unit === 'gram' ? (fr ? 'pour 100\u00a0g' : 'for 100\u00a0g') : f.unit === 'milliliter' ? (fr ? 'pour 100\u00a0ml' : 'for 100\u00a0ml') : `${fr ? 'pour 1' : 'for 1'} ${names[f.unit][fr ? 0 : 2]}`),
+      nameMissing: !!f.tried && !f.name.trim(), nameClass: f.tried && !f.name.trim() ? 'input bad' : 'input',
+      onSave: () => {
+        if (!f.name.trim() || !(n > 0) || half) return this.setState({ tried: true });
+        if (p.onSave) p.onSave({ name: f.name.trim(), strength: f.strength, amount: n, unit: f.unit, intakes: f.intakes, days: f.days, timing: f.timing, shop: f.url.replace(/^https?:\/\//, '').split('/')[0], code: f.code, description: f.text, nut: main === 4 ? Object.fromEntries(['kcal', 'carb', 'prot', 'fib', 'fat'].map((k) => [k, value(k)])) : undefined });
+      },
+      u: Object.fromEntries(Object.keys(names).map((id) => [id, long[id] ? long[id][fr ? 0 : 1] : names[id][fr ? 0 : 2]])),
+      less: () => this.setState({ intakes: Math.max(1, f.intakes - 1) }), more: () => this.setState({ intakes: Math.min(100, f.intakes + 1) }),
+      days: [1, 2, 3, 4, 5, 6, 7].map((d) => ({ n: d, on: d === f.days, className: d === f.days ? 'on' : '', pick: () => this.setState({ days: d }) })),
+      week: Array.from({ length: 7 }, (_, k) => ({ className: k < f.days ? 'cap' : 'cap off', parts: k < f.days ? parts : [0] })),
+      amountText: `${f.amount || 0} ${word}`, fullText: `${times}, ${week}`,
+      a: fr
+        ? { close: 'Fermer', photo: 'Changer la photo', unphoto: 'Retirer la photo', title: 'Complément', strength: 'Ex. : 400 mg par gélule', timing: 'Ex. : au réveil et au coucher', less: 'Une fois de moins', more: 'Une fois de plus', days: 'Jours par semaine' }
+        : { close: 'Close', photo: 'Change the photo', unphoto: 'Remove the photo', title: 'Supplement', strength: 'E.g. 400 mg per capsule', timing: 'E.g. when waking up and at bedtime', less: 'One less', more: 'One more', days: 'Days a week' },
+    };
+  }
+}
+</script>
+</body>
+</html>

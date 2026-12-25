@@ -1,0 +1,69 @@
+{"title": "Créer une journée", "size": [1440, 1000], "props": {"item": {"editor": null}, "saved": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onSave": {"editor": null}}}
+---
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog full" role="dialog" aria-modal="true" aria-label="{{ a.title }}" style="max-width: 720px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}">[[i:x]]</button>
+    <div class="dialog-head">
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><h2>[[t:Créer une journée|Create a day]]</h2></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><h2>[[t:Modifier la journée|Edit the day]]</h2></sc-if>
+    </div>
+    <div class="dialog-body">
+      <div class="field"><label class="label" for="d-name">[[t:Nom|Name]]</label><input class="{{ nameClass }}" id="d-name" maxlength="100" value="{{ f.name }}" placeholder="{{ a.name }}" onChange="{{ setName }}"><sc-if value="{{ nameMissing }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:Il faut un nom.|Give it a name.]]</p></sc-if></div>
+      <div class="intake"><div><div class="hours big" aria-hidden="true">[[inc:hours t]]</div>[[inc:scale scale]]</div></div>
+      <div class="group">
+        <span class="label">[[t:Repas|Meals]]</span>
+        <sc-if value="{{ some }}" hint-placeholder-val="{{ true }}">
+          <div class="lines"><sc-for list="{{ rows }}" as="l" hint-placeholder-count="4"><div class="line day-line"><input class="input" type="time" aria-label="{{ l.timeLabel }}" value="{{ l.at }}" onChange="{{ l.setTime }}"><span class="input-wrap day-meal"><select class="input" aria-label="{{ l.mealLabel }}" value="{{ l.id }}" onChange="{{ l.setMeal }}"><sc-for list="{{ meals }}" as="m" hint-placeholder-count="6"><option value="{{ m.id }}">{{ m.name }}</option></sc-for></select><span class="suffix">[[i:down]]</span></span><span class="line-kcal">{{ l.kcal }}</span><button class="icon-btn" aria-label="{{ l.dropLabel }}" onClick="{{ l.drop }}">[[i:x]]</button></div></sc-for></div>
+        </sc-if>
+        <button class="btn btn-outline add-line" onClick="{{ add }}">[[i:plus]][[t:Ajouter un repas|Add a meal]]</button>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:Ajoute au moins un repas.|Add at least one meal.]]</p></sc-if>
+        <sc-if value="{{ twice }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:Le même repas est deux fois à la même heure.|The same meal is there twice at the same time.]]</p></sc-if>
+      </div>
+      <div class="field"><label class="label" for="d-text">Notes <span class="muted">[[t:(facultatif)|(optional)]]</span></label><textarea class="input" id="d-text" maxlength="2000" rows="2" value="{{ f.text }}" placeholder="{{ a.text }}" onChange="{{ setText }}"></textarea></div>
+    </div>
+    <div class="dialog-total" aria-live="polite"><b>{{ t.kcal }}</b>[[inc:macros t]]</div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" onClick="{{ onClose }}">[[t:Annuler|Cancel]]</button>
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ save }}">[[t:Créer la journée|Create the day]]</button></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{ save }}">[[t:Enregistrer|Save]]</button></sc-if>
+    </div>
+  </div>
+</div>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const it = props.item ?? { name: 'Journée ON', text: '', meals: [['08:00', 'porridge'], ['12:00', 'poulet'], ['16:00', 'collation'], ['20:00', 'saumon']] };
+    this.state = { name: it.name, text: it.text ?? '', meals: it.meals.map((x) => [...x]), tried: false };
+  }
+  /*PARTAGE*/
+  renderVals() {
+    const p = this.props, s = this.state, alone = !p.nested, fr = (p.lang ?? 'fr') === 'fr', say = (a, b) => (fr ? a : b);
+    const editing = !!(p.item && p.item.id);
+    const w = this.world(p.saved), mine = Object.values(w.meals).filter((m) => m.owner === 'camille');
+    const set = (k, at, id) => this.setState({ meals: s.meals.map((x, i) => (i === k ? [at ?? x[0], id ?? x[1]] : x)) });
+    const t = this.dayView({ id: 'draft', name: s.name, meals: s.meals.filter(([at]) => at) }, w, fr);
+    const keys = s.meals.map((x) => x.join()), twice = new Set(keys).size < keys.length;
+    const valid = s.name.trim() && s.meals.length && !twice && s.meals.every(([at]) => at);
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined, editing, adding: !editing, onClose: p.onClose,
+      f: { name: s.name, text: s.text }, setName: (e) => this.setState({ name: e.target.value }), setText: (e) => this.setState({ text: e.target.value }),
+      nameMissing: s.tried && !s.name.trim(), nameClass: s.tried && !s.name.trim() ? 'input bad' : 'input',
+      meals: mine.map((m) => ({ id: m.id, name: m.name })), some: s.meals.length > 0, empty: s.tried && !s.meals.length, twice, t, scale: fr ? ['0 h', '6 h', '12 h', '18 h'] : ['12 AM', '6 AM', '12 PM', '6 PM'],
+      rows: s.meals.map(([at, id], k) => {
+        const m = this.mealView(w.meals[id], w, fr);
+        return { at, id, kcal: m.some ? m.kcal : '', setTime: (e) => set(k, e.target.value), setMeal: (e) => set(k, null, e.target.value), drop: () => this.setState({ meals: s.meals.filter((_, i) => i !== k) }), timeLabel: say(`Heure de ${m.name}`, `Time of ${m.name}`), mealLabel: say(`Repas de ${at}`, `Meal at ${at}`), dropLabel: say(`Retirer ${m.name}`, `Remove ${m.name}`) };
+      }),
+      add: () => {
+        const last = s.meals.at(-1), hour = last ? Math.min(Number(last[0].split(':')[0]) + 4, 23) : 8;
+        const next = mine.find((m) => !s.meals.some(([, id]) => id === m.id)) ?? mine[0];
+        this.setState({ meals: [...s.meals, [`${String(hour).padStart(2, '0')}:00`, next.id]] });
+      },
+      save: () => (valid ? p.onSave && p.onSave({ name: s.name.trim(), text: s.text.trim(), meals: s.meals }) : this.setState({ tried: true })),
+      a: fr ? { close: 'Fermer', title: 'Journée', name: 'Ex. : Journée ON', text: 'Ex. : les jours où tu la suis' } : { close: 'Close', title: 'Day', name: 'E.g. Training day', text: 'E.g. the days when you follow it' },
+    };
+  }
+}

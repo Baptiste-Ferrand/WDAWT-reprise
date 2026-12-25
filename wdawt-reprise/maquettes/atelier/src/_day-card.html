@@ -1,0 +1,5 @@
+<span class="eat-top"><span class="eat-name">{{ §.name }}</span><span class="eat-kcal">{{ §.kcal }}</span><span class="eat-sub">{{ §.sub }}</span></span>
+<span class="hours" aria-hidden="true">[[inc:hours §]]</span>
+<span class="day-rows"><sc-for list="{{ §.top }}" as="r" hint-placeholder-count="4"><span class="day-row"><span>{{ r.time }}</span><span>{{ r.name }}</span><span>{{ r.cells.kcal }}</span></span></sc-for><sc-if value="{{ §.more }}" hint-placeholder-val="{{ false }}"><span class="muted">{{ §.more }}</span></sc-if></span>
+<span class="eat-body low">[[inc:split §]][[inc:macros §]]</span>
+<sc-if value="{{ §.hasTakes }}" hint-placeholder-val="{{ true }}"><span class="eat-foot tight"><span class="minis"><sc-for list="{{ §.takes }}" as="t" hint-placeholder-count="4">[[inc:mini t]]</sc-for></span><span class="sr">{{ §.takeNames }}</span></span></sc-if>

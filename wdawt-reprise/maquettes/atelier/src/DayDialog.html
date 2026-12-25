@@ -1,0 +1,53 @@
+{"title": "Fiche d'une journée", "size": [1440, 960], "props": {"item": {"editor": null}, "mine": {"editor": null}, "admin": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onEdit": {"editor": null}, "onCopy": {"editor": null}, "onDelete": {"editor": null}, "onMeal": {"editor": null}}}
+---
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="{{ v.name }}" style="max-width: 880px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}">[[i:x]]</button>
+    <div class="view">
+      <div class="view-head">
+        <h2>{{ v.name }}</h2>
+        <sc-if value="{{ v.text }}" hint-placeholder-val="{{ true }}"><p class="muted">{{ v.text }}</p></sc-if>
+      </div>
+      <div class="band">
+        <div class="band-kcal"><b>{{ v.kcal }}</b><span class="muted">{{ count }}</span></div>
+        <div class="band-more">[[inc:split v]][[inc:macros v]]</div>
+      </div>
+      <div><div class="hours big" aria-hidden="true">[[inc:hours v]]</div>[[inc:scale scale]]</div>
+      <table class="table">
+        <thead><tr><th scope="col" style="width: 10%">[[t:Heure|Time]]</th><th scope="col" style="width: 42%">[[t:Repas|Meal]]</th><th scope="col" class="num" style="width: 10%">Calories</th><th scope="col" class="num wide" style="width: 10%">[[t:Glucides|Carbs]]</th><th scope="col" class="num wide" style="width: 10%">[[t:Protéines|Protein]]</th><th scope="col" class="num wide" style="width: 9%">[[t:Fibres|Fibre]]</th><th scope="col" class="num wide" style="width: 9%">[[t:Lipides|Fat]]</th></tr></thead>
+        <tbody class="top">
+          <sc-for list="{{ slots }}" as="r" hint-placeholder-count="4">
+            <tr><th scope="row"><b>{{ r.time }}</b></th><td><span class="slot-cell"><button onClick="{{ r.open }}">{{ r.name }}</button><sc-if value="{{ r.hasFoods }}" hint-placeholder-val="{{ true }}"><span class="muted">{{ r.sub }}</span></sc-if><sc-if value="{{ r.hasTakes }}" hint-placeholder-val="{{ true }}"><span class="slot-takes"><sc-for list="{{ r.takes }}" as="t" hint-placeholder-count="1"><span>[[inc:mini t]]<span>{{ t.name }}, {{ t.q }}</span></span></sc-for></span></sc-if></span></td><td class="num"><b>{{ r.cells.kcal }}</b></td><td class="num wide">{{ r.cells.carb }}</td><td class="num wide">{{ r.cells.prot }}</td><td class="num wide">{{ r.cells.fib }}</td><td class="num wide">{{ r.cells.fat }}</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+    <sc-if value="{{ footer }}" hint-placeholder-val="{{ false }}">
+      <div class="dialog-foot three">
+        <button class="btn btn-danger left" onClick="{{ onDelete }}">[[i:trash]][[t:Supprimer|Delete]]</button>
+        <sc-if value="{{ mine }}" hint-placeholder-val="{{ true }}"><button class="btn btn-outline" onClick="{{ onCopy }}">[[i:copy]][[t:Dupliquer|Duplicate]]</button><button class="btn btn-outline" onClick="{{ onEdit }}">[[i:pencil]][[t:Modifier|Edit]]</button></sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</div>
+---
+class Component extends DCLogic {
+  /*PARTAGE*/
+  renderVals() {
+    const p = this.props, alone = !p.nested, fr = (p.lang ?? 'fr') === 'fr';
+    const w = p.item ? null : this.world();
+    const v = p.item ?? this.dayView(w.days.on, w, fr);
+    const mine = alone || p.mine === true, n = v.slots.length;
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined,
+      v, mine, footer: mine || p.admin === true, count: fr ? `${n} repas` : `${n} meal${n === 1 ? '' : 's'}`,
+      slots: v.slots.map((m) => ({ ...m, open: () => p.onMeal && p.onMeal(m.id) })),
+      scale: fr ? ['0 h', '6 h', '12 h', '18 h'] : ['12 AM', '6 AM', '12 PM', '6 PM'],
+      onClose: p.onClose, onEdit: p.onEdit, onCopy: p.onCopy, onDelete: p.onDelete,
+      a: { close: fr ? 'Fermer' : 'Close' },
+    };
+  }
+}

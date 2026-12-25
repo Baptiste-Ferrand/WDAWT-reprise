@@ -1,0 +1,90 @@
+{"title": "Connexion", "size": [1440, 900], "props": {"mode": {"editor": "enum", "options": ["login", "register"], "default": "login"}, "theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "errors": {"editor": "boolean", "default": false}, "go": {"editor": null}, "onTheme": {"editor": null}, "onLang": {"editor": null}}}
+---
+<div class="{{ rootClass }}" data-lang="{{ lang }}">
+<div class="auth">
+  <aside class="auth-art">
+    <div class="wall" aria-hidden="true"><sc-for list="{{ wall }}" as="c" hint-placeholder-count="28"><span><i class="{{ c.top }}"></i><i class="{{ c.bottom }}"></i></span></sc-for></div>
+    <div>
+      <h1>What Drugs Are We Taking</h1>
+      <p>[[t:Rassure-toi, on ne parle que de repas et de compléments alimentaires.|Relax, it's only about meals and food supplements.]]</p>
+    </div>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-top">
+      <span class="wordmark auth-small">[[logo]]WDAWT</span>
+      <span style="display: flex; gap: 4px">
+        <button class="btn btn-ghost" aria-label="{{ a.lang }}" onClick="{{ swapLang }}">[[i:languages]]{{ langCode }}</button>
+        <button class="icon-btn" aria-label="{{ a.theme }}" onClick="{{ swapTheme }}">
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">[[i:moon]]</sc-if>
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">[[i:sun]]</sc-if>
+        </button>
+      </span>
+    </div>
+    <div class="auth-strip" aria-hidden="true"><sc-for list="{{ strip }}" as="c" hint-placeholder-count="9"><span><i class="{{ c.top }}"></i><i class="{{ c.bottom }}"></i></span></sc-for></div>
+    <sc-if value="{{ login }}" hint-placeholder-val="{{ true }}">
+      <div class="auth-form">
+        <h2>[[t:Connexion|Log in]]</h2>
+        <div class="field"><label class="label" for="l-mail">E-mail</label><input class="input" id="l-mail" type="email" value="{{ mail }}" onChange="{{ setMail }}"></div>
+        <div class="field"><label class="label" for="l-pass">[[t:Mot de passe|Password]]</label><span class="input-wrap"><input class="input" id="l-pass" type="{{ passType }}" value="{{ pass }}" onChange="{{ setPass }}"><button class="icon-btn" aria-label="{{ a.show }}" onClick="{{ peek }}">[[i:eye]]</button></span></div>
+        <sc-if value="{{ errors }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:E-mail ou mot de passe incorrect.|Wrong e-mail or password.]]</p></sc-if>
+        <button class="btn btn-primary btn-wide" onClick="{{ enter }}">[[t:Se connecter|Log in]]</button>
+        <div class="auth-foot">
+          <p>[[t:Pas encore de compte ?|No account yet?]]<button class="link-btn" onClick="{{ goRegister }}">[[t:Créer un compte|Sign up]]</button></p>
+          <button class="link-btn quiet" onClick="{{ visit }}">[[t:Voir les membres sans me connecter|Browse members without logging in]]</button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ register }}" hint-placeholder-val="{{ false }}">
+      <div class="auth-form">
+        <h2>[[t:Créer un compte|Sign up]]</h2>
+        <div class="field"><label class="label" for="r-name">[[t:Nom d'utilisateur|Username]]</label><input class="{{ nameClass }}" id="r-name" maxlength="30" value="{{ name }}" onChange="{{ setName }}">
+          <sc-if value="{{ errors }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:Ce nom est déjà pris.|This username is taken.]]</p></sc-if>
+          <sc-if value="{{ fine }}" hint-placeholder-val="{{ true }}"><span class="hint">[[t:De 3 à 30 caractères, visible par tous.|3 to 30 characters, visible to everyone.]]</span></sc-if>
+        </div>
+        <div class="field"><label class="label" for="r-mail">E-mail</label><input class="input" id="r-mail" type="email" value="{{ mail }}" onChange="{{ setMail }}"><span class="hint">[[t:Jamais affiché aux autres.|Never shown to others.]]</span></div>
+        <div class="field"><label class="label" for="r-pass">[[t:Mot de passe|Password]]</label><span class="input-wrap"><input class="{{ passClass }}" id="r-pass" type="{{ passType }}" value="{{ pass }}" onChange="{{ setPass }}"><button class="icon-btn" aria-label="{{ a.show }}" onClick="{{ peek }}">[[i:eye]]</button></span>
+          <sc-if value="{{ errors }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:Il faut au moins 8 caractères.|Use at least 8 characters.]]</p></sc-if>
+          <sc-if value="{{ fine }}" hint-placeholder-val="{{ true }}"><span class="hint">[[t:Au moins 8 caractères.|At least 8 characters.]]</span></sc-if>
+        </div>
+        <button class="btn btn-primary btn-wide" onClick="{{ enter }}">[[t:Créer mon compte|Create my account]]</button>
+        <div class="auth-foot"><p>[[t:Déjà un compte ?|Already have an account?]]<button class="link-btn" onClick="{{ goLogin }}">[[t:Se connecter|Log in]]</button></p></div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, lang: null, mode: null, shown: false, mail: null, pass: null, name: null };
+  }
+  renderVals() {
+    const p = this.props, s = this.state;
+    const theme = s.theme ?? p.theme ?? 'light';
+    const lang = s.lang ?? p.lang ?? 'fr';
+    const fr = lang === 'fr';
+    const mode = p.go ? p.mode ?? 'login' : s.mode ?? p.mode ?? 'login';
+    const errors = p.errors === true || p.errors === 'true';
+    const go = (where) => () => { if (p.go) p.go(where); else if (where === 'login' || where === 'register') this.setState({ mode: where }); };
+    // Two-tone capsules. The order is fixed so that the pattern never changes between two visits.
+    const pairs = '12 43 15 31 24 53 13 34 21 42 13 25 41 32 51 23 34 12 45 13 21 14 35 23 41 12 53 31'.split(' ');
+    const half = (pair) => ({ top: `w${pair[0]}`, bottom: `w${pair[1]}` });
+    const setTheme = (v) => (p.onTheme ? p.onTheme(v) : this.setState({ theme: v }));
+    const setLang = (v) => (p.onLang ? p.onLang(v) : this.setState({ lang: v }));
+    return {
+      lang, errors, fine: !errors, login: mode === 'login', register: mode === 'register',
+      rootClass: ['app', theme === 'dark' && 'dark'].filter(Boolean).join(' '),
+      wall: pairs.map(half), strip: '12 45 15 51 24 21 42 14 25'.split(' ').map(half),
+      mail: s.mail ?? 'camille@example.com', setMail: (e) => this.setState({ mail: e.target.value }),
+      pass: s.pass ?? (errors && mode === 'register' ? 'magnes' : 'motdepasse'), setPass: (e) => this.setState({ pass: e.target.value }),
+      name: s.name ?? 'Camille', setName: (e) => this.setState({ name: e.target.value }),
+      nameClass: errors ? 'input bad' : 'input', passClass: errors ? 'input bad' : 'input',
+      passType: s.shown ? 'text' : 'password', peek: () => this.setState({ shown: !s.shown }),
+      enter: go('home'), goRegister: go('register'), goLogin: go('login'), visit: go('visit'),
+      swapTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark'), swapLang: () => setLang(fr ? 'en' : 'fr'),
+      isLight: theme !== 'dark', isDark: theme === 'dark', langCode: fr ? 'FR' : 'EN',
+      a: fr ? { lang: 'Changer de langue', theme: theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre', show: 'Afficher le mot de passe' } : { lang: 'Change language', theme: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', show: 'Show the password' },
+    };
+  }
+}

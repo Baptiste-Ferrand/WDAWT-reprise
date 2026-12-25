@@ -1,0 +1,1081 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "full-diet",
+   "title": "Prototype",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Home.dc.html": {
+   "expand": "fill",
+   "h": 1840,
+   "is_interactive": true,
+   "page": "full-diet",
+   "title": "Accueil",
+   "w": 1440,
+   "x": 0,
+   "y": 1360
+  },
+  "Home-dark.dc.html": {
+   "expand": "fill",
+   "h": 1840,
+   "page": "full-diet",
+   "title": "Accueil, sombre",
+   "w": 1440,
+   "x": 1520,
+   "y": 1360,
+   "is_interactive": true
+  },
+  "Guest.dc.html": {
+   "expand": "fill",
+   "h": 1090,
+   "page": "full-diet",
+   "title": "Accueil d'un visiteur",
+   "w": 1440,
+   "x": 3040,
+   "y": 1360,
+   "is_interactive": true
+  },
+  "Home-first.dc.html": {
+   "x": 4560,
+   "y": 1360,
+   "w": 1440,
+   "h": 1450,
+   "title": "Accueil avant la première journée",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home-later.dc.html": {
+   "x": 6080,
+   "y": 1360,
+   "w": 1440,
+   "h": 1910,
+   "title": "Plus tard, avec Entraînement et Santé",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mine-meals.dc.html": {
+   "x": 0,
+   "y": 3730,
+   "w": 1440,
+   "h": 1120,
+   "title": "Mon profil, onglet Repas",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mine-days.dc.html": {
+   "x": 1520,
+   "y": 3730,
+   "w": 1440,
+   "h": 1200,
+   "title": "Mon profil, onglet Journées",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mine.dc.html": {
+   "expand": "fill",
+   "h": 1030,
+   "is_interactive": true,
+   "page": "full-diet",
+   "title": "Mon profil, onglet Compléments",
+   "w": 1440,
+   "x": 3040,
+   "y": 3730
+  },
+  "Mine-days-dark.dc.html": {
+   "x": 4560,
+   "y": 3730,
+   "w": 1440,
+   "h": 1200,
+   "title": "Mon profil, onglet Journées, sombre",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Profile-days.dc.html": {
+   "x": 0,
+   "y": 5390,
+   "w": 1440,
+   "h": 900,
+   "title": "Profil de Théo, onglet Journées",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Profile-meals.dc.html": {
+   "x": 1520,
+   "y": 5390,
+   "w": 1440,
+   "h": 1090,
+   "title": "Profil de Théo, onglet Repas",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Profile.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "is_interactive": true,
+   "page": "full-diet",
+   "title": "Profil de Théo, onglet Compléments",
+   "w": 1440,
+   "x": 3040,
+   "y": 5390
+  },
+  "Profile-dark.dc.html": {
+   "expand": "fill",
+   "h": 1090,
+   "page": "full-diet",
+   "title": "Profil de Théo, onglet Repas, sombre",
+   "w": 1440,
+   "x": 4560,
+   "y": 5390,
+   "is_interactive": true
+  },
+  "Meal.dc.html": {
+   "x": 0,
+   "y": 6940,
+   "w": 1440,
+   "h": 900,
+   "title": "Repas de Théo, en lecture",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Meal-mine-dark.dc.html": {
+   "x": 1520,
+   "y": 6940,
+   "w": 1440,
+   "h": 900,
+   "title": "Mon repas, avec ses actions, sombre",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Meal-edit.dc.html": {
+   "x": 3040,
+   "y": 6940,
+   "w": 1440,
+   "h": 1040,
+   "title": "Créer ou modifier un repas",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Meal-search.dc.html": {
+   "x": 4560,
+   "y": 6940,
+   "w": 1440,
+   "h": 900,
+   "title": "Chercher un aliment",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FoodForm.dc.html": {
+   "x": 6080,
+   "y": 6940,
+   "w": 1440,
+   "h": 760,
+   "title": "Créer un aliment introuvable",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Foods.dc.html": {
+   "x": 7600,
+   "y": 6940,
+   "w": 1440,
+   "h": 900,
+   "title": "Mes aliments",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Day.dc.html": {
+   "x": 0,
+   "y": 8440,
+   "w": 1440,
+   "h": 1180,
+   "title": "Journée de Théo, en lecture",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Day-mine-dark.dc.html": {
+   "x": 1520,
+   "y": 8440,
+   "w": 1440,
+   "h": 1180,
+   "title": "Ma journée, avec ses actions, sombre",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Day-edit.dc.html": {
+   "x": 3040,
+   "y": 8440,
+   "w": 1440,
+   "h": 1040,
+   "title": "Créer ou modifier une journée",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Day-sort.dc.html": {
+   "x": 4560,
+   "y": 8440,
+   "w": 1440,
+   "h": 900,
+   "title": "Ranger mes journées",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Meal-delete.dc.html": {
+   "x": 0,
+   "y": 10080,
+   "w": 1440,
+   "h": 900,
+   "title": "Supprimer un repas utilisé",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Empty-meals.dc.html": {
+   "x": 1520,
+   "y": 10080,
+   "w": 1440,
+   "h": 700,
+   "title": "Aucun repas",
+   "page": "full-diet",
+   "expand": "fill"
+  },
+  "Empty-days.dc.html": {
+   "x": 3040,
+   "y": 10080,
+   "w": 1440,
+   "h": 760,
+   "title": "Aucune journée, aucun repas",
+   "page": "full-diet",
+   "expand": "fill"
+  },
+  "Whey.dc.html": {
+   "x": 4560,
+   "y": 10080,
+   "w": 1440,
+   "h": 900,
+   "title": "Fiche d'un complément qui compte dans les repas",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Whey-edit.dc.html": {
+   "x": 6080,
+   "y": 10080,
+   "w": 1440,
+   "h": 1200,
+   "title": "Valeurs nutritionnelles d'un complément",
+   "page": "full-diet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "English.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "page": "full-diet",
+   "title": "Mes journées en anglais",
+   "w": 1440,
+   "x": 7600,
+   "y": 10080,
+   "is_interactive": true
+  },
+  "m-Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 3340,
+   "title": "Accueil",
+   "page": "full-diet-mobile"
+  },
+  "m-Home-dark.dc.html": {
+   "h": 844,
+   "page": "full-diet-mobile",
+   "title": "Accueil, sombre",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "m-Mine-meals.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 2170,
+   "title": "Mon profil, onglet Repas",
+   "page": "full-diet-mobile"
+  },
+  "m-Mine-days-dark.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1770,
+   "title": "Mon profil, onglet Journées, sombre",
+   "page": "full-diet-mobile"
+  },
+  "m-Profile-days.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 1150,
+   "title": "Profil de Théo, onglet Journées",
+   "page": "full-diet-mobile"
+  },
+  "m-Tabs.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Plus tard : la barre d'onglets défile",
+   "page": "full-diet-mobile"
+  },
+  "m-Meal.dc.html": {
+   "x": 0,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "Repas de Théo",
+   "page": "full-diet-mobile"
+  },
+  "m-Meal-edit.dc.html": {
+   "x": 470,
+   "y": 3800,
+   "w": 390,
+   "h": 1230,
+   "title": "Modifier un repas",
+   "page": "full-diet-mobile"
+  },
+  "m-Meal-search-dark.dc.html": {
+   "x": 940,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "Chercher un aliment, sombre",
+   "page": "full-diet-mobile"
+  },
+  "m-Food.dc.html": {
+   "x": 1410,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "Créer un aliment",
+   "page": "full-diet-mobile"
+  },
+  "m-Day-dark.dc.html": {
+   "x": 1880,
+   "y": 3800,
+   "w": 390,
+   "h": 844,
+   "title": "Ma journée, sombre",
+   "page": "full-diet-mobile"
+  },
+  "m-Day-edit.dc.html": {
+   "x": 2350,
+   "y": 3800,
+   "w": 390,
+   "h": 1240,
+   "title": "Modifier une journée",
+   "page": "full-diet-mobile"
+  },
+  "Auth.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Connexion",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Login-dark.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "ecrans",
+   "title": "Connexion, sombre",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Register.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "ecrans",
+   "title": "Inscription avec erreurs",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "Register-dark.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "ecrans",
+   "title": "Inscription, sombre",
+   "w": 1440,
+   "x": 4560,
+   "y": 0
+  },
+  "Mine-dark.dc.html": {
+   "expand": "fill",
+   "h": 1030,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Mon profil, sombre",
+   "w": 1440,
+   "x": 0,
+   "y": 1360
+  },
+  "Details.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Fiche vue par tout le monde",
+   "w": 1440,
+   "x": 1520,
+   "y": 1360
+  },
+  "Details-dark.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Fiche, sombre",
+   "w": 1440,
+   "x": 3040,
+   "y": 1360
+  },
+  "Stock.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Stock et achats",
+   "w": 1440,
+   "x": 4560,
+   "y": 1360
+  },
+  "Stock-dark.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Stock presque fini, sombre",
+   "w": 1440,
+   "x": 6080,
+   "y": 1360
+  },
+  "Add.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Ajouter un complément",
+   "w": 1440,
+   "x": 7600,
+   "y": 1360
+  },
+  "Edit-dark.dc.html": {
+   "expand": "fill",
+   "h": 1140,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Modifier un complément, sombre",
+   "w": 1440,
+   "x": 9120,
+   "y": 1360
+  },
+  "Menu.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Menu du profil",
+   "w": 1440,
+   "x": 0,
+   "y": 2960
+  },
+  "Notifications-dark.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Notifications, sombre",
+   "w": 1440,
+   "x": 1520,
+   "y": 2960
+  },
+  "Settings.dc.html": {
+   "expand": "fill",
+   "h": 1850,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Modifier mon profil",
+   "w": 1440,
+   "x": 3040,
+   "y": 2960
+  },
+  "Settings-dark.dc.html": {
+   "expand": "fill",
+   "h": 1850,
+   "is_interactive": true,
+   "page": "ecrans",
+   "title": "Modifier mon profil, sombre",
+   "w": 1440,
+   "x": 4560,
+   "y": 2960
+  },
+  "m-Login.dc.html": {
+   "h": 844,
+   "page": "mobile",
+   "title": "Connexion",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "m-Menu.dc.html": {
+   "h": 844,
+   "page": "mobile",
+   "title": "Menu du profil",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "m-Notifications.dc.html": {
+   "h": 844,
+   "page": "mobile",
+   "title": "Notifications",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "m-Profile.dc.html": {
+   "h": 844,
+   "page": "mobile",
+   "title": "Profil public",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "m-Details-dark.dc.html": {
+   "h": 844,
+   "page": "mobile",
+   "title": "Fiche, sombre",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "m-Mine.dc.html": {
+   "h": 1840,
+   "page": "mobile",
+   "title": "Mon profil",
+   "w": 390,
+   "x": 0,
+   "y": 1304
+  },
+  "m-Mine-dark.dc.html": {
+   "h": 1840,
+   "page": "mobile",
+   "title": "Mon profil, sombre",
+   "w": 390,
+   "x": 470,
+   "y": 1304
+  },
+  "m-Stock.dc.html": {
+   "h": 844,
+   "page": "mobile",
+   "title": "Stock et achats",
+   "w": 390,
+   "x": 940,
+   "y": 1304
+  },
+  "m-Add-dark.dc.html": {
+   "h": 844,
+   "page": "mobile",
+   "title": "Ajouter, sombre",
+   "w": 390,
+   "x": 1410,
+   "y": 1304
+  },
+  "m-Settings.dc.html": {
+   "h": 2264,
+   "page": "mobile",
+   "title": "Modifier mon profil",
+   "w": 390,
+   "x": 1880,
+   "y": 1304
+  },
+  "Empty.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "etats",
+   "title": "Nouveau compte, rien d'ajouté",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Delete.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "etats",
+   "title": "Confirmer une suppression",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Admin.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "etats",
+   "title": "Profil public vu par un admin",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "Navbar.dc.html": {
+   "expand": "fill",
+   "h": 660,
+   "is_interactive": true,
+   "page": "etats",
+   "title": "Barre de navigation",
+   "w": 1440,
+   "x": 0,
+   "y": 1360
+  },
+  "SupplementDialog.dc.html": {
+   "expand": "fill",
+   "h": 860,
+   "is_interactive": true,
+   "page": "etats",
+   "title": "Fiche d'un complément",
+   "w": 1440,
+   "x": 1520,
+   "y": 1360
+  },
+  "SupplementForm.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "page": "etats",
+   "title": "Formulaire d'un complément",
+   "w": 1440,
+   "x": 3040,
+   "y": 1360
+  },
+  "MealDialog.dc.html": {
+   "x": 4560,
+   "y": 1360,
+   "w": 1440,
+   "h": 860,
+   "title": "Fiche d'un repas",
+   "page": "etats",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MealForm.dc.html": {
+   "x": 6080,
+   "y": 1360,
+   "w": 1440,
+   "h": 1040,
+   "title": "Formulaire d'un repas",
+   "page": "etats",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FoodsDialog.dc.html": {
+   "x": 0,
+   "y": 2620,
+   "w": 1440,
+   "h": 760,
+   "title": "Liste de mes aliments",
+   "page": "etats",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DayDialog.dc.html": {
+   "x": 1520,
+   "y": 2620,
+   "w": 1440,
+   "h": 1180,
+   "title": "Fiche d'une journée",
+   "page": "etats",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DayForm.dc.html": {
+   "x": 3040,
+   "y": 2620,
+   "w": 1440,
+   "h": 1040,
+   "title": "Formulaire d'une journée",
+   "page": "etats",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SortDialog.dc.html": {
+   "x": 4560,
+   "y": 2620,
+   "w": 1440,
+   "h": 720,
+   "title": "Ordre des journées",
+   "page": "etats",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "A-light.dc.html": {
+   "expand": "fill",
+   "h": 1400,
+   "page": "directions",
+   "title": "A, clair",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "A-dark.dc.html": {
+   "expand": "fill",
+   "h": 1400,
+   "page": "directions",
+   "title": "A, sombre",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "B-light.dc.html": {
+   "expand": "fill",
+   "h": 960,
+   "page": "directions",
+   "title": "B, clair",
+   "w": 1440,
+   "x": 0,
+   "y": 1860
+  },
+  "B-dark.dc.html": {
+   "expand": "fill",
+   "h": 960,
+   "page": "directions",
+   "title": "B, sombre",
+   "w": 1440,
+   "x": 1520,
+   "y": 1860
+  },
+  "C-light.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "page": "directions",
+   "title": "C, clair",
+   "w": 1440,
+   "x": 0,
+   "y": 3280
+  },
+  "C-dark.dc.html": {
+   "expand": "fill",
+   "h": 1080,
+   "page": "directions",
+   "title": "C, sombre",
+   "w": 1440,
+   "x": 1520,
+   "y": 3280
+  },
+  "Artboard-v1r7.dc.html": {
+   "h": 600,
+   "handmade": true,
+   "page": "page-o4z4xa",
+   "title": "Artboard 1",
+   "w": 800,
+   "x": 0,
+   "y": 0
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-24T17:53:09Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "full-diet",
+  "view": "canvas"
+ },
+ "notes": {
+  "full-diet-1": {
+   "x": 0,
+   "y": 1110,
+   "text": "Accueil",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "full-diet"
+  },
+  "full-diet-2": {
+   "x": 0,
+   "y": 3480,
+   "text": "Mon profil",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "full-diet"
+  },
+  "full-diet-3": {
+   "x": 0,
+   "y": 5140,
+   "text": "Profil public",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "full-diet"
+  },
+  "full-diet-4": {
+   "x": 0,
+   "y": 6690,
+   "text": "Repas",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "full-diet"
+  },
+  "full-diet-5": {
+   "x": 0,
+   "y": 8190,
+   "text": "Journées",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "full-diet"
+  },
+  "full-diet-6": {
+   "x": 0,
+   "y": 9830,
+   "text": "Suppressions, onglets vides, valeurs d'un complément, anglais",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "full-diet"
+  },
+  "full-diet-mobile-0": {
+   "x": 0,
+   "y": -250,
+   "text": "Accueil et profils",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "full-diet-mobile"
+  },
+  "full-diet-mobile-1": {
+   "x": 0,
+   "y": 3550,
+   "text": "Repas et journées",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "full-diet-mobile"
+  },
+  "ecrans-0": {
+   "x": 0,
+   "y": -250,
+   "text": "Connexion et inscription",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "ecrans"
+  },
+  "ecrans-1": {
+   "x": 0,
+   "y": 1110,
+   "text": "Compléments",
+   "kind": "title1",
+   "maxW": 10560,
+   "page": "ecrans"
+  },
+  "ecrans-2": {
+   "x": 0,
+   "y": 2710,
+   "text": "Menu, notifications et réglages",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "ecrans"
+  },
+  "mobile-0": {
+   "x": 0,
+   "y": -250,
+   "text": "Découvrir",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "mobile"
+  },
+  "mobile-1": {
+   "x": 0,
+   "y": 1054,
+   "text": "Gérer",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "mobile"
+  },
+  "etats-0": {
+   "x": 0,
+   "y": -250,
+   "text": "Cas particuliers",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "etats"
+  },
+  "etats-1": {
+   "x": 0,
+   "y": 1110,
+   "text": "Composants à reprendre",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "etats"
+  },
+  "directions-0": {
+   "x": 0,
+   "y": -250,
+   "text": "A : indigo, grandes photos",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "directions"
+  },
+  "directions-1": {
+   "x": 0,
+   "y": 1610,
+   "text": "B : neutre, cartes compactes",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "directions"
+  },
+  "directions-2": {
+   "x": 0,
+   "y": 3030,
+   "text": "C : émeraude, jours restants en grand",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "directions"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Home.dc.html",
+  "Home-dark.dc.html",
+  "Guest.dc.html",
+  "Home-first.dc.html",
+  "Home-later.dc.html",
+  "Mine-meals.dc.html",
+  "Mine-days.dc.html",
+  "Mine.dc.html",
+  "Mine-days-dark.dc.html",
+  "Profile-days.dc.html",
+  "Profile-meals.dc.html",
+  "Profile.dc.html",
+  "Profile-dark.dc.html",
+  "Meal.dc.html",
+  "Meal-mine-dark.dc.html",
+  "Meal-edit.dc.html",
+  "Meal-search.dc.html",
+  "FoodForm.dc.html",
+  "Foods.dc.html",
+  "Day.dc.html",
+  "Day-mine-dark.dc.html",
+  "Day-edit.dc.html",
+  "Day-sort.dc.html",
+  "Meal-delete.dc.html",
+  "Empty-meals.dc.html",
+  "Empty-days.dc.html",
+  "Whey.dc.html",
+  "Whey-edit.dc.html",
+  "English.dc.html",
+  "m-Home.dc.html",
+  "m-Home-dark.dc.html",
+  "m-Mine-meals.dc.html",
+  "m-Mine-days-dark.dc.html",
+  "m-Profile-days.dc.html",
+  "m-Tabs.dc.html",
+  "m-Meal.dc.html",
+  "m-Meal-edit.dc.html",
+  "m-Meal-search-dark.dc.html",
+  "m-Food.dc.html",
+  "m-Day-dark.dc.html",
+  "m-Day-edit.dc.html",
+  "Auth.dc.html",
+  "Login-dark.dc.html",
+  "Register.dc.html",
+  "Register-dark.dc.html",
+  "Mine-dark.dc.html",
+  "Details.dc.html",
+  "Details-dark.dc.html",
+  "Stock.dc.html",
+  "Stock-dark.dc.html",
+  "Add.dc.html",
+  "Edit-dark.dc.html",
+  "Menu.dc.html",
+  "Notifications-dark.dc.html",
+  "Settings.dc.html",
+  "Settings-dark.dc.html",
+  "m-Login.dc.html",
+  "m-Menu.dc.html",
+  "m-Notifications.dc.html",
+  "m-Profile.dc.html",
+  "m-Details-dark.dc.html",
+  "m-Mine.dc.html",
+  "m-Mine-dark.dc.html",
+  "m-Stock.dc.html",
+  "m-Add-dark.dc.html",
+  "m-Settings.dc.html",
+  "Empty.dc.html",
+  "Delete.dc.html",
+  "Admin.dc.html",
+  "Navbar.dc.html",
+  "SupplementDialog.dc.html",
+  "SupplementForm.dc.html",
+  "MealDialog.dc.html",
+  "MealForm.dc.html",
+  "FoodsDialog.dc.html",
+  "DayDialog.dc.html",
+  "DayForm.dc.html",
+  "SortDialog.dc.html",
+  "A-light.dc.html",
+  "A-dark.dc.html",
+  "B-light.dc.html",
+  "B-dark.dc.html",
+  "C-light.dc.html",
+  "C-dark.dc.html",
+  "Artboard-v1r7.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "full-diet",
+   "name": "Full Diet v0.2.0"
+  },
+  {
+   "id": "full-diet-mobile",
+   "name": "Full Diet mobile"
+  },
+  {
+   "id": "ecrans",
+   "name": "Écrans de la v0.1"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile de la v0.1"
+  },
+  {
+   "id": "etats",
+   "name": "États et composants"
+  },
+  {
+   "id": "directions",
+   "name": "Directions d'origine"
+  },
+  {
+   "id": "page-o4z4xa",
+   "name": "Page 5"
+  }
+ ],
+ "title": "Maquettes WDAWT"
+}

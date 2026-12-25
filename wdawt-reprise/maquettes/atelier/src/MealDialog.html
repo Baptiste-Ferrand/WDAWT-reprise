@@ -1,0 +1,65 @@
+{"title": "Fiche d'un repas", "size": [1440, 860], "props": {"item": {"editor": null}, "mine": {"editor": null}, "admin": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onEdit": {"editor": null}, "onCopy": {"editor": null}, "onDelete": {"editor": null}}}
+---
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="{{ v.name }}" style="max-width: 880px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}">[[i:x]]</button>
+    <div class="view">
+      <div class="view-head">
+        <h2>{{ v.name }}</h2>
+        <sc-if value="{{ v.text }}" hint-placeholder-val="{{ true }}"><p class="muted">{{ v.text }}</p></sc-if>
+      </div>
+      <sc-if value="{{ v.some }}" hint-placeholder-val="{{ true }}">
+        <div class="band">
+          <div class="band-kcal"><b>{{ v.kcal }}</b><span class="muted">{{ v.weight }}</span></div>
+          <div class="band-more">[[inc:split v]][[inc:macros v]]</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ v.hasFoods }}" hint-placeholder-val="{{ true }}">
+        <table class="table">
+          <thead><tr><th scope="col" style="width: 36%">[[t:Aliments|Foods]]</th><th scope="col" class="num" style="width: 11%">[[t:Quantité|Amount]]</th><th scope="col" class="num" style="width: 11%">Calories</th><th scope="col" class="num wide" style="width: 11%">[[t:Glucides|Carbs]]</th><th scope="col" class="num wide" style="width: 11%">[[t:Protéines|Protein]]</th><th scope="col" class="num wide" style="width: 10%">[[t:Fibres|Fibre]]</th><th scope="col" class="num wide" style="width: 10%">[[t:Lipides|Fat]]</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ v.foods }}" as="r" hint-placeholder-count="3">
+              <tr><th scope="row">{{ r.name }}</th><td class="num">{{ r.q }}</td><td class="num"><b>{{ r.kcal }}</b></td><td class="num wide">{{ r.carb }}</td><td class="num wide">{{ r.prot }}</td><td class="num wide">{{ r.fib }}</td><td class="num wide">{{ r.fat }}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </sc-if>
+      <sc-if value="{{ v.hasTakes }}" hint-placeholder-val="{{ true }}">
+        <table class="table">
+          <thead><tr><th scope="col" style="width: 36%">[[t:Compléments|Supplements]]</th><th scope="col" class="num" style="width: 11%">[[t:Quantité|Amount]]</th><th scope="col" class="{{ countClass }}" style="width: 11%"><sc-if value="{{ counted }}" hint-placeholder-val="{{ false }}">Calories</sc-if></th><th scope="col" class="num wide" style="width: 11%"><sc-if value="{{ counted }}" hint-placeholder-val="{{ false }}">[[t:Glucides|Carbs]]</sc-if></th><th scope="col" class="num wide" style="width: 11%"><sc-if value="{{ counted }}" hint-placeholder-val="{{ false }}">[[t:Protéines|Protein]]</sc-if></th><th scope="col" class="num wide" style="width: 10%"><sc-if value="{{ counted }}" hint-placeholder-val="{{ false }}">[[t:Fibres|Fibre]]</sc-if></th><th scope="col" class="num wide" style="width: 10%"><sc-if value="{{ counted }}" hint-placeholder-val="{{ false }}">[[t:Lipides|Fat]]</sc-if></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ v.takes }}" as="t" hint-placeholder-count="2">
+              <tr><th scope="row"><span class="cell">[[inc:mini t]]<span>{{ t.name }}</span></span></th><td class="num">{{ t.q }}</td><td class="{{ countClass }}"><b>{{ t.kcal }}</b></td><td class="num wide">{{ t.carb }}</td><td class="num wide">{{ t.prot }}</td><td class="num wide">{{ t.fib }}</td><td class="num wide">{{ t.fat }}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </sc-if>
+      <sc-if value="{{ v.official }}" hint-placeholder-val="{{ true }}"><p class="source">[[t:Valeurs des aliments : table Ciqual 2025, Anses.|Food values: Ciqual table 2025, Anses.]]</p></sc-if>
+    </div>
+    <sc-if value="{{ footer }}" hint-placeholder-val="{{ false }}">
+      <div class="dialog-foot three">
+        <button class="btn btn-danger left" onClick="{{ onDelete }}">[[i:trash]][[t:Supprimer|Delete]]</button>
+        <sc-if value="{{ mine }}" hint-placeholder-val="{{ true }}"><button class="btn btn-outline" onClick="{{ onCopy }}">[[i:copy]][[t:Dupliquer|Duplicate]]</button><button class="btn btn-outline" onClick="{{ onEdit }}">[[i:pencil]][[t:Modifier|Edit]]</button></sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</div>
+---
+class Component extends DCLogic {
+  /*PARTAGE*/
+  renderVals() {
+    const p = this.props, alone = !p.nested, fr = (p.lang ?? 'fr') === 'fr';
+    const w = p.item ? null : this.world();
+    const v = p.item ?? this.mealView(w.meals.poulet, w, fr);
+    const mine = alone || p.mine === true;
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined,
+      v, mine, footer: mine || p.admin === true, counted: v.takes.some((t) => t.v), countClass: v.takes.some((t) => t.v) ? 'num' : 'num wide',
+      onClose: p.onClose, onEdit: p.onEdit, onCopy: p.onCopy, onDelete: p.onDelete,
+      a: { close: fr ? 'Fermer' : 'Close' },
+    };
+  }
+}

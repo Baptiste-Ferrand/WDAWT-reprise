@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ranger mes journées</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wdawt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="{{ a.title }}" style="max-width: 480px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dialog-head"><h2><span lang="fr">Ranger mes journées</span><span lang="en">Reorder my days</span></h2><p class="muted"><span lang="fr">La première s'ouvre à l'accueil.</span><span lang="en">The first one opens on the home page.</span></p></div>
+    <div class="dialog-body">
+      <div class="lines">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+          <div class="line sort-line"><span class="line-name"><b>{{ r.name }}</b></span><button class="icon-btn" aria-label="{{ r.upLabel }}" disabled="{{ r.first }}" onClick="{{ r.up }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button><button class="icon-btn" aria-label="{{ r.downLabel }}" disabled="{{ r.last }}" onClick="{{ r.down }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button></div>
+        </sc-for>
+      </div>
+    </div>
+    <div class="dialog-foot"><button class="btn btn-outline" onClick="{{ onClose }}"><span lang="fr">Annuler</span><span lang="en">Cancel</span></button><button class="btn btn-primary" onClick="{{ onSave }}"><span lang="fr">Enregistrer</span><span lang="en">Save</span></button></div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"items": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onSave": {"editor": null}, "$preview": {"width": 1440, "height": 720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { list: props.items ?? [{ id: 'on', name: 'Journée ON' }, { id: 'off', name: 'Journée OFF' }, { id: 'dimanche', name: 'Dimanche en famille' }] };
+  }
+  renderVals() {
+    const p = this.props, alone = !p.nested, fr = (p.lang ?? 'fr') === 'fr', list = this.state.list;
+    const move = (k, by) => () => { const next = [...list]; [next[k], next[k + by]] = [next[k + by], next[k]]; this.setState({ list: next }); };
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined, onClose: p.onClose, onSave: () => p.onSave && p.onSave(list.map((x) => x.id)),
+      rows: list.map((x, k) => ({ name: x.name, first: k === 0, last: k === list.length - 1, up: move(k, -1), down: move(k, 1), upLabel: fr ? `Monter ${x.name}` : `Move ${x.name} up`, downLabel: fr ? `Descendre ${x.name}` : `Move ${x.name} down` })),
+      a: fr ? { close: 'Fermer', title: 'Ranger mes journées' } : { close: 'Close', title: 'Reorder my days' },
+    };
+  }
+}
+</script>
+</body>
+</html>

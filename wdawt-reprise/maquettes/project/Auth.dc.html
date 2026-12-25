@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Connexion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wdawt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ rootClass }}" data-lang="{{ lang }}">
+<div class="auth">
+  <aside class="auth-art">
+    <div class="wall" aria-hidden="true"><sc-for list="{{ wall }}" as="c" hint-placeholder-count="28"><span><i class="{{ c.top }}"></i><i class="{{ c.bottom }}"></i></span></sc-for></div>
+    <div>
+      <h1>What Drugs Are We Taking</h1>
+      <p><span lang="fr">Rassure-toi, on ne parle que de repas et de compléments alimentaires.</span><span lang="en">Relax, it's only about meals and food supplements.</span></p>
+    </div>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-top">
+      <span class="wordmark auth-small"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"/><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"/></g></svg>WDAWT</span>
+      <span style="display: flex; gap: 4px">
+        <button class="btn btn-ghost" aria-label="{{ a.lang }}" onClick="{{ swapLang }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>{{ langCode }}</button>
+        <button class="icon-btn" aria-label="{{ a.theme }}" onClick="{{ swapTheme }}">
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"/></svg></sc-if>
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></sc-if>
+        </button>
+      </span>
+    </div>
+    <div class="auth-strip" aria-hidden="true"><sc-for list="{{ strip }}" as="c" hint-placeholder-count="9"><span><i class="{{ c.top }}"></i><i class="{{ c.bottom }}"></i></span></sc-for></div>
+    <sc-if value="{{ login }}" hint-placeholder-val="{{ true }}">
+      <div class="auth-form">
+        <h2><span lang="fr">Connexion</span><span lang="en">Log in</span></h2>
+        <div class="field"><label class="label" for="l-mail">E-mail</label><input class="input" id="l-mail" type="email" value="{{ mail }}" onChange="{{ setMail }}"></div>
+        <div class="field"><label class="label" for="l-pass"><span lang="fr">Mot de passe</span><span lang="en">Password</span></label><span class="input-wrap"><input class="input" id="l-pass" type="{{ passType }}" value="{{ pass }}" onChange="{{ setPass }}"><button class="icon-btn" aria-label="{{ a.show }}" onClick="{{ peek }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></button></span></div>
+        <sc-if value="{{ errors }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">E-mail ou mot de passe incorrect.</span><span lang="en">Wrong e-mail or password.</span></p></sc-if>
+        <button class="btn btn-primary btn-wide" onClick="{{ enter }}"><span lang="fr">Se connecter</span><span lang="en">Log in</span></button>
+        <div class="auth-foot">
+          <p><span lang="fr">Pas encore de compte ?</span><span lang="en">No account yet?</span><button class="link-btn" onClick="{{ goRegister }}"><span lang="fr">Créer un compte</span><span lang="en">Sign up</span></button></p>
+          <button class="link-btn quiet" onClick="{{ visit }}"><span lang="fr">Voir les membres sans me connecter</span><span lang="en">Browse members without logging in</span></button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ register }}" hint-placeholder-val="{{ false }}">
+      <div class="auth-form">
+        <h2><span lang="fr">Créer un compte</span><span lang="en">Sign up</span></h2>
+        <div class="field"><label class="label" for="r-name"><span lang="fr">Nom d'utilisateur</span><span lang="en">Username</span></label><input class="{{ nameClass }}" id="r-name" maxlength="30" value="{{ name }}" onChange="{{ setName }}">
+          <sc-if value="{{ errors }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Ce nom est déjà pris.</span><span lang="en">This username is taken.</span></p></sc-if>
+          <sc-if value="{{ fine }}" hint-placeholder-val="{{ true }}"><span class="hint"><span lang="fr">De 3 à 30 caractères, visible par tous.</span><span lang="en">3 to 30 characters, visible to everyone.</span></span></sc-if>
+        </div>
+        <div class="field"><label class="label" for="r-mail">E-mail</label><input class="input" id="r-mail" type="email" value="{{ mail }}" onChange="{{ setMail }}"><span class="hint"><span lang="fr">Jamais affiché aux autres.</span><span lang="en">Never shown to others.</span></span></div>
+        <div class="field"><label class="label" for="r-pass"><span lang="fr">Mot de passe</span><span lang="en">Password</span></label><span class="input-wrap"><input class="{{ passClass }}" id="r-pass" type="{{ passType }}" value="{{ pass }}" onChange="{{ setPass }}"><button class="icon-btn" aria-label="{{ a.show }}" onClick="{{ peek }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+          <sc-if value="{{ errors }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Il faut au moins 8 caractères.</span><span lang="en">Use at least 8 characters.</span></p></sc-if>
+          <sc-if value="{{ fine }}" hint-placeholder-val="{{ true }}"><span class="hint"><span lang="fr">Au moins 8 caractères.</span><span lang="en">At least 8 characters.</span></span></sc-if>
+        </div>
+        <button class="btn btn-primary btn-wide" onClick="{{ enter }}"><span lang="fr">Créer mon compte</span><span lang="en">Create my account</span></button>
+        <div class="auth-foot"><p><span lang="fr">Déjà un compte ?</span><span lang="en">Already have an account?</span><button class="link-btn" onClick="{{ goLogin }}"><span lang="fr">Se connecter</span><span lang="en">Log in</span></button></p></div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode": {"editor": "enum", "options": ["login", "register"], "default": "login"}, "theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "errors": {"editor": "boolean", "default": false}, "go": {"editor": null}, "onTheme": {"editor": null}, "onLang": {"editor": null}, "$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, lang: null, mode: null, shown: false, mail: null, pass: null, name: null };
+  }
+  renderVals() {
+    const p = this.props, s = this.state;
+    const theme = s.theme ?? p.theme ?? 'light';
+    const lang = s.lang ?? p.lang ?? 'fr';
+    const fr = lang === 'fr';
+    const mode = p.go ? p.mode ?? 'login' : s.mode ?? p.mode ?? 'login';
+    const errors = p.errors === true || p.errors === 'true';
+    const go = (where) => () => { if (p.go) p.go(where); else if (where === 'login' || where === 'register') this.setState({ mode: where }); };
+    // Two-tone capsules. The order is fixed so that the pattern never changes between two visits.
+    const pairs = '12 43 15 31 24 53 13 34 21 42 13 25 41 32 51 23 34 12 45 13 21 14 35 23 41 12 53 31'.split(' ');
+    const half = (pair) => ({ top: `w${pair[0]}`, bottom: `w${pair[1]}` });
+    const setTheme = (v) => (p.onTheme ? p.onTheme(v) : this.setState({ theme: v }));
+    const setLang = (v) => (p.onLang ? p.onLang(v) : this.setState({ lang: v }));
+    return {
+      lang, errors, fine: !errors, login: mode === 'login', register: mode === 'register',
+      rootClass: ['app', theme === 'dark' && 'dark'].filter(Boolean).join(' '),
+      wall: pairs.map(half), strip: '12 45 15 51 24 21 42 14 25'.split(' ').map(half),
+      mail: s.mail ?? 'camille@example.com', setMail: (e) => this.setState({ mail: e.target.value }),
+      pass: s.pass ?? (errors && mode === 'register' ? 'magnes' : 'motdepasse'), setPass: (e) => this.setState({ pass: e.target.value }),
+      name: s.name ?? 'Camille', setName: (e) => this.setState({ name: e.target.value }),
+      nameClass: errors ? 'input bad' : 'input', passClass: errors ? 'input bad' : 'input',
+      passType: s.shown ? 'text' : 'password', peek: () => this.setState({ shown: !s.shown }),
+      enter: go('home'), goRegister: go('register'), goLogin: go('login'), visit: go('visit'),
+      swapTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark'), swapLang: () => setLang(fr ? 'en' : 'fr'),
+      isLight: theme !== 'dark', isDark: theme === 'dark', langCode: fr ? 'FR' : 'EN',
+      a: fr ? { lang: 'Changer de langue', theme: theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre', show: 'Afficher le mot de passe' } : { lang: 'Change language', theme: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', show: 'Show the password' },
+    };
+  }
+}
+</script>
+</body>
+</html>

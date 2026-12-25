@@ -1,0 +1,54 @@
+{"title": "Mes aliments", "size": [1440, 760], "props": {"saved": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onFood": {"editor": null}}}
+---
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<sc-if value="{{ onList }}" hint-placeholder-val="{{ true }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="{{ a.title }}" style="max-width: 880px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}">[[i:x]]</button>
+    <div class="view">
+      <div class="view-head"><h2>[[t:Mes aliments|My foods]]</h2><p class="muted">[[t:Ceux que tu as créés. Si tu corriges une valeur, tes repas suivent.|The ones you created. When you correct a value, your meals follow.]]</p></div>
+      <sc-if value="{{ some }}" hint-placeholder-val="{{ true }}">
+        <table class="table">
+          <thead><tr><th scope="col" style="width: 28%">[[t:Pour 100 g ou 100 ml|For 100 g or 100 ml]]</th><th scope="col" class="num" style="width: 12%">Calories</th><th scope="col" class="num wide" style="width: 12%">[[t:Glucides|Carbs]]</th><th scope="col" class="num wide" style="width: 12%">[[t:Protéines|Protein]]</th><th scope="col" class="num wide" style="width: 11%">[[t:Fibres|Fibre]]</th><th scope="col" class="num wide" style="width: 11%">[[t:Lipides|Fat]]</th><th scope="col" style="width: 14%"><br></th></tr></thead>
+          <tbody><sc-for list="{{ rows }}" as="r" hint-placeholder-count="3"><tr><th scope="row"><b>{{ r.name }}</b></th><td class="num">{{ r.kcal }}</td><td class="num wide">{{ r.carb }}</td><td class="num wide">{{ r.prot }}</td><td class="num wide">{{ r.fib }}</td><td class="num wide">{{ r.fat }}</td><td class="act"><button class="icon-btn" aria-label="{{ r.editLabel }}" onClick="{{ r.edit }}">[[i:pencil]]</button><button class="icon-btn" aria-label="{{ r.dropLabel }}" onClick="{{ r.ask }}">[[i:trash]]</button></td></tr></sc-for></tbody>
+        </table>
+      </sc-if>
+      <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p class="muted">[[t:Aucun pour l'instant. Crée un aliment quand la recherche ne le trouve pas.|None yet. Create a food when the search does not find it.]]</p></sc-if>
+    </div>
+    <div class="dialog-foot"><button class="btn btn-outline" onClick="{{ add }}">[[i:plus]][[t:Créer un aliment|Create a food]]</button></div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ onForm }}" hint-placeholder-val="{{ false }}"><dc-import name="FoodForm" nested="{{ true }}" lang="{{ lang }}" item="{{ edited }}" on-close="{{ back }}" on-save="{{ save }}" hint-size="100%,100%"></dc-import></sc-if>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+  <div class="overlay"><div class="dialog" role="alertdialog" style="max-width: 460px">
+    <div class="dialog-head"><h2>{{ asking.title }}</h2></div>
+    <div class="dialog-body"><p class="muted">{{ asking.text }}</p></div>
+    <div class="dialog-foot"><button class="btn btn-outline" onClick="{{ back }}">[[t:Annuler|Cancel]]</button><button class="btn btn-destroy" onClick="{{ asking.go }}">[[i:trash]][[t:Supprimer|Delete]]</button></div>
+  </div></div>
+</sc-if>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 'list', id: null }; }
+  /*PARTAGE*/
+  renderVals() {
+    const p = this.props, s = this.state, alone = !p.nested, fr = (p.lang ?? 'fr') === 'fr';
+    const w = this.world(p.saved), foods = Object.values(w.foods).filter((f) => f.mine), food = w.foods[s.id];
+    const used = (id) => Object.values(w.meals).filter((m) => m.owner === 'camille' && m.foods.some(([x]) => x === id)).map((m) => m.name);
+    const names = food ? used(food.id) : [];
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined, lang: p.lang ?? 'fr', onClose: p.onClose,
+      onList: s.step !== 'form', onForm: s.step === 'form', some: foods.length > 0, none: foods.length === 0,
+      rows: foods.map((f) => ({ name: f.fr, kcal: this.kcal(f.kcal, fr), carb: this.exact(f.carb, fr), prot: this.exact(f.prot, fr), fib: this.exact(f.fib, fr), fat: this.exact(f.fat, fr), edit: () => this.setState({ step: 'form', id: f.id }), ask: () => this.setState({ step: 'ask', id: f.id }), editLabel: fr ? `Modifier ${f.fr}` : `Edit ${f.fr}`, dropLabel: fr ? `Supprimer ${f.fr}` : `Delete ${f.fr}` })),
+      add: () => this.setState({ step: 'form', id: null }), back: () => this.setState({ step: 'list', id: null }), edited: food ?? { name: '' },
+      save: (values) => { const id = s.id ?? `f-${foods.length + 1}`; if (p.onFood) p.onFood(id, { ...values, id, mine: true }); this.setState({ step: 'list', id: null }); },
+      asking: s.step === 'ask' && food ? {
+        title: fr ? `Supprimer ${food.fr}\u00a0?` : `Delete ${food.fr}?`, go: () => { if (p.onFood) p.onFood(food.id, null); this.setState({ step: 'list', id: null }); },
+        text: names.length ? (fr ? `Cet aliment est dans ${names.length} repas\u00a0: ${names.join(', ')}. Il en sera retiré, et le total changera. C\'est définitif.` : `This food is in ${names.length} meal${names.length > 1 ? 's' : ''}: ${names.join(', ')}. It will be removed, and the total will change. This can\'t be undone.`) : fr ? 'Aucun repas ne l\'utilise. C\'est définitif.' : 'No meal uses it. This can\'t be undone.',
+      } : null,
+      a: fr ? { close: 'Fermer', title: 'Mes aliments' } : { close: 'Close', title: 'My foods' },
+    };
+  }
+}

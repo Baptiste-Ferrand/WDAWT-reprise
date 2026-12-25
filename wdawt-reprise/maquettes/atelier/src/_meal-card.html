@@ -1,0 +1,6 @@
+<button class="eat" onClick="{{ §.view }}">
+  <span class="eat-top"><span class="eat-name">{{ §.name }}</span><sc-if value="{{ §.some }}" hint-placeholder-val="{{ true }}"><span class="eat-kcal">{{ §.kcal }}</span></sc-if><span class="eat-sub">{{ §.sub }}</span></span>
+  <sc-if value="{{ §.some }}" hint-placeholder-val="{{ true }}"><span class="eat-body">[[inc:split §]][[inc:macros §]]</span></sc-if>
+  <sc-if value="{{ §.onlyTakes }}" hint-placeholder-val="{{ false }}"><span class="takes"><sc-for list="{{ §.takes }}" as="t" hint-placeholder-count="2"><span class="take">[[inc:mini t]]<span><b>{{ t.name }}</b><span class="muted">{{ t.q }}</span></span></span></sc-for></span></sc-if>
+  <sc-if value="{{ §.both }}" hint-placeholder-val="{{ true }}"><span class="eat-foot"><span class="minis"><sc-for list="{{ §.takes }}" as="t" hint-placeholder-count="2">[[inc:mini t]]</sc-for></span><span>{{ §.takeNames }}</span></span></sc-if>
+</button>

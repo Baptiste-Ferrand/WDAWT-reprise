@@ -1,0 +1,126 @@
+{"title": "Créer un repas", "size": [1440, 1000], "props": {"item": {"editor": null}, "saved": {"editor": null}, "query": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onSave": {"editor": null}, "onFood": {"editor": null}}}
+---
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<sc-if value="{{ onMeal }}" hint-placeholder-val="{{ true }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog full" role="dialog" aria-modal="true" aria-label="{{ a.title }}" style="max-width: 720px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}">[[i:x]]</button>
+    <div class="dialog-head">
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><h2>[[t:Créer un repas|Create a meal]]</h2></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><h2>[[t:Modifier le repas|Edit the meal]]</h2></sc-if>
+    </div>
+    <div class="dialog-body">
+      <div class="field"><label class="label" for="m-name">[[t:Nom|Name]]</label><input class="{{ nameClass }}" id="m-name" maxlength="100" value="{{ f.name }}" placeholder="{{ a.name }}" onChange="{{ setName }}"><sc-if value="{{ nameMissing }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:Il faut un nom.|Give it a name.]]</p></sc-if></div>
+      <div class="group">
+        <label class="label" for="m-food">[[t:Aliments|Foods]]</label>
+        <div class="search">
+          [[i:search]]<input class="input" id="m-food" role="combobox" aria-expanded="{{ searching }}" autocomplete="off" value="{{ q }}" placeholder="{{ a.food }}" onChange="{{ setQuery }}">
+          <sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
+            <div class="results">
+              <sc-for list="{{ results }}" as="r" hint-placeholder-count="5"><button class="result" onClick="{{ r.pick }}"><span>{{ r.name }}<sc-if value="{{ r.mine }}" hint-placeholder-val="{{ false }}"><span class="chip">[[t:Perso|Mine]]</span></sc-if></span><span class="muted">{{ r.kcal }}</span></button></sc-for>
+              <sc-if value="{{ noResult }}" hint-placeholder-val="{{ false }}"><p class="source">{{ noResult }}</p></sc-if>
+              <hr>
+              <button class="link-btn" onClick="{{ newFood }}">[[i:plus]]{{ newFoodText }}</button>
+              <p class="source">[[t:Calories pour 100 g. Table Ciqual 2025, Anses.|Calories for 100 g. Ciqual table 2025, Anses.]]</p>
+            </div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ hasFoods }}" hint-placeholder-val="{{ true }}">
+          <div class="lines"><sc-for list="{{ foods }}" as="l" hint-placeholder-count="3"><div class="line"><span class="line-name"><b>{{ l.name }}</b><span class="muted">{{ l.per }}</span></span><span class="input-wrap"><input class="{{ l.className }}" inputmode="decimal" aria-label="{{ l.label }}" value="{{ l.q }}" onChange="{{ l.set }}"><span class="suffix">{{ l.unit }}</span></span><span class="line-kcal">{{ l.kcal }}</span><button class="icon-btn" aria-label="{{ l.dropLabel }}" onClick="{{ l.drop }}">[[i:x]]</button></div></sc-for></div>
+        </sc-if>
+      </div>
+      <div class="group">
+        <span class="label">[[t:Compléments|Supplements]] <span class="muted">[[t:(facultatif)|(optional)]]</span></span>
+        <sc-if value="{{ hasSupps }}" hint-placeholder-val="{{ true }}">
+          <div class="lines"><sc-for list="{{ supps }}" as="l" hint-placeholder-count="2"><div class="line supp-line"><span class="line-name">[[inc:mini l]]<span><b>{{ l.name }}</b><span class="muted">{{ l.per }}</span></span></span><span class="{{ l.wrap }}"><input class="{{ l.className }}" inputmode="decimal" aria-label="{{ l.label }}" value="{{ l.q }}" onChange="{{ l.set }}"><span class="suffix">{{ l.unit }}</span></span><button class="icon-btn" aria-label="{{ l.dropLabel }}" onClick="{{ l.drop }}">[[i:x]]</button></div></sc-for></div>
+        </sc-if>
+        <sc-if value="{{ canPick }}" hint-placeholder-val="{{ true }}">
+          <div class="search">
+            <button class="btn btn-outline add-line" aria-haspopup="listbox" aria-expanded="{{ picking }}" onClick="{{ togglePick }}">[[i:plus]][[t:Ajouter un complément|Add a supplement]]</button>
+            <sc-if value="{{ picking }}" hint-placeholder-val="{{ false }}"><div class="results"><sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><button class="result take" onClick="{{ c.pick }}">[[inc:mini c]]<span>{{ c.name }}</span><span class="muted">{{ c.dose }}</span></button></sc-for></div></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]][[t:Ajoute au moins un aliment ou un complément.|Add at least one food or supplement.]]</p></sc-if>
+      </div>
+      <div class="field"><label class="label" for="m-text">Notes <span class="muted">[[t:(facultatif)|(optional)]]</span></label><textarea class="input" id="m-text" maxlength="2000" rows="2" value="{{ f.text }}" placeholder="{{ a.text }}" onChange="{{ setText }}"></textarea></div>
+    </div>
+    <div class="dialog-total" aria-live="polite"><b>{{ t.kcal }}</b>[[inc:macros t]]</div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" onClick="{{ onClose }}">[[t:Annuler|Cancel]]</button>
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ save }}">[[t:Créer le repas|Create the meal]]</button></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{ save }}">[[t:Enregistrer|Save]]</button></sc-if>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ onNewFood }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="FoodForm" nested="{{ true }}" lang="{{ lang }}" in-meal="{{ true }}" item="{{ draft }}" on-close="{{ leaveFood }}" on-save="{{ saveFood }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const it = props.item ?? { id: 'poulet', name: 'Poulet, riz et haricots verts', foods: [['riz', 200], ['poulet', 150], ['haricot', 350]], supps: [['creatine', 5], ['omega', 1]], text: '' };
+    const text = (n) => String(n).replace('.', ',');
+    this.state = { name: it.name, text: it.text ?? '', foods: it.foods.map(([id, q]) => [id, text(q)]), supps: it.supps.map(([id, q]) => [id, text(q)]), q: null, picking: false, step: 'meal', tried: false, own: {} };
+  }
+  /*PARTAGE*/
+  plain(text) { return ` ${text.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()}`; }
+  // The start of each word, without accents. A plural also finds the singular.
+  search(foods, text, fr) {
+    const words = this.plain(text).trim().split(' ').filter(Boolean);
+    const found = foods.map((f) => ({ f, name: fr ? f.fr : f.en ?? f.fr })).map((x) => ({ ...x, plain: this.plain(x.name) }))
+      .filter((x) => words.every((word) => x.plain.includes(` ${word}`) || (/[sx]$/.test(word) && word.length > 4 && x.plain.includes(` ${word.slice(0, -1)}`))));
+    const start = words[0] ?? '';
+    return found.sort((a, b) => Number(b.f.mine) - Number(a.f.mine) || Number(!a.plain.startsWith(` ${start.slice(0, 4)}`)) - Number(!b.plain.startsWith(` ${start.slice(0, 4)}`)) || a.name.length - b.name.length).slice(0, 5);
+  }
+  renderVals() {
+    const p = this.props, s = this.state, alone = !p.nested;
+    const fr = (p.lang ?? 'fr') === 'fr', say = (a, b) => (fr ? a : b);
+    const editing = !!(p.item && p.item.id);
+    const w = this.world(p.saved); Object.assign(w.foods, s.own);
+    const number = (q) => Number(String(q).replace(',', '.'));
+    const right = (q) => number(q) > 0;
+    const set = (list, k, value) => this.setState({ [list]: s[list].map((x, i) => (i === k ? [x[0], value] : x)) });
+    const drop = (list, k) => this.setState({ [list]: s[list].filter((_, i) => i !== k) });
+    const foods = s.foods.map(([id, q], k) => {
+      const f = w.foods[id], name = fr ? f.fr : f.en ?? f.fr, unit = f.unit === 'milliliter' ? 'ml' : 'g';
+      return { name, q, unit, per: `${this.kcal(f.kcal, fr)} ${say('pour', 'for')} 100\u00a0${unit}`, kcal: right(q) ? this.kcal((f.kcal * number(q)) / 100, fr) : '', className: s.tried && !right(q) ? 'input bad' : 'input', set: (e) => set('foods', k, e.target.value), drop: () => drop('foods', k), label: say(`Quantité de ${name}`, `Amount of ${name}`), dropLabel: say(`Retirer ${name}`, `Remove ${name}`) };
+    });
+    const unitOf = (x, n) => this.amount(n, x.unit, fr).replace(/^[\d.,]+\s/, '');
+    const supps = s.supps.map(([id, q], k) => {
+      const x = w.supps[id], n = number(q) || 0, gives = x.nut && this.times(x.nut, x.unit === 'gram' || x.unit === 'milliliter' ? n / 100 : n);
+      return { name: x.name, img: x.img, noImg: !x.img, q, unit: unitOf(x, number(q) || 0), wrap: x.unit === 'gram' || x.unit === 'milliliter' ? 'input-wrap' : 'input-wrap wide', per: gives ? `${this.kcal(gives.kcal, fr)}, ${this.grams(gives.prot, fr)} ${say('de protéines', 'of protein')}` : '', className: s.tried && !right(q) ? 'input bad' : 'input', set: (e) => set('supps', k, e.target.value), drop: () => drop('supps', k), label: say(`Quantité de ${x.name}`, `Amount of ${x.name}`), dropLabel: say(`Retirer ${x.name}`, `Remove ${x.name}`) };
+    });
+    const values = { name: s.name.trim(), text: s.text.trim(), foods: s.foods.map(([id, q]) => [id, number(q) || 0]), supps: s.supps.map(([id, q]) => [id, number(q) || 0]) };
+    const t = this.mealView({ ...values, id: 'draft' }, w, fr);
+    const q = s.q ?? p.query ?? '', searching = q.trim().length > 1;
+    const found = searching ? this.search(Object.values(w.foods).filter((f) => !s.foods.some(([id]) => id === f.id)), q, fr) : [];
+    const choices = this.suppsOf(p.saved, 'camille').filter((id) => !s.supps.some(([x]) => x === id));
+    const close = () => p.onClose && p.onClose();
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined, lang: p.lang ?? 'fr',
+      onMeal: s.step === 'meal', onNewFood: s.step === 'food', editing, adding: !editing, onClose: close,
+      f: { name: s.name, text: s.text }, setName: (e) => this.setState({ name: e.target.value }), setText: (e) => this.setState({ text: e.target.value }),
+      nameMissing: s.tried && !values.name, nameClass: s.tried && !values.name ? 'input bad' : 'input',
+      q, searching, setQuery: (e) => this.setState({ q: e.target.value, picking: false }),
+      results: found.map(({ f, name }) => ({ name, mine: f.mine, kcal: this.kcal(f.kcal, fr), pick: () => this.setState({ foods: [...s.foods, [f.id, '100']], q: '' }) })),
+      noResult: searching && found.length === 0 ? say(`Aucun aliment pour «\u00a0${q.trim()}\u00a0».`, `No food for “${q.trim()}”.`) : '',
+      newFoodText: found.length ? say('Créer un aliment', 'Create a food') : say(`Créer «\u00a0${q.trim()}\u00a0»`, `Create “${q.trim()}”`),
+      newFood: () => this.setState({ step: 'food' }), draft: { name: found.length ? '' : q.trim().slice(0, 1).toUpperCase() + q.trim().slice(1) },
+      leaveFood: () => this.setState({ step: 'meal' }),
+      saveFood: (food) => { const id = `f-${Object.keys((p.saved?.eat ?? {}).foods ?? {}).length + Object.keys(s.own).length + 1}`, made = { ...food, id, mine: true }; if (p.onFood) p.onFood(id, made); this.setState({ own: { ...s.own, [id]: made }, foods: [...s.foods, [id, '100']], q: '', step: 'meal' }); },
+      foods, hasFoods: foods.length > 0, supps, hasSupps: supps.length > 0, canPick: choices.length > 0, picking: s.picking, togglePick: () => this.setState({ picking: !s.picking, q: '' }),
+      choices: choices.map((id) => { const x = w.supps[id]; return { name: x.name, img: x.img, noImg: !x.img, dose: this.amount(x.amount, x.unit, fr), pick: () => this.setState({ supps: [...s.supps, [id, String(x.amount).replace('.', ',')]], picking: false }) }; }),
+      empty: s.tried && !s.foods.length && !s.supps.length, t,
+      save: () => {
+        if (!values.name || !(s.foods.length + s.supps.length) || [...s.foods, ...s.supps].some(([, n]) => !right(n))) return this.setState({ tried: true });
+        if (p.onSave) p.onSave(values);
+      },
+      a: fr ? { close: 'Fermer', title: 'Repas', name: 'Ex. : Poulet, riz et haricots', food: 'Chercher un aliment : riz, poulet, banane…', text: 'Ex. : la recette, ou le jour où tu le prépares' }
+        : { close: 'Close', title: 'Meal', name: 'E.g. Chicken, rice and beans', food: 'Search for a food: rice, chicken, banana…', text: 'E.g. the recipe, or the day you prepare it' },
+    };
+  }
+}

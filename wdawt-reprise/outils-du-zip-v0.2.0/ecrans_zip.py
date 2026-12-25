@@ -1,0 +1,101 @@
+"""Les écrans du dossier design/v0.2.0 : nom, composant, propriétés, taille, adresse, état, étapes à jouer."""
+T = "{{ true }}"; D = {"theme": "dark"}; S = {"shell": T}; M = {"mine": T}
+PC, TEL = (1440, 900), (390, 844)
+LU = {**S, "view": "meals"}; JO = {**S, "view": "days"}
+KEFIR = [("fill", "#m-food", "kéfir"), ("click", ".results .link-btn"), ("click", "text=100 ml"), ("fill", "#a-kcal", "51"), ("fill", "#a-carb", "4,5"), ("fill", "#a-prot", "3,3"), ("fill", "#a-fat", "2")]
+L = [
+ # Comptes
+ ("login-light", "Auth", {}, PC, "/login", "Visitor"),
+ ("login-error-light", "Auth", {"errors": T}, PC, "/login", "After a refused login (`wrong_credentials`)"),
+ ("login-dark", "Auth", D, PC, "/login", "Visitor"),
+ ("register-errors-light", "Auth", {"mode": "register", "errors": T}, PC, "/register", "After a refused registration (`username_taken`) and a password that is too short"),
+ ("register-dark", "Auth", {"mode": "register", **D}, PC, "/register", "Visitor"),
+ # Accueil
+ ("home-light", "Home", {}, (1440, 1840), "/", "Camille, who has three days. Whole page"),
+ ("home-dark", "Home", D, (1440, 1840), "/", "Whole page"),
+ ("home-first-light", "Home", {"first": T}, (1440, 1450), "/", "A member who has no day yet. Whole page"),
+ ("home-visitor-light", "Home", {"guest": T}, (1440, 1090), "/", "Visitor: no day of their own, no profile menu, no bell. Whole page"),
+ ("home-create-light", "Home", {"creating": T, **S}, PC, "/", "Click « Créer »"),
+ ("profile-menu-light", "Home", {"open": "menu", **S}, PC, "/", "Click the avatar"),
+ ("notifications-dark", "Home", {"open": "notifications", **S, **D}, PC, "/", "Click the bell"),
+ # Profil public
+ ("public-profile-light", "Profile", {}, (1440, 1000), "/users/:userId", "Théo's page, as Camille. Whole page"),
+ ("public-profile-dark", "Profile", D, (1440, 1000), "/users/:userId", "Théo's page, as Camille. Whole page"),
+ ("public-profile-admin-light", "Profile", {"admin": T, **S}, PC, "/users/:userId", "Théo's page, as an admin: adds the button that deletes the account"),
+ ("public-meals-light", "Profile", {"view": "meals"}, (1440, 1090), "/users/:userId/meals", "Whole page"),
+ ("public-meals-dark", "Profile", {"view": "meals", **D}, (1440, 1090), "/users/:userId/meals", "Whole page"),
+ ("public-days-light", "Profile", {"view": "days"}, PC, "/users/:userId/days", "Whole page"),
+ ("supplement-public-light", "Profile", {"open": "wheyTheo", **S}, PC, "/users/:userId?supplement=:id", "Click a card of Théo's page"),
+ ("supplement-public-dark", "Profile", {"open": "wheyTheo", **S, **D}, PC, "/users/:userId?supplement=:id", "Click a card of Théo's page"),
+ ("meal-public-light", "Profile", {**LU, "open": "meal:avoineTheo"}, PC, "/users/:userId/meals?meal=:id", "Click a meal of Théo"),
+ ("day-public-light", "Profile", {**JO, "open": "day:muscu"}, (1440, 1180), "/users/:userId/days?day=:id", "Click a day of Théo"),
+ # Mon profil
+ ("my-profile-light", "Profile", M, (1440, 1030), "/me", "Camille's own page. Whole page"),
+ ("my-profile-dark", "Profile", {**M, **D}, (1440, 1030), "/me", "Camille's own page. Whole page"),
+ ("my-profile-english-light", "Profile", {**M, "lang": "en", "nav": "menu", **S}, PC, "/me", "In English, with the profile menu open"),
+ ("my-profile-empty-light", "Profile", {**M, "blank": T, "nav": "notifications", **S}, PC, "/me", "New account: no picture, no cover, no supplement, reminders off, bell open"),
+ ("my-meals-light", "Profile", {**M, "view": "meals"}, (1440, 1120), "/me/meals", "Whole page"),
+ ("my-meals-empty-light", "Profile", {**M, "blank": T, "view": "meals"}, (1440, 700), "/me/meals", "New account, without a meal"),
+ ("my-days-light", "Profile", {**M, "view": "days"}, (1440, 1200), "/me/days", "Whole page"),
+ ("my-days-dark", "Profile", {**M, "view": "days", **D}, (1440, 1200), "/me/days", "Whole page"),
+ ("my-days-english-light", "Profile", {**M, "view": "days", "lang": "en"}, (1440, 1200), "/me/days", "In English. Whole page"),
+ ("my-days-empty-light", "Profile", {**M, "blank": T, "view": "days"}, (1440, 760), "/me/days", "New account, without a meal: a day needs one first"),
+ # Compléments
+ ("supplement-mine-light", "Profile", {**M, "open": "magnesium", "tab": "details", **S}, PC, "/me?supplement=:id", "Click one of your cards"),
+ ("supplement-nutrition-light", "Profile", {**M, "open": "whey", "tab": "details", **S}, PC, "/me?supplement=:id", "A supplement with a nutrition, used in a meal"),
+ ("supplement-stock-light", "Profile", {**M, "open": "magnesium", "tab": "stock", **S}, PC, "/me?supplement=:id&tab=stock", "Second tab"),
+ ("supplement-stock-low-dark", "Profile", {**M, "open": "d3", "tab": "stock", **S, **D}, PC, "/me?supplement=:id&tab=stock", "A supplement that runs out within 7 days"),
+ ("supplement-stock-first-light", "Profile", {**M, "open": "electrolytes", "tab": "stock", **S}, PC, "/me?supplement=:id&tab=stock", "No purchase yet, and a supplement without a picture"),
+ ("supplement-add-light", "Profile", {**M, "open": "add", **S}, (1440, 1080), "/me?add", "The « + » card, « Créer » or the profile menu. Shown while typing"),
+ ("supplement-edit-dark", "Profile", {**M, "open": "edit:magnesium", **S, **D}, (1440, 1140), "/me?edit=:id", "« Modifier » in the sheet. The unit is locked: it has purchases, and a meal uses it"),
+ ("supplement-edit-nutrition-light", "Profile", {**M, "open": "edit:whey", **S}, (1440, 1200), "/me?edit=:id", "The same form, for a supplement with a nutrition"),
+ ("supplement-delete-light", "Profile", {**M, "open": "delete:whey", **S}, PC, "/me", "« Supprimer » in the sheet. A meal uses it"),
+ ("supplement-added-toast-light", "Profile", {**M, "open": "add", **S}, PC, "/me", "Just after adding a supplement", [("click", ".dialog-foot .btn-primary")]),
+ # Repas
+ ("meal-mine-dark", "Profile", {**M, **LU, "open": "meal:poulet", **D}, PC, "/me/meals?meal=:id", "Click one of your meals"),
+ ("meal-search-light", "Profile", {**M, **LU, "open": "add-meal", "query": "poulet filet"}, PC, "/me/meals?add", "« Créer un repas », while looking for a food"),
+ ("meal-errors-light", "Profile", {**M, **LU, "open": "add-meal"}, PC, "/me/meals?add", "After « Créer le repas » on an empty form", [("click", ".dialog-foot .btn-primary")]),
+ ("meal-edit-light", "Profile", {**M, **LU, "open": "edit-meal:poulet"}, (1440, 1040), "/me/meals?edit=:id", "« Modifier » in the meal"),
+ ("meal-delete-light", "Profile", {**M, **LU, "open": "delete-meal:poulet"}, PC, "/me/meals", "« Supprimer » in a meal that days use"),
+ ("meal-added-toast-light", "Profile", {**M, **LU, "open": "copy-meal:poulet"}, PC, "/me/meals", "Just after duplicating a meal", [("click", ".dialog-foot .btn-primary")]),
+ ("food-add-light", "Profile", {**M, **LU, "open": "add-meal"}, PC, "/me/meals?add", "« Créer » under a search that found nothing. Shown while typing", KEFIR),
+ ("foods-light", "Profile", {**M, **LU, "open": "foods"}, PC, "/me/meals?foods", "« Mes aliments »"),
+ ("food-delete-light", "Profile", {**M, **LU, "open": "foods"}, PC, "/me/meals?foods", "The bin of a food that a meal uses", [("click", "td .icon-btn >> nth=1")]),
+ # Journées
+ ("day-mine-dark", "Profile", {**M, **JO, "open": "day:on", **D}, (1440, 1180), "/me/days?day=:id", "Click one of your days"),
+ ("day-errors-light", "Profile", {**M, **JO, "open": "add-day"}, PC, "/me/days?add", "After « Créer la journée » on an empty form", [("click", ".dialog-foot .btn-primary")]),
+ ("day-edit-light", "Profile", {**M, **JO, "open": "edit-day:on"}, (1440, 1040), "/me/days?edit=:id", "« Modifier » in the day, or on the home page"),
+ ("day-delete-light", "Profile", {**M, **JO, "open": "delete-day:on"}, PC, "/me/days", "« Supprimer » in the day"),
+ ("days-reorder-light", "Profile", {**M, **JO, "open": "sort"}, PC, "/me/days?reorder", "« Ranger »"),
+ # Réglages
+ ("settings-light", "Settings", {}, (1440, 1850), "/settings", "Whole page"),
+ ("settings-dark", "Settings", D, (1440, 1850), "/settings", "Whole page"),
+ ("account-delete-light", "Settings", {"open": "delete", **S}, PC, "/settings", "Last button of the page"),
+ # Téléphone
+ ("mobile-login-light", "Auth", {}, TEL, "/login", "Visitor"),
+ ("mobile-home-light", "Home", {}, (390, 3340), "/", "Whole page"),
+ ("mobile-home-dark", "Home", {**S, **D}, TEL, "/", "Logged in"),
+ ("mobile-profile-menu-light", "Home", {**S, "open": "menu"}, TEL, "/", "Tap the avatar"),
+ ("mobile-notifications-light", "Home", {**S, "open": "notifications"}, TEL, "/", "Tap the bell"),
+ ("mobile-public-profile-light", "Profile", S, TEL, "/users/:userId", "Théo's page"),
+ ("mobile-public-days-light", "Profile", {"view": "days"}, (390, 1150), "/users/:userId/days", "Whole page"),
+ ("mobile-supplement-public-dark", "Profile", {**S, "open": "wheyTheo", **D}, TEL, "/users/:userId?supplement=:id", "Tap a card: the sheet comes from the bottom"),
+ ("mobile-meal-public-light", "Profile", {**LU, "open": "meal:avoineTheo"}, TEL, "/users/:userId/meals?meal=:id", "Tap a meal: the sheet comes from the bottom"),
+ ("mobile-my-profile-light", "Profile", M, (390, 1840), "/me", "Whole page"),
+ ("mobile-my-profile-dark", "Profile", {**M, **D}, (390, 1840), "/me", "Whole page"),
+ ("mobile-my-meals-light", "Profile", {**M, "view": "meals"}, (390, 2170), "/me/meals", "Whole page"),
+ ("mobile-my-days-dark", "Profile", {**M, "view": "days", **D}, (390, 1770), "/me/days", "Whole page"),
+ ("mobile-supplement-stock-low-light", "Profile", {**M, **S, "open": "d3", "tab": "stock"}, TEL, "/me?supplement=:id&tab=stock", "A supplement that runs out within 7 days"),
+ ("mobile-supplement-add-dark", "Profile", {**M, **S, "open": "add", **D}, TEL, "/me?add", "The form takes the whole screen"),
+ ("mobile-meal-search-dark", "Profile", {**M, **LU, "open": "add-meal", "query": "poulet filet", **D}, TEL, "/me/meals?add", "The form takes the whole screen, while looking for a food"),
+ ("mobile-meal-edit-light", "Profile", {**M, **LU, "open": "edit-meal:poulet"}, (390, 1230), "/me/meals?edit=:id", "The whole form"),
+ ("mobile-food-add-light", "Profile", {**M, **LU, "open": "add-meal"}, TEL, "/me/meals?add", "« Créer » under a search that found nothing. Shown while typing", KEFIR),
+ ("mobile-day-mine-dark", "Profile", {**M, **JO, "open": "day:on", **D}, TEL, "/me/days?day=:id", "Tap one of your days: the sheet comes from the bottom"),
+ ("mobile-day-edit-light", "Profile", {**M, **JO, "open": "edit-day:on"}, (390, 1240), "/me/days?edit=:id", "The whole form"),
+ ("mobile-settings-light", "Settings", {}, (390, 2264), "/settings", "Whole page"),
+]
+# Pas dans la v0.2.0 : seulement pour garder la place. Une image, sans HTML.
+PLUS_TARD = [
+ ("home-training-health-light", "Home", {"later": T}, (1440, 1910)),
+ ("mobile-profile-tabs-light", "Profile", {"later": T, **S}, TEL),
+]

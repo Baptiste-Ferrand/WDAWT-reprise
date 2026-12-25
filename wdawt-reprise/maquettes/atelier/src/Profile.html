@@ -1,0 +1,304 @@
+{"title": "Profil", "size": [1440, 960], "props": {"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "view": {"editor": "enum", "options": ["supplements", "meals", "days"], "default": "supplements"}, "mine": {"editor": "boolean", "default": false}, "admin": {"editor": "boolean", "default": false}, "guest": {"editor": "boolean", "default": false}, "blank": {"editor": "boolean", "default": false}, "later": {"editor": "boolean", "default": false}, "who": {"editor": null}, "open": {"editor": null}, "tab": {"editor": null}, "query": {"editor": null}, "nav": {"editor": null}, "shell": {"editor": null}, "go": {"editor": null}, "onTheme": {"editor": null}, "onLang": {"editor": null}, "saved": {"editor": null}, "onSaved": {"editor": null}, "read": {"editor": null}, "onRead": {"editor": null}}}
+---
+<div class="{{ rootClass }}" data-lang="{{ lang }}">
+<div class="scroll">
+  <dc-import name="Navbar" nested="{{ true }}" theme="{{ theme }}" lang="{{ lang }}" guest="{{ guest }}" quiet="{{ blank }}" open="{{ navOpen }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ onRead }}" hint-size="100%,68px"></dc-import>
+  <main class="wrap profile">
+    <header class="profile-head">
+      <sc-if value="{{ cover }}" hint-placeholder-val="{{ true }}"><img class="cover" src="{{ cover }}" alt=""></sc-if>
+      <sc-if value="{{ noCover }}" hint-placeholder-val="{{ false }}"><div class="cover cover-wall" aria-hidden="true"><sc-for list="{{ wall }}" as="c" hint-placeholder-count="34"><span><i class="{{ c.top }}"></i><i class="{{ c.bottom }}"></i></span></sc-for></div></sc-if>
+      <div class="profile-id">
+        <sc-if value="{{ photo }}" hint-placeholder-val="{{ true }}"><img class="avatar" src="{{ photo }}" alt=""></sc-if>
+        <sc-if value="{{ initials }}" hint-placeholder-val="{{ false }}"><span class="avatar" aria-hidden="true">{{ initials }}</span></sc-if>
+        <div class="profile-name alone"><h1>{{ username }}</h1></div>
+        <sc-if value="{{ mine }}" hint-placeholder-val="{{ false }}">
+          <div class="profile-actions"><button class="btn btn-outline" onClick="{{ goSettings }}">[[i:pencil]][[t:Modifier mon profil|Edit my profile]]</button></div>
+        </sc-if>
+        <sc-if value="{{ canDeleteUser }}" hint-placeholder-val="{{ false }}">
+          <div class="profile-actions"><button class="btn btn-danger" onClick="{{ askUser }}">[[i:trash]][[t:Supprimer ce compte|Delete this account]]</button></div>
+        </sc-if>
+      </div>
+    </header>
+    <div class="profile-tabs">
+      <div class="tabs" role="tablist" aria-label="{{ a.tabs }}">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{ t.on }}" class="{{ t.className }}" onClick="{{ t.pick }}"><span class="long">{{ t.label }}</span><span class="short">{{ t.short }}</span><sc-if value="{{ t.count }}" hint-placeholder-val="{{ true }}"><span class="n">{{ t.count }}</span></sc-if></button></sc-for>
+      </div>
+      <sc-if value="{{ canList }}" hint-placeholder-val="{{ false }}"><div class="tab-tools"><button class="link-btn" onClick="{{ listFoods }}">[[i:apple]][[t:Mes aliments|My foods]]</button></div></sc-if>
+      <sc-if value="{{ canSort }}" hint-placeholder-val="{{ false }}"><div class="tab-tools"><button class="link-btn" onClick="{{ sortDays }}">[[i:sort]][[t:Ranger|Reorder]]</button></div></sc-if>
+    </div>
+    <sc-if value="{{ at.supplements }}" hint-placeholder-val="{{ true }}">
+      <section class="supps">
+        <sc-if value="{{ mine }}" hint-placeholder-val="{{ false }}">
+          <button class="supp supp-add" onClick="{{ add }}"><span class="plus">[[i:plus]]</span><span>[[t:Ajouter un complément|Add a supplement]]</span></button>
+        </sc-if>
+        <sc-for list="{{ cards }}" as="c" hint-placeholder-count="7">
+          <button class="supp" onClick="{{ c.view }}">
+            <span class="supp-img">
+              <sc-if value="{{ c.img }}" hint-placeholder-val="{{ true }}"><img src="{{ c.img }}" alt=""></sc-if>
+              <sc-if value="{{ c.noImg }}" hint-placeholder-val="{{ false }}">[[i:sachet]]</sc-if>
+            </span>
+            <span class="supp-body">
+              <span class="supp-title">
+                <span class="supp-name">{{ c.name }}</span>
+                <sc-if value="{{ c.strength }}" hint-placeholder-val="{{ true }}"><span class="supp-strength">{{ c.strength }}</span></sc-if>
+              </span>
+              <span class="dose">
+                <span class="rack" aria-hidden="true">
+                  <sc-for list="{{ c.week }}" as="d" hint-placeholder-count="7"><span class="{{ d.className }}"><sc-for list="{{ d.parts }}" as="q" hint-placeholder-count="1"><i></i></sc-for></span></sc-for>
+                </span>
+                <span class="dose-text"><b><span lang="fr">{{ c.amountFr }}</span><span lang="en">{{ c.amountEn }}</span></b><span lang="fr">{{ c.freqFr }}</span><span lang="en">{{ c.freqEn }}</span></span>
+              </span>
+              <sc-if value="{{ mine }}" hint-placeholder-val="{{ false }}">
+                <span class="{{ c.stockClass }}">
+                  <span class="stock-left"><span lang="fr">{{ c.leftFr }}</span><span lang="en">{{ c.leftEn }}</span></span>
+                  <span class="stock-when"><span lang="fr">{{ c.whenFr }}</span><span lang="en">{{ c.whenEn }}</span></span>
+                </span>
+              </sc-if>
+              <sc-if value="{{ c.showTiming }}" hint-placeholder-val="{{ true }}"><span class="supp-timing">{{ c.timing }}</span></sc-if>
+            </span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-if>
+    <sc-if value="{{ at.meals }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ canList }}" hint-placeholder-val="{{ false }}"><div class="phone"><div class="phone-tools"><button class="btn btn-outline" onClick="{{ listFoods }}">[[i:apple]][[t:Mes aliments|My foods]]</button></div></div></sc-if>
+      <section class="supps">
+        <sc-if value="{{ mine }}" hint-placeholder-val="{{ false }}">
+          <button class="supp supp-add" onClick="{{ addMeal }}"><span class="plus">[[i:plus]]</span><span>[[t:Créer un repas|Create a meal]]</span></button>
+        </sc-if>
+        <sc-for list="{{ meals }}" as="m" hint-placeholder-count="6">[[inc:meal-card m]]</sc-for>
+      </section>
+    </sc-if>
+    <sc-if value="{{ at.days }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ canSort }}" hint-placeholder-val="{{ false }}"><div class="phone"><div class="phone-tools"><button class="btn btn-outline" onClick="{{ sortDays }}">[[i:sort]][[t:Ranger mes journées|Reorder my days]]</button></div></div></sc-if>
+      <section class="supps">
+        <sc-if value="{{ canAddDay }}" hint-placeholder-val="{{ false }}">
+          <button class="supp supp-add" onClick="{{ addDay }}"><span class="plus">[[i:plus]]</span><span>[[t:Créer une journée|Create a day]]</span></button>
+        </sc-if>
+        <sc-for list="{{ days }}" as="j" hint-placeholder-count="3"><button class="eat" onClick="{{ j.view }}">[[inc:day-card j]]</button></sc-for>
+      </section>
+      <sc-if value="{{ needsMeals }}" hint-placeholder-val="{{ false }}">
+        <div class="box blank">
+          <div style="width: 100%"><div class="hours big" aria-hidden="true">[[inc:hours empty]]</div>[[inc:scale scale]]</div>
+          <div><h2>[[t:Crée d'abord un repas|Create a meal first]]</h2><p class="muted">[[t:Une journée réunit tes repas, chacun avec son heure.|A day brings your meals together, each with its time.]]</p></div>
+          <div class="buy"><button class="btn btn-primary" onClick="{{ addMeal }}">[[i:plus]][[t:Créer un repas|Create a meal]]</button></div>
+        </div>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{ nothing }}" hint-placeholder-val="{{ false }}"><p class="muted">{{ nothing }}</p></sc-if>
+  </main>
+</div>
+<sc-if value="{{ dialog }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="SupplementDialog" nested="{{ true }}" item="{{ dialog }}" lang="{{ lang }}" mine="{{ mine }}" admin="{{ admin }}" tab="{{ tab }}" on-close="{{ close }}" on-edit="{{ edit }}" on-delete="{{ ask }}" on-record="{{ record }}" on-forget="{{ forget }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ form }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="SupplementForm" nested="{{ true }}" lang="{{ lang }}" editing="{{ editing }}" item="{{ edited }}" on-close="{{ close }}" on-save="{{ save }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ meal }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="MealDialog" nested="{{ true }}" item="{{ meal }}" lang="{{ lang }}" mine="{{ mine }}" admin="{{ admin }}" on-close="{{ close }}" on-edit="{{ editMeal }}" on-copy="{{ copyMeal }}" on-delete="{{ askMeal }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ mealForm }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="MealForm" nested="{{ true }}" lang="{{ lang }}" item="{{ mealForm }}" saved="{{ data }}" query="{{ query }}" on-close="{{ close }}" on-save="{{ saveMeal }}" on-food="{{ saveFood }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ day }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="DayDialog" nested="{{ true }}" item="{{ day }}" lang="{{ lang }}" mine="{{ mine }}" admin="{{ admin }}" on-close="{{ close }}" on-edit="{{ editDay }}" on-copy="{{ copyDay }}" on-delete="{{ askDay }}" on-meal="{{ openMeal }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ dayForm }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="DayForm" nested="{{ true }}" lang="{{ lang }}" item="{{ dayForm }}" saved="{{ data }}" on-close="{{ close }}" on-save="{{ saveDay }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ foodList }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="FoodsDialog" nested="{{ true }}" lang="{{ lang }}" saved="{{ data }}" on-close="{{ close }}" on-food="{{ saveFood }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ sorting }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="SortDialog" nested="{{ true }}" lang="{{ lang }}" items="{{ sorting }}" on-close="{{ close }}" on-save="{{ saveOrder }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+  <div class="overlay">
+    <div class="dialog" role="alertdialog" style="max-width: 460px">
+      <div class="dialog-head"><h2>{{ asking.title }}</h2></div>
+      <div class="dialog-body"><p class="muted">{{ asking.text }}</p></div>
+      <div class="dialog-foot">
+        <button class="btn btn-outline" onClick="{{ close }}">[[t:Annuler|Cancel]]</button>
+        <button class="btn btn-destroy" onClick="{{ remove }}">[[i:trash]][[t:Supprimer|Delete]]</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div class="toast" role="status">[[i:check]]<span>{{ toast.text }}</span><sc-if value="{{ toast.next }}" hint-placeholder-val="{{ false }}"><button class="toast-btn" onClick="{{ toast.next }}">{{ toast.label }}</button></sc-if></div>
+</sc-if>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, lang: null, view: null, open: undefined, tab: undefined, toast: null, data: { gone: {}, edits: {}, restocks: {}, added: [], eat: { foods: {}, meals: {}, days: {} } } };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  /*PARTAGE*/
+  view(id, source) {
+    const item = { ...source, ...this.estimate(source) };
+    const fr = (n) => this.amount(n, item.unit, true), en = (n) => this.amount(n, item.unit, false);
+    const day = (iso, lang, long) => {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
+    };
+    const timesEn = (n) => (n === 1 ? 'once a day' : n === 2 ? 'twice a day' : `${n} times a day`);
+    const every = item.days === 7;
+    const weekFr = `${item.days} jour${item.days > 1 ? 's' : ''} par semaine`, weekEn = `${item.days} day${item.days > 1 ? 's' : ''} a week`;
+    const left = item.left ?? null;
+    const level = left === null ? 'none' : left <= 0 ? 'out' : left <= 7 ? 'low' : 'ok';
+    const parts = Array(Math.min(item.intakes, 4)).fill(0);
+    const bought = [...(item.restocks ?? [])].sort((a, b) => (a[0] < b[0] ? 1 : -1));
+    return {
+      ...item, id, level, noImg: !item.img, left,
+      amountFr: fr(item.amount), amountEn: en(item.amount),
+      freqFr: every ? `${item.intakes} fois par jour` : item.intakes === 1 ? weekFr : `${item.intakes} fois par jour, ${item.days}\u00a0j/7`,
+      freqEn: every ? timesEn(item.intakes) : item.intakes === 1 ? weekEn : `${timesEn(item.intakes)}, ${weekEn}`,
+      fullFr: `${item.intakes} fois par jour, ${every ? 'tous les jours' : weekFr}`,
+      fullEn: `${timesEn(item.intakes)}, ${every ? 'every day' : weekEn}`,
+      week: Array.from({ length: 7 }, (_, k) => ({ className: k < item.days ? 'cap' : 'cap off', parts: k < item.days ? parts : [0] })),
+      stockClass: `stock ${level}`,
+      leftFr: level === 'none' ? 'Aucun achat noté' : `Reste ${fr(item.stock)}`,
+      leftEn: level === 'none' ? 'No purchase yet' : `${en(item.stock)} left`,
+      whenFr: { none: 'Noter un achat', out: 'Épuisé', low: `Fin dans ${left} jour${left > 1 ? 's' : ''}`, ok: item.out && `Fin le ${day(item.out, 'fr')}` }[level],
+      whenEn: { none: 'Add a purchase', out: 'Out of stock', low: `Ends in ${left} day${left > 1 ? 's' : ''}`, ok: item.out && `Ends ${day(item.out, 'en')}` }[level],
+      stockFr: item.stock != null && fr(item.stock), stockEn: item.stock != null && en(item.stock),
+      outFr: item.out && day(item.out, 'fr', true).replace(' 2026', ''), outEn: item.out && day(item.out, 'en', true).replace(', 2026', ''),
+      unitFr: fr(2).replace(/^2\s/, ''), unitEn: en(2).replace(/^2\s/, ''),
+      lastCount: bought[0]?.[1],
+      bought: bought.map(([when, n]) => ({ dayFr: day(when, 'fr', true), dayEn: day(when, 'en', true), nFr: fr(n), nEn: en(n) })),
+    };
+  }
+  renderVals() {
+    const p = this.props, s = this.state;
+    const yes = (v) => v === true || v === 'true';
+    const theme = s.theme ?? p.theme ?? 'light';
+    const lang = s.lang ?? p.lang ?? 'fr', fr = lang === 'fr';
+    const mine = yes(p.mine), blank = yes(p.blank), guest = yes(p.guest), admin = yes(p.admin), later = yes(p.later);
+    const open = String((s.open === undefined ? p.open : s.open) ?? '');
+    const kind = (word) => (open.startsWith(`${word}:`) ? open.slice(word.length + 1) : null);
+    const owner = mine ? 'camille' : p.who ?? 'theo';
+    const [username, photo, cover] = this.people()[owner];
+    // What the visitor of the prototype changes. Main keeps it from one screen to the next.
+    const data = p.saved ?? s.data;
+    const keep = (change) => (p.onSaved ? p.onSaved({ ...data, ...change }) : this.setState({ data: { ...data, ...change } }));
+    const eat = data.eat ?? { foods: {}, meals: {}, days: {} };
+    const keepEat = (change) => keep({ eat: { ...eat, ...change } });
+    const w = this.world(data);
+    const letters = username.normalize('NFD').replace(/[^a-z]/gi, '').toUpperCase();
+    const entry = (id) => {
+      const base = w.supps[id];
+      if (!mine) return { ...base, code: base.code && `${letters}10` };
+      return { ...base, restocks: data.restocks[id] ?? base.restocks ?? [] };
+    };
+    const show = (change) => {
+      clearTimeout(this.timer);
+      if (change.toast) this.timer = setTimeout(() => this.setState({ toast: null }), 6000);
+      this.setState({ toast: null, ...change });
+    };
+    const say = (a, b) => (fr ? a : b);
+    const mealsOf = (id) => Object.values(w.meals).filter((m) => m.owner === owner && m.supps.some(([x]) => x === id));
+    const cards = (blank ? [] : this.suppsOf(data, owner)).map((id) => {
+      const c = this.view(id, entry(id)), used = mealsOf(id).map((m) => m.name).join(', ');
+      const per = { capsule: ['par gélule', 'per capsule'], tablet: ['par comprimé', 'per tablet'], gram: ['pour 100 g', 'per 100 g'], milliliter: ['pour 100 ml', 'per 100 ml'], scoop: ['par dose', 'per scoop'], drop: ['par goutte', 'per drop'], sachet: ['par sachet', 'per sachet'] }[c.unit][fr ? 0 : 1];
+      const nut = c.nut ? `${this.kcal(c.nut.kcal, fr)}, ${this.exact(c.nut.prot, fr)} ${say('de protéines', 'of protein')}, ${this.exact(c.nut.carb, fr)} ${say('de glucides', 'of carbs')}, ${this.exact(c.nut.fat, fr)} ${say('de lipides', 'of fat')} ${per}` : '';
+      return { ...c, used, nutText: nut, showTiming: !mine && c.timing, view: () => show({ open: id, tab: mine && c.level !== 'ok' ? 'stock' : 'details' }) };
+    });
+    const current = cards.find((c) => c.id === open);
+    const allMeals = blank ? [] : Object.values(w.meals).filter((m) => m.owner === owner);
+    const allDays = blank ? [] : this.daysOf(w, owner);
+    const meals = allMeals.map((m) => { const v = this.mealView(m, w, fr); return { ...v, both: v.hasFoods && v.hasTakes, view: () => show({ open: `meal:${m.id}` }) }; });
+    const days = allDays.map((d) => ({ ...this.dayView(d, w, fr), view: () => show({ open: `day:${d.id}` }) }));
+    const view = s.view ?? p.view ?? 'supplements';
+    const go = (where, who) => {
+      const [word, id] = String(where).split(':');
+      if (mine && ['add', 'add-meal', 'add-day'].includes(where)) return show({ open: where, view: { add: 'supplements', 'add-meal': 'meals', 'add-day': 'days' }[where] });
+      if (mine && word === 'stock') return show({ open: id, tab: 'stock', view: 'supplements' });
+      if (p.go) p.go(where, who);
+    };
+    const daysWith = (id) => allDays.filter((d) => d.meals.some(([, m]) => m === id)).map((d) => d.name);
+    const list = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${say('et', 'and')} ${names.at(-1)}`);
+    const goneSupp = cards.find((c) => c.id === kind('delete')), goneMeal = w.meals[kind('delete-meal')], goneDay = w.days[kind('delete-day')];
+    const final = say('C\'est définitif.', 'This can\'t be undone.');
+    let asking = null;
+    if (goneSupp) {
+      const n = mealsOf(goneSupp.id).length;
+      asking = { title: say(`Supprimer ${goneSupp.name}\u00a0?`, `Delete ${goneSupp.name}?`), text: `${say('Son image et ses achats seront supprimés aussi', 'Its picture and purchases will be deleted too')}${n ? say(`, et il sera retiré de ${n} repas`, `, and it will be removed from ${n} meal${n > 1 ? 's' : ''}`) : ''}. ${final}` };
+    } else if (goneMeal) {
+      const names = daysWith(goneMeal.id);
+      asking = { title: say(`Supprimer ${goneMeal.name}\u00a0?`, `Delete ${goneMeal.name}?`), text: names.length ? say(`Ce repas est dans ${names.length} journée${names.length > 1 ? 's' : ''}\u00a0: ${list(names)}. Il en sera retiré. ${final}`, `This meal is in ${names.length} day${names.length > 1 ? 's' : ''}: ${list(names)}. It will be removed from ${names.length > 1 ? 'them' : 'it'}. ${final}`) : say(`Ce repas n\'est dans aucune journée. ${final}`, `This meal is not in any day. ${final}`) };
+    } else if (goneDay) {
+      asking = { title: say(`Supprimer ${goneDay.name}\u00a0?`, `Delete ${goneDay.name}?`), text: say(`Tes repas restent dans l\'onglet Repas. ${final}`, `Your meals stay in the Meals tab. ${final}`) };
+    } else if (open === 'delete-user') {
+      asking = { title: say(`Supprimer le compte de ${username}\u00a0?`, `Delete ${username}\'s account?`), text: say(`Son profil, ses compléments, ses repas, ses journées et ses images seront effacés. ${final}`, `The profile, supplements, meals, days and pictures will be erased. ${final}`) };
+    }
+    const editedId = kind('edit'), mealId = kind('edit-meal') ?? kind('copy-meal'), dayId = kind('edit-day') ?? kind('copy-day');
+    const copy = (x, word) => (kind(word) ? { ...x, id: null, name: say(`${x.name} (copie)`, `${x.name} (copy)`) } : x);
+    const counts = { supplements: cards.length, meals: meals.length, days: days.length };
+    const tabs = [['supplements', 'Compléments alimentaires', 'Compléments', 'Supplements', 'Supplements'], ['meals', 'Repas', 'Repas', 'Meals', 'Meals'], ['days', 'Journées alimentaires', 'Journées', 'Days', 'Days'],
+      ...(later ? [['training', 'Entraînement', 'Entraînement', 'Training', 'Training'], ['health', 'Santé', 'Santé', 'Health', 'Health']] : [])];
+    const at = Object.fromEntries(tabs.map(([id]) => [id, id === view]));
+    const nothing = { supplements: ['n\'a pas encore ajouté de complément.', 'has not added any supplement yet.'], meals: ['n\'a pas encore créé de repas.', 'has not created any meal yet.'], days: ['n\'a pas encore créé de journée.', 'has not created any day yet.'] }[view];
+    return {
+      theme, lang, guest, admin, mine, blank, go, data, query: p.query,
+      navOpen: p.nav ?? 'none',
+      rootClass: ['app', theme === 'dark' && 'dark', yes(p.shell) && 'shell'].filter(Boolean).join(' '),
+      setTheme: (v) => (p.onTheme ? p.onTheme(v) : this.setState({ theme: v })),
+      setLang: (v) => (p.onLang ? p.onLang(v) : this.setState({ lang: v })),
+      username, photo: blank ? '' : photo, initials: blank || !photo ? username.slice(0, 1) : '',
+      cover: blank ? '' : cover, noCover: blank || !cover,
+      wall: '42 34 24 43 34 42 23 34 42 43 24 43 32 24 42 34 24 43 24 42 34 42 43 24 32 42 34 24 43 42 34 24 23 43'.split(' ').map((c) => ({ top: `w${c[0]}`, bottom: `w${c[1]}` })),
+      tabs: tabs.map(([id, long, short, en, enShort]) => ({ label: fr ? long : en, short: fr ? short : enShort, count: ((n) => (n ? `\u00a0${n}` : ''))({ training: 4 }[id] ?? counts[id]), on: id === view, className: id === view ? 'on' : '', pick: () => show({ view: id, open: null }) })),
+      at, cards, meals, days, empty: { hours: this.hours([]) }, scale: fr ? ['0 h', '6 h', '12 h', '18 h'] : ['12 AM', '6 AM', '12 PM', '6 PM'],
+      nothing: !mine && counts[view] === 0 && nothing ? `${username} ${nothing[fr ? 0 : 1]}` : '',
+      canList: mine && at.meals && !blank, canSort: mine && at.days && days.length > 1, canAddDay: mine && meals.length > 0, needsMeals: mine && meals.length === 0,
+      canDeleteUser: admin && !mine,
+      add: () => show({ open: 'add' }), goSettings: () => go('settings'),
+      addMeal: () => show({ open: 'add-meal', view: 'meals' }), addDay: () => show({ open: 'add-day' }), listFoods: () => show({ open: 'foods' }), sortDays: () => show({ open: 'sort' }),
+      dialog: current, tab: s.tab ?? p.tab ?? 'details',
+      form: open === 'add' || !!editedId, editing: !!editedId, edited: editedId ? { ...entry(editedId), inMeal: mealsOf(editedId).length > 0 } : undefined,
+      meal: meals.find((m) => m.id === kind('meal')), mealForm: open === 'add-meal' ? { name: '', foods: [], supps: [], text: '' } : mealId && w.meals[mealId] ? copy(w.meals[mealId], 'copy-meal') : null,
+      day: days.find((d) => d.id === kind('day')), dayForm: open === 'add-day' ? { name: '', meals: [], text: '' } : dayId && w.days[dayId] ? copy(w.days[dayId], 'copy-day') : null,
+      foodList: open === 'foods', sorting: open === 'sort' ? allDays.map((d) => ({ id: d.id, name: d.name })) : null,
+      read: p.read, onRead: p.onRead,
+      close: () => show({ open: null }),
+      edit: () => show({ open: `edit:${open}` }),
+      record: (when, count) => keep({ restocks: { ...data.restocks, [open]: [[when, count], ...entry(open).restocks] } }),
+      forget: (k) => keep({ restocks: { ...data.restocks, [open]: [...entry(open).restocks].sort((a, b) => (a[0] < b[0] ? 1 : -1)).filter((_, i) => i !== k) } }),
+      ask: () => show({ open: `delete:${open}` }), askUser: () => show({ open: 'delete-user' }), asking,
+      editMeal: () => show({ open: `edit-meal:${kind('meal')}` }), copyMeal: () => show({ open: `copy-meal:${kind('meal')}` }), askMeal: () => show({ open: `delete-meal:${kind('meal')}` }), openMeal: (id) => show({ open: `meal:${id}` }),
+      editDay: () => show({ open: `edit-day:${kind('day')}` }), copyDay: () => show({ open: `copy-day:${kind('day')}` }), askDay: () => show({ open: `delete-day:${kind('day')}` }),
+      remove: () => {
+        if (open === 'delete-user') return go('home');
+        if (goneSupp) { keep({ gone: { ...data.gone, [goneSupp.id]: true } }); return show({ open: null, toast: { text: say('Complément supprimé', 'Supplement deleted') } }); }
+        if (goneMeal) { keepEat({ meals: { ...eat.meals, [goneMeal.id]: null } }); return show({ open: null, toast: { text: say('Repas supprimé', 'Meal deleted') } }); }
+        keepEat({ days: { ...eat.days, [goneDay.id]: null } });
+        show({ open: null, toast: { text: say('Journée supprimée', 'Day deleted') } });
+      },
+      save: (values) => {
+        if (editedId) {
+          keep({ edits: { ...data.edits, [editedId]: values } });
+          return show({ open: null, toast: { text: say('Modifications enregistrées', 'Changes saved') } });
+        }
+        const id = `new-${data.added.length + 1}`;
+        keep({ added: [...data.added, { ...values, id, restocks: [] }] });
+        show({ open: null, toast: { text: say('Complément ajouté', 'Supplement added'), label: say('Noter un achat', 'Add a purchase'), next: () => show({ open: id, tab: 'stock' }) } });
+      },
+      saveMeal: (values) => {
+        const id = kind('edit-meal') ?? `m-${Object.keys(eat.meals).length + 1}`;
+        keepEat({ meals: { ...eat.meals, [id]: { ...values, id, owner: 'camille' } } });
+        show({ open: null, view: 'meals', toast: kind('edit-meal') ? { text: say('Modifications enregistrées', 'Changes saved') } : { text: say('Repas créé', 'Meal created'), label: say('Voir', 'View'), next: () => show({ open: `meal:${id}` }) } });
+      },
+      saveDay: (values) => {
+        const id = kind('edit-day') ?? `d-${Object.keys(eat.days).length + 1}`;
+        keepEat({ days: { ...eat.days, [id]: { ...values, id, owner: 'camille' } }, order: [...allDays.map((d) => d.id).filter((x) => x !== id || kind('edit-day')), ...(kind('edit-day') ? [] : [id])] });
+        show({ open: null, view: 'days', toast: kind('edit-day') ? { text: say('Modifications enregistrées', 'Changes saved') } : { text: say('Journée créée', 'Day created'), label: say('Voir', 'View'), next: () => show({ open: `day:${id}` }) } });
+      },
+      saveFood: (id, food) => keepEat({ foods: { ...eat.foods, [id]: food } }),
+      saveOrder: (order) => { keepEat({ order }); show({ open: null, toast: { text: say('Ordre enregistré', 'Order saved') } }); },
+      toast: s.toast,
+      a: { tabs: say('Rubriques du profil', 'Sections of the profile') },
+    };
+  }
+}

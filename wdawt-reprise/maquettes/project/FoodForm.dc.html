@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ajouter un aliment</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wdawt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog full" role="dialog" aria-modal="true" aria-label="{{ a.title }}" style="max-width: 720px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dialog-head">
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><h2><span lang="fr">Créer un aliment</span><span lang="en">Create a food</span></h2></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><h2><span lang="fr">Modifier l'aliment</span><span lang="en">Edit the food</span></h2></sc-if>
+      <p class="muted"><span lang="fr">Recopie l'étiquette. Toi seul le retrouves dans la recherche.</span><span lang="en">Copy the label. Only you can find it in the search.</span></p>
+    </div>
+    <div class="dialog-body">
+      <div class="field"><label class="label" for="a-name"><span lang="fr">Nom</span><span lang="en">Name</span></label><input class="{{ nameClass }}" id="a-name" maxlength="100" value="{{ f.name }}" placeholder="{{ a.name }}" onChange="{{ set.name }}"><sc-if value="{{ nameMissing }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Il faut un nom.</span><span lang="en">Give it a name.</span></p></sc-if></div>
+      <div class="group">
+        <div class="label-row"><span class="label"><span lang="fr">Valeurs nutritionnelles pour</span><span lang="en">Nutrition for</span></span><div class="segmented" role="group" aria-label="{{ a.unit }}"><button class="{{ gClass }}" aria-pressed="{{ isG }}" onClick="{{ pickG }}">100 g</button><button class="{{ mlClass }}" aria-pressed="{{ isMl }}" onClick="{{ pickMl }}">100 ml</button></div></div>
+        <div class="values">
+          <div class="field"><label class="label" for="a-kcal">Calories</label><span class="input-wrap kcal"><input class="{{ bad.kcal }}" id="a-kcal" inputmode="decimal" value="{{ f.kcal }}" onChange="{{ set.kcal }}"><span class="suffix">kcal</span></span></div>
+          <div class="field"><label class="label" for="a-carb"><span lang="fr">Glucides</span><span lang="en">Carbs</span></label><span class="input-wrap"><input class="{{ bad.carb }}" id="a-carb" inputmode="decimal" value="{{ f.carb }}" onChange="{{ set.carb }}"><span class="suffix">g</span></span></div>
+          <div class="field"><label class="label" for="a-prot"><span lang="fr">Protéines</span><span lang="en">Protein</span></label><span class="input-wrap"><input class="{{ bad.prot }}" id="a-prot" inputmode="decimal" value="{{ f.prot }}" onChange="{{ set.prot }}"><span class="suffix">g</span></span></div>
+          <div class="field"><label class="label" for="a-fib"><span lang="fr">Fibres</span><span lang="en">Fibre</span></label><span class="input-wrap"><input class="input" id="a-fib" inputmode="decimal" value="{{ f.fib }}" placeholder="?" onChange="{{ set.fib }}"><span class="suffix">g</span></span></div>
+          <div class="field"><label class="label" for="a-fat"><span lang="fr">Lipides</span><span lang="en">Fat</span></label><span class="input-wrap"><input class="{{ bad.fat }}" id="a-fat" inputmode="decimal" value="{{ f.fat }}" onChange="{{ set.fat }}"><span class="suffix">g</span></span></div>
+        </div>
+        <sc-if value="{{ fine }}" hint-placeholder-val="{{ true }}"><p class="hint"><span lang="fr">Laisse les fibres vides si l'étiquette n'en parle pas.</span><span lang="en">Leave the fibre empty when the label does not give it.</span></p></sc-if>
+        <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ error }}</p></sc-if>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" onClick="{{ onClose }}"><sc-if value="{{ inMeal }}" hint-placeholder-val="{{ true }}"><span lang="fr">Retour au repas</span><span lang="en">Back to the meal</span></sc-if><sc-if value="{{ inList }}" hint-placeholder-val="{{ false }}"><span lang="fr">Annuler</span><span lang="en">Cancel</span></sc-if></button>
+      <button class="btn btn-primary" onClick="{{ save }}"><sc-if value="{{ inMeal }}" hint-placeholder-val="{{ true }}"><span lang="fr">Ajouter au repas</span><span lang="en">Add to the meal</span></sc-if><sc-if value="{{ inList }}" hint-placeholder-val="{{ false }}"><span lang="fr">Enregistrer</span><span lang="en">Save</span></sc-if></button>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item": {"editor": null}, "inMeal": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onSave": {"editor": null}, "$preview": {"width": 1440, "height": 760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const it = props.item ?? { fr: 'Skyr nature', kcal: 62, carb: 4, prot: 11, fib: 0, fat: 0.2 };
+    const text = (n) => (n == null ? '' : String(n).replace('.', ','));
+    this.state = { name: it.fr ?? it.name ?? '', unit: it.unit ?? 'gram', kcal: text(it.kcal), carb: text(it.carb), prot: text(it.prot), fib: text(it.fib), fat: text(it.fat), tried: false };
+  }
+  renderVals() {
+    const p = this.props, f = this.state, alone = !p.nested;
+    const fr = (p.lang ?? 'fr') === 'fr';
+    const n = (key) => (String(f[key]).trim() === '' ? null : Number(String(f[key]).replace(',', '.')));
+    const off = (key) => n(key) === null || Number.isNaN(n(key)) || n(key) < 0 || n(key) > (key === 'kcal' ? 900 : 100);
+    const set = Object.fromEntries(['name', 'kcal', 'carb', 'prot', 'fib', 'fat'].map((key) => [key, (e) => this.setState({ [key]: e.target.value })]));
+    const kj = n('kcal') > 900, missing = ['kcal', 'carb', 'prot', 'fat'].some((key) => n(key) === null);
+    const unit = f.unit === 'gram' ? '100\u00a0g' : '100\u00a0ml';
+    const error = kj ? (fr ? `Au plus 900\u00a0kcal pour ${unit}. Tu as peut-être recopié les kJ.` : `At most 900\u00a0kcal for ${unit}. You may have copied the kJ.`)
+      : f.tried && missing ? (fr ? 'Il faut les calories, les glucides, les protéines et les lipides.' : 'Calories, carbs, protein and fat are needed.')
+      : f.tried && ['carb', 'prot', 'fat'].some(off) ? (fr ? `Entre 0 et 100\u00a0g pour ${unit}.` : `From 0 to 100\u00a0g for ${unit}.`) : '';
+    const isNew = !(p.item && p.item.id);
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined, inMeal: alone || !!p.inMeal, inList: !alone && !p.inMeal, adding: isNew, editing: !isNew,
+      f, set, onClose: p.onClose, nameMissing: f.tried && !f.name.trim(), nameClass: f.tried && !f.name.trim() ? 'input bad' : 'input',
+      bad: Object.fromEntries(['kcal', 'carb', 'prot', 'fat'].map((key) => [key, (f.tried && off(key)) || (key === 'kcal' && kj) ? 'input bad' : 'input'])),
+      isG: f.unit === 'gram', isMl: f.unit !== 'gram', gClass: f.unit === 'gram' ? 'on' : '', mlClass: f.unit === 'gram' ? '' : 'on', pickG: () => this.setState({ unit: 'gram' }), pickMl: () => this.setState({ unit: 'milliliter' }),
+      error, fine: !error,
+      save: () => {
+        if (!f.name.trim() || ['kcal', 'carb', 'prot', 'fat'].some(off)) return this.setState({ tried: true });
+        if (p.onSave) p.onSave({ fr: f.name.trim(), en: null, unit: f.unit, kcal: n('kcal'), carb: n('carb'), prot: n('prot'), fib: n('fib'), fat: n('fat') });
+      },
+      a: fr ? { close: 'Fermer', title: 'Aliment', name: 'Ex. : Skyr nature', unit: 'Valeurs pour' } : { close: 'Close', title: 'Food', name: 'E.g. Plain skyr', unit: 'Values for' },
+    };
+  }
+}
+</script>
+</body>
+</html>

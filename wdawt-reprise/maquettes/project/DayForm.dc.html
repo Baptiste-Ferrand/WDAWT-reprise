@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Créer une journée</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wdawt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog full" role="dialog" aria-modal="true" aria-label="{{ a.title }}" style="max-width: 720px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dialog-head">
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><h2><span lang="fr">Créer une journée</span><span lang="en">Create a day</span></h2></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><h2><span lang="fr">Modifier la journée</span><span lang="en">Edit the day</span></h2></sc-if>
+    </div>
+    <div class="dialog-body">
+      <div class="field"><label class="label" for="d-name"><span lang="fr">Nom</span><span lang="en">Name</span></label><input class="{{ nameClass }}" id="d-name" maxlength="100" value="{{ f.name }}" placeholder="{{ a.name }}" onChange="{{ setName }}"><sc-if value="{{ nameMissing }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Il faut un nom.</span><span lang="en">Give it a name.</span></p></sc-if></div>
+      <div class="intake"><div><div class="hours big" aria-hidden="true"><sc-for list="{{ t.hours }}" as="h" hint-placeholder-count="24"><span class="{{ h.className }}"><sc-for list="{{ h.parts }}" as="q" hint-placeholder-count="1"><i></i></sc-for></span></sc-for></div><div class="scale" aria-hidden="true"><sc-for list="{{ scale }}" as="h" hint-placeholder-count="4"><span>{{ h }}</span></sc-for></div></div></div>
+      <div class="group">
+        <span class="label"><span lang="fr">Repas</span><span lang="en">Meals</span></span>
+        <sc-if value="{{ some }}" hint-placeholder-val="{{ true }}">
+          <div class="lines"><sc-for list="{{ rows }}" as="l" hint-placeholder-count="4"><div class="line day-line"><input class="input" type="time" aria-label="{{ l.timeLabel }}" value="{{ l.at }}" onChange="{{ l.setTime }}"><span class="input-wrap day-meal"><select class="input" aria-label="{{ l.mealLabel }}" value="{{ l.id }}" onChange="{{ l.setMeal }}"><sc-for list="{{ meals }}" as="m" hint-placeholder-count="6"><option value="{{ m.id }}">{{ m.name }}</option></sc-for></select><span class="suffix"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span><span class="line-kcal">{{ l.kcal }}</span><button class="icon-btn" aria-label="{{ l.dropLabel }}" onClick="{{ l.drop }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></sc-for></div>
+        </sc-if>
+        <button class="btn btn-outline add-line" onClick="{{ add }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span lang="fr">Ajouter un repas</span><span lang="en">Add a meal</span></button>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Ajoute au moins un repas.</span><span lang="en">Add at least one meal.</span></p></sc-if>
+        <sc-if value="{{ twice }}" hint-placeholder-val="{{ false }}"><p class="error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span lang="fr">Le même repas est deux fois à la même heure.</span><span lang="en">The same meal is there twice at the same time.</span></p></sc-if>
+      </div>
+      <div class="field"><label class="label" for="d-text">Notes <span class="muted"><span lang="fr">(facultatif)</span><span lang="en">(optional)</span></span></label><textarea class="input" id="d-text" maxlength="2000" rows="2" value="{{ f.text }}" placeholder="{{ a.text }}" onChange="{{ setText }}"></textarea></div>
+    </div>
+    <div class="dialog-total" aria-live="polite"><b>{{ t.kcal }}</b><span class="macros"><sc-for list="{{ t.macros }}" as="x" hint-placeholder-count="4"><span class="macro"><span><i class="{{ x.className }}"></i>{{ x.label }}</span><b>{{ x.value }}</b></span></sc-for></span></div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" onClick="{{ onClose }}"><span lang="fr">Annuler</span><span lang="en">Cancel</span></button>
+      <sc-if value="{{ adding }}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{ save }}"><span lang="fr">Créer la journée</span><span lang="en">Create the day</span></button></sc-if>
+      <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{ save }}"><span lang="fr">Enregistrer</span><span lang="en">Save</span></button></sc-if>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item": {"editor": null}, "saved": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "onClose": {"editor": null}, "onSave": {"editor": null}, "$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const it = props.item ?? { name: 'Journée ON', text: '', meals: [['08:00', 'porridge'], ['12:00', 'poulet'], ['16:00', 'collation'], ['20:00', 'saumon']] };
+    this.state = { name: it.name, text: it.text ?? '', meals: it.meals.map((x) => [...x]), tried: false };
+  }
+  // ---- Shared by the components: the data of the mockups, then the rules of the nutrition. ----
+  base() {
+    // [id, French name, English name, then for 100 g: kcal, carbs, protein, fibre, fat, and 1 for a personal food]. Ciqual table 2025, Anses.
+    const foods = [
+      ["riz", "Riz blanc, cuit, sans sel ajouté", "Rice, white, cooked, no added salt", 155, 33.2, 3.31, 1.4, 0.7],
+      ["rizComplet", "Riz complet, cuit, sans sel ajouté", "Rice, wholegrain, cooked, no added salt", 187, 37.6, 4.06, 2.1, 1.8],
+      ["rizCru", "Riz blanc, cru", "Rice, white, raw", 350, 77.5, 7.38, 1.53, 0.79],
+      ["basmati", "Riz basmati, cuit, sans sel ajouté", "Rice, basmati, cooked, no added salt", 148, 32.9, 3.19, 0.25, 0.4],
+      ["poulet", "Poulet, filet sans peau grillé/poêlé, bio", "Chicken, breast, without skin, grilled/pan-fried, organic", 144, 0, 31.1, 0, 1.8],
+      ["pouletGrille", "Poulet, filet sans peau grillé/poêlé", "Chicken, breast, without skin, grilled/pan-fried", 141, 0, 30.1, 0, 2],
+      ["pouletCru", "Poulet, filet sans peau cru", "Chicken, breast, without skin, raw", 110, 0, 23.4, 0, 1.5],
+      ["pouletCruBio", "Poulet, filet sans peau cru, bio", "Chicken, breast, without skin, raw, organic", 118, 0, 24.6, 0, 1.8],
+      ["pouletRouge", "Poulet, filet sans peau cru, label rouge", "Chicken, breast, without skin, raw, label rouge", 113, 0, 25.2, 0, 1],
+      ["haricot", "Haricot vert, cuit", "French bean, cooked", 29.4, 3, 2, 4, 0.17],
+      ["haricotSurgele", "Haricot vert, surgelé, cuit", "French bean, frozen, cooked", 33.7, 5.1, 1.49, 3, 0.17],
+      ["haricotRouge", "Haricot rouge, bouilli/cuit à l’eau", "Red kidney bean, boiled/cooked in water", 116, 12.3, 9.63, 11.6, 0.6],
+      ["avoine", "Flocons d’avoine", "Oat flakes", 369, 57.7, 11.4, 11.2, 7.82],
+      ["lait", "Lait demi-écrémé, UHT", "Milk, semi-skimmed, UHT", 47.7, 5, 3.41, 0, 1.56],
+      ["banane", "Banane, chair sans peau, crue", "Banana, flesh without skin, raw", 87.6, 19.7, 1.06, 2.7, 0.25],
+      ["myrtille", "Myrtille, crue", "Blueberry, raw", 57.7, 10.6, 0.87, 2.4, 0.33],
+      ["amande", "Amande, avec peau, sans sel ajouté", "Almond, with peel, no added salt", 615, 9.51, 22.6, 12.5, 51.3],
+      ["saumon", "Saumon, grillé/poêlé", "Salmon, grilled/pan-fried without added fat", 223, 0, 25.5, 0, 13.5],
+      ["patate", "Patate douce, cuite", "Sweet potato, cooked", 79.1, 16.3, 1.69, 2.9, 0.15],
+      ["brocoli", "Brocoli, cuit à la vapeur", "Broccoli, steamed", 38, 2.53, 4.13, 2.2, 0.7],
+      ["huile", "Huile d’olive vierge extra", "Olive oil, extra virgin", 899, 0, 0.25, 0, 99.9],
+      ["oeuf", "Œuf dur", "Egg, hard-boiled", 134, 0.52, 13.5, 0, 8.62],
+      ["oeufCru", "Œuf cru", "Egg, raw", 140, 0.06, 12.8, 0, 9.83],
+      ["pain", "Pain complet ou intégral (à la farine T150)", "Bread, French bread, wholemeal or integral bread (made with flour type 150)", 234, 41.2, 9.5, 7.3, 1.7],
+      ["avocat", "Avocat, chair sans peau, sans noyau, cru", "Avocado, flesh without skin, pitted, raw", 203, 0, 1.56, 3.6, 20.6],
+      ["pates", "Pâtes sèches, standard, cuites, sans sel ajouté", "Pasta, dry, regular, cooked, no added salt", 167, 31.4, 6.69, 2.2, 1.1],
+      ["patesCompletes", "Pâtes sèches, au blé complet, crues", "Pasta, dry, wholewheat, raw", 353, 67.6, 12.6, 6.1, 2.2],
+      ["boeuf", "Bœuf, steak haché 5% MG cuit", "Beef, minced steak, 5% fat, cooked", 155, 0, 25.5, 0, 5.85],
+      ["boeuf10", "Bœuf, steak haché 10% MG cuit", "Beef, minced steak, 10% fat, cooked", 210, 0, 26.1, 0, 11.8],
+      ["quinoa", "Quinoa, bouilli/cuit à l’eau, sans sel ajouté", "Quinoa, boiled/cooked in water, no added salt", 149, 27.9, 5, 3.8, 1.1],
+      ["epinard", "Épinard, cuit", "Spinach, cooked", 19.6, 0.25, 3.2, 2.7, 0.14],
+      ["epinardCru", "Épinard, cru", "Spinach, raw", 33.3, 3.06, 2.68, 2.6, 0.39],
+      ["dinde", "Dinde, escalope grillée/poêlée", "Turkey, escalope, grilled/pan-fried", 124, 0, 28.5, 0, 1.09],
+      ["lentille", "Lentille verte, bouillie/cuite à l’eau", "Lentil, green, boiled/cooked in water", 125, 16.2, 10.1, 8.45, 0.58],
+      ["lentilleCorail", "Lentille corail, bouillie/cuite à l’eau", "Lentil, pink or red, boiled/cooked in water", 123, 15, 10.6, 8.2, 0.5],
+      ["grec", "Yaourt à la grecque nature", "Yogurt, Greek-style, plain", 103, 3.73, 2.96, 0.071, 8.16],
+      ["fromageBlanc", "Fromage blanc, nature, 0% MG", "Quark, plain, 0% fat", 48.4, 4.22, 7.19, 0.042, 0.05],
+      ["thon", "Thon, au naturel, appertisé, égoutté", "Tuna, canned in brine, drained", 143, 0, 26.8, 0, 3.94],
+      ["tofu", "Tofu nature, préemballé", "Tofu, plain, prepacked", 147, 2.87, 14.7, 0.25, 8.5],
+      ["tofuFume", "Tofu fumé, préemballé", "Tofu, smoked, prepacked", 164, 2.91, 16.4, 0.25, 9.5],
+      ["poisChiche", "Pois chiche, bouilli/cuit à l’eau", "Chick pea, boiled/cooked in water", 148, 17.7, 8.31, 8.2, 3],
+      ["boulgour", "Boulgour de blé, cuit, sans sel ajouté", "Wheat bulgur, cooked, no added salt", 131, 24.1, 4.63, 3.7, 1],
+      ["semoule", "Semoule ou graine de couscous, cuite, sans sel ajouté", "Couscous grain, cooked, no added salt", 164, 31, 6.38, 2.8, 0.9],
+      ["pomme", "Pomme, chair et peau, crue", "Apple, flesh and skin, raw", 54, 11.6, 0.25, 1.4, 0.25],
+      ["orange", "Orange, chair sans peau, sans pépins, crue", "Orange, flesh without skin, without seeds, raw", 42, 8.03, 0.75, 2.7, 0.25],
+      ["fraise", "Fraise, crue", "Strawberry, raw", 35.1, 6.03, 0.63, 3.8, 0.25],
+      ["cacahuete", "Beurre de cacahuète ou pâte d’arachide", "Peanut butter or peanut paste", 643, 17.3, 25.4, 5, 51.4],
+      ["noix", "Noix, cerneau, séchée", "Walnut, kernel, dried", 709, 6.88, 15.7, 6.7, 67.3],
+      ["courgette", "Courgette, chair et peau, rôtie/cuite au four", "Courgette or zucchini, flesh and skin, roasted/baked", 20.3, 3.13, 1.5, 1.7, 0.15],
+      ["carotte", "Carotte, crue", "Carrot, raw", 30.2, 5.16, 0.78, 2.9, 0.25],
+      ["tomate", "Tomate ronde, crue", "Tomato, round, raw", 17.5, 3.42, 0.5, 1, 0.25],
+      ["concombre", "Concombre, chair et peau, cru", "Cucumber, flesh and skin, raw", 16.8, 2.87, 0.65, 0.5, 0.11],
+      ["emmental", "Emmental ou emmenthal", "Emmental cheese, from cow’s milk", 373, 0, 27.3, 0, 28.8],
+      ["feta", "Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum", "Feta cheese, 70% min. from ewe’s milk, 30% min. from goat’s milk", 284, 0.45, 14.8, 0.2, 24.3],
+      ["mozzarella", "Mozzarella au lait de vache", "Mozzarella cheese, from cow’s milk", 227, 0.7, 16.1, 0, 17.7],
+      ["cabillaud", "Cabillaud, rôti/cuit au four", "Cod, roasted/baked", 94.6, 0, 22.3, 0, 0.6],
+      ["crevette", "Crevette, cuite", "Shrimp or prawn, boiled", 91.3, 0.2, 20.5, 0, 0.79],
+      ["jambon", "Jambon cuit, choix", "Cooked ham, choice", 125, 1.7, 19.5, 0.08, 4.5],
+      ["pommeTerre", "Pomme de terre, bouillie/cuite à l’eau", "Potato, boiled/cooked in water", 81, 16.8, 1.8, 1.8, 0.34],
+      ["soja", "Boisson au soja, nature, non enrichie, préemballée", "Soy drink, plain, not fortified, prepacked", 42.4, 1.87, 3.5, 0.71, 2.1],
+      ["miel", "Miel", "Honey", 331, 82.1, 0.65, 0, 0],
+      ["chocolat", "Chocolat noir 70 % de cacao environ, de dégustation, tablette", "Dark chocolate, 70% cocoa, bar", 591, 26.9, 10.4, 12.8, 46.3],
+      ["houmous", "Houmous, préemballé", "Hummus, prepacked", 258, 9, 8.06, 5.18, 19.9],
+      ["baguette", "Pain blanc (par ex. : baguette, boule…)", "Bread, French bread, baguette", 287, 58.3, 9.06, 2.7, 1.4],
+      ["beurre", "Beurre à 80% MG minimum, doux", "Butter, 80% fat minimum, unsalted", 753, 0.71, 0.63, 0, 83],
+      ["champignon", "Champignon, tout type, cru", "Mushroom, all types, raw", 24.3, 2.25, 2.42, 1.63, 0.34],
+      ["salade", "Salade feuille de chêne, crue", "Lettuce, oak-leaf, raw", 10.7, 1.03, 1.13, 1.8, 0.25],
+      ["semiComplet", "Riz semi-complet, cuit, sans sel ajouté", "Rice, semi-wholegrain, cooked, no added salt", 165, 34.4, 3.81, 1.7, 1],
+      ["skyr", "Skyr nature", null, 62, 4, 11, 0, 0.2, 1],
+      ["sauce", "Sauce tomate maison", null, 43, 6, 1.3, null, 1.5, 1],
+      ["pancake", "Pancake protéiné", null, 214, 24, 18, 2.5, 5, 1],
+    ];
+    // [id, owner, name, foods in grams, supplements in their unit, notes]
+    const meals = [
+      ["porridge", "camille", "Porridge banane", [["avoine", 60], ["lait", 200], ["banane", 100], ["myrtille", 50]], [["d3", 2]], "Laisser gonfler les flocons 5 minutes dans le lait chaud, puis ajouter les fruits."],
+      ["poulet", "camille", "Poulet, riz et haricots verts", [["riz", 200], ["poulet", 150], ["haricot", 350]], [["creatine", 5], ["omega", 1]], "Je cuis le riz et le poulet le dimanche pour trois jours."],
+      ["collation", "camille", "Skyr, amandes et whey", [["skyr", 150], ["amande", 20]], [["whey", 1]], ""],
+      ["saumon", "camille", "Saumon, patate douce et brocoli", [["saumon", 140], ["patate", 250], ["brocoli", 200], ["huile", 10]], [["omega", 1]], ""],
+      ["coucher", "camille", "Avant de dormir", [], [["magnesium", 2], ["zinc", 1]], ""],
+      ["oeufs", "camille", "Œufs, pain complet et avocat", [["oeuf", 120], ["pain", 80], ["avocat", 70]], [["d3", 2]], ""],
+      ["pates", "camille", "Pâtes bolognaise", [["pates", 240], ["boeuf", 120], ["sauce", 100]], [["omega", 1]], ""],
+      ["reveil", "theo", "Au réveil", [], [["probiotiques", 1], ["wheyTheo", 1]], ""],
+      ["avoineTheo", "theo", "Bol d’avoine au yaourt grec", [["avoine", 80], ["grec", 140], ["fraise", 100], ["miel", 15]], [["spiruline", 6], ["vitamineC", 1]], "Je le prépare la veille et je le laisse au frais toute la nuit."],
+      ["boeuf", "theo", "Bœuf, quinoa et avocat", [["quinoa", 200], ["boeuf", 140], ["avocat", 80], ["epinardCru", 60]], [], ""],
+      ["shaker", "theo", "Shaker et banane", [["lait", 300], ["banane", 100]], [["wheyTheo", 1], ["creatine", 5]], ""],
+      ["dinde", "theo", "Dinde, lentilles et épinards", [["dinde", 165], ["lentille", 200], ["epinard", 150], ["huile", 10]], [["collagene", 1]], ""],
+      ["thon", "theo", "Pâtes au thon", [["pates", 260], ["thon", 120], ["tomate", 150], ["huile", 10]], [], ""],
+      ["nuit", "theo", "Au coucher", [], [["magnesium", 2]], ""],
+      ["tofuN", "nadia", "Tofu, boulgour et courgettes", [["tofu", 160], ["boulgour", 200], ["courgette", 200], ["huile", 10]], [["omega", 1]], ""],
+      ["matinN", "nadia", "Tartines d’houmous", [["pain", 80], ["houmous", 60], ["orange", 150]], [["vitamineC", 1], ["d3", 2]], ""],
+      ["soirN", "nadia", "Pois chiches, semoule et carottes", [["poisChiche", 170], ["semoule", 180], ["carotte", 150], ["huile", 10]], [["zinc", 1]], ""],
+      ["matinS", "sarah", "Pain, beurre et miel", [["baguette", 100], ["beurre", 15], ["miel", 25]], [["spiruline", 6]], ""],
+      ["midiS", "sarah", "Cabillaud et pommes de terre", [["cabillaud", 180], ["pommeTerre", 300], ["huile", 10]], [], ""],
+      ["gouterS", "sarah", "Banane et amandes", [["banane", 120], ["amande", 20]], [["electrolytes", 1]], ""],
+      ["soirS", "sarah", "Grande assiette de pâtes", [["pates", 340], ["jambon", 80], ["emmental", 30]], [["magnesium", 2]], ""],
+    ];
+    // [id, owner, name, times and meals, notes]
+    const days = [
+      ["on", "camille", "Journée ON", [["08:00", "porridge"], ["12:00", "poulet"], ["16:00", "collation"], ["20:00", "saumon"], ["22:30", "coucher"]], "Les jours de musculation : lundi, mercredi, vendredi et samedi."],
+      ["off", "camille", "Journée OFF", [["09:30", "oeufs"], ["13:00", "poulet"], ["20:00", "saumon"], ["22:30", "coucher"]], "Sans entraînement, donc sans collation."],
+      ["dimanche", "camille", "Dimanche en famille", [["10:30", "oeufs"], ["13:30", "pates"], ["20:00", "poulet"]], ""],
+      ["muscu", "theo", "Jour de muscu", [["07:00", "reveil"], ["08:00", "avoineTheo"], ["12:30", "boeuf"], ["18:00", "shaker"], ["20:30", "dinde"], ["23:00", "nuit"]], "Cinq jours sur sept. Le shaker se prend juste après la séance."],
+      ["repos", "theo", "Jour de repos", [["08:30", "avoineTheo"], ["13:00", "thon"], ["20:00", "dinde"], ["23:00", "nuit"]], ""],
+      ["vege", "nadia", "Journée sans viande", [["08:00", "matinN"], ["12:30", "tofuN"], ["20:00", "soirN"]], ""],
+      ["course", "sarah", "Veille de course", [["08:30", "matinS"], ["12:30", "midiS"], ["17:00", "gouterS"], ["20:00", "soirS"]], ""],
+    ];
+    const by = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
+    return {
+      foods: by(foods.map(([id, fr, en, kcal, carb, prot, fib, fat, mine]) => ({ id, fr, en, kcal, carb, prot, fib, fat, mine: !!mine }))),
+      meals: by(meals.map(([id, owner, name, foods, supps, text]) => ({ id, owner, name, foods, supps, text }))),
+      days: by(days.map(([id, owner, name, meals, text]) => ({ id, owner, name, meals, text }))),
+    };
+  }
+  library() {
+    // The fields of GET /users/{id}/supplements, plus the purchases of GET /supplements/{id}/restocks.
+    const whey = { kcal: 113, carb: 1.5, prot: 24, fib: 0, fat: 1.2 };
+    return {
+      magnesium: { name: 'Magnésium bisglycinate', strength: '100 mg de magnésium par gélule', unit: 'capsule', amount: 2, intakes: 1, days: 7, timing: 'Au coucher', img: '/_blob/44630cacfe28b462af06cfae31a53d86', shop: 'boutique.example', code: 'CAMILLE10', restocks: [['2026-12-03', 60], ['2026-11-04', 90]], description: 'Bisglycinate, plus doux pour le ventre que l\u2019oxyde. Je le prends depuis novembre.' },
+      d3: { name: 'Vitamine D3', strength: '500 UI par goutte', unit: 'drop', amount: 2, intakes: 1, days: 7, timing: 'Au petit-déjeuner', img: '/_blob/90fb845ca704b1d9862dedfd41de5ee9', shop: 'boutique.example', code: 'CAMILLE10', restocks: [['2026-07-02', 360]], description: 'Flacon compte-gouttes, dans de l\u2019huile d\u2019olive. Une goutte dans le café, ça ne se sent pas.' },
+      creatine: { name: 'Créatine monohydrate', strength: 'Poudre micronisée, sans arôme', unit: 'gram', amount: 5, intakes: 1, days: 7, timing: 'Après l\u2019entraînement', img: '/_blob/0c407cc9297246ada020e9f5c8e05a73', shop: 'boutique.example', code: 'CAMILLE10', restocks: [['2026-11-15', 500], ['2026-09-10', 300]], description: 'Se dissout bien dans un grand verre d\u2019eau tiède. Une cuillère rase fait 5 g.' },
+      omega: { name: 'Oméga-3', strength: '500 mg d\u2019EPA et DHA par gélule', unit: 'capsule', amount: 1, intakes: 2, days: 7, timing: 'Midi et soir, pendant le repas', img: '/_blob/8c1c0c3bb9d09577424a293a4c82c511', shop: 'boutique.example', code: 'CAMILLE10', restocks: [['2026-11-21', 60]], description: 'Gélules moyennes, sans goût de poisson. À garder au frais.' },
+      whey: { name: 'Whey native vanille', strength: '24 g de protéines par dose', unit: 'scoop', amount: 1, intakes: 1, days: 4, timing: 'Après l\u2019entraînement', img: '/_blob/3eb9558bf53d1c0c58f1c7a98a377532', shop: 'boutique.example', code: 'CAMILLE10', restocks: [['2026-12-10', 28]], description: 'Peu sucrée. Mieux au shaker qu\u2019à la cuillère.', nut: whey },
+      electrolytes: { name: 'Électrolytes', unit: 'sachet', amount: 1, intakes: 1, days: 3, timing: 'Pendant le sport', restocks: [], description: 'Seulement les jours de course longue.' },
+      zinc: { name: 'Zinc', strength: '10 mg par comprimé', unit: 'tablet', amount: 1, intakes: 1, days: 7, timing: 'Le matin', img: '/_blob/cd73a0a0fb58a863b17c427b6e6222dc', shop: 'boutique.example', restocks: [['2026-11-30', 90]], description: 'Petit comprimé, facile à avaler.' },
+      wheyTheo: { name: 'Whey native chocolat', strength: '24 g de protéines par dose', unit: 'scoop', amount: 1, intakes: 2, days: 5, timing: 'Au réveil et après l\u2019entraînement', img: '/_blob/3eb9558bf53d1c0c58f1c7a98a377532', shop: 'boutique.example', code: 'THEO15', description: 'Le meilleur chocolat que j\u2019ai goûté. Deux doses les jours d\u2019entraînement, rien le week-end.', nut: whey },
+      spiruline: { name: 'Spiruline', strength: '500 mg par comprimé', unit: 'tablet', amount: 6, intakes: 1, days: 7, timing: 'Au petit-déjeuner', img: '/_blob/aeffe3b8cf7105c178a0e8b11a603d93', shop: 'boutique.example', code: 'THEO15', description: 'Produite en Bretagne. Le goût est fort, d\u2019où les comprimés.' },
+      vitamineC: { name: 'Vitamine C', strength: '500 mg par comprimé', unit: 'tablet', amount: 1, intakes: 1, days: 7, timing: 'Le matin', img: '/_blob/7edfd0063aa11b7b359e2c12f3ef993b', shop: 'boutique.example', code: 'THEO15', description: 'Effervescente, goût orange.' },
+      collagene: { name: 'Collagène marin', strength: '10 g par sachet', unit: 'sachet', amount: 1, intakes: 1, days: 7, timing: 'Dans le café', img: '/_blob/d94ab4e22d25e3be8f074dfa2c5eadf1', shop: 'boutique.example', code: 'THEO15', description: 'Sans goût, se mélange à tout.', nut: { kcal: 36, carb: 0, prot: 9, fib: 0, fat: 0 } },
+      probiotiques: { name: 'Probiotiques', strength: '10 milliards d\u2019UFC par gélule', unit: 'capsule', amount: 1, intakes: 1, days: 7, timing: 'À jeun', img: '/_blob/be9e8471d5ff8d49c38a5c56dd4c64f3', shop: 'boutique.example', description: 'Cure d\u2019un mois, deux fois par an.' },
+    };
+  }
+  // Everything that exists, with what the visitor of the prototype has changed. `null` is something deleted.
+  world(data) {
+    const base = this.base(), library = this.library(), k = data ?? {}, eat = k.eat ?? {};
+    const supps = {};
+    for (const [id, x] of [...Object.entries(library), ...(k.added ?? []).map((x) => [x.id, x])]) if (!(k.gone ?? {})[id]) supps[id] = { ...x, ...(k.edits ?? {})[id], id };
+    const kept = (all) => Object.fromEntries(Object.entries(all).filter(([, x]) => x));
+    return { supps, foods: kept({ ...base.foods, ...eat.foods }), meals: kept({ ...base.meals, ...eat.meals }), days: kept({ ...base.days, ...eat.days }), order: eat.order };
+  }
+  daysOf(w, who) {
+    const list = Object.values(w.days).filter((d) => d.owner === who);
+    const rank = (d) => (w.order && w.order.includes(d.id) ? w.order.indexOf(d.id) : 99);
+    return who === 'camille' ? list.sort((a, b) => rank(a) - rank(b)) : list;
+  }
+  say(x, fr, digits = 1) { return x.toLocaleString(fr ? 'fr-FR' : 'en-US', { maximumFractionDigits: digits }); }
+  round(x, digits = 0) { const p = 10 ** digits; return Math.round(x * p + 1e-7) / p; }
+  kcal(x, fr) { return `${this.say(this.round(x), fr, 0)}\u00a0kcal`; }
+  // No decimal from 10 up and one below, like what is left of a supplement.
+  grams(x, fr, partial) { return `${partial ? '\u2265\u00a0' : ''}${this.say(this.round(x, x >= 10 ? 0 : 1), fr)}\u00a0g`; }
+  exact(x, fr) { return x == null ? '\u2013' : `${this.say(this.round(x, 1), fr)}\u00a0g`; }
+  time(t, fr) {
+    if (fr) return t;
+    const [h, m] = t.split(':').map(Number);
+    return `${h % 12 || 12}:${String(m).padStart(2, '0')}\u00a0${h < 12 ? 'AM' : 'PM'}`;
+  }
+  amount(n, unit, fr) {
+    const u = { capsule: ['gélule', 'gélules', 'capsule', 'capsules'], tablet: ['comprimé', 'comprimés', 'tablet', 'tablets'], gram: ['g', 'g', 'g', 'g'], milliliter: ['ml', 'ml', 'ml', 'ml'], scoop: ['dose', 'doses', 'scoop', 'scoops'], drop: ['goutte', 'gouttes', 'drop', 'drops'], sachet: ['sachet', 'sachets', 'sachet', 'sachets'] }[unit];
+    return `${this.say(n, fr, 3)}\u00a0${u[fr ? (n >= 2 ? 1 : 0) : n === 1 ? 2 : 3]}`;
+  }
+  // A supplement counts for one unit, or for 100 g or 100 ml. So does a food.
+  times(v, q) { return { kcal: v.kcal * q, carb: v.carb * q, prot: v.prot * q, fib: v.fib == null ? null : v.fib * q, fat: v.fat * q }; }
+  sum(list) {
+    const t = { kcal: 0, carb: 0, prot: 0, fib: 0, fat: 0, partial: false };
+    for (const v of list) { for (const k of ['kcal', 'carb', 'prot', 'fat']) t[k] += v[k]; t.fib += v.fib ?? 0; t.partial = t.partial || v.fib == null || !!v.partial; }
+    return t;
+  }
+  figures(t, fr) {
+    const share = [['c', 4 * t.carb], ['p', 4 * t.prot], ['f', 9 * t.fat]].filter(([, n]) => n > 0);
+    return {
+      kcal: this.kcal(t.kcal, fr), none: !(t.kcal > 0), some: t.kcal > 0,
+      split: share.length ? share.map(([className, n]) => ({ className, grow: this.round(n, 1) })) : [{ className: 'none', grow: 1 }],
+      macros: [
+        { className: 'key c', label: fr ? 'Glucides' : 'Carbs', value: this.grams(t.carb, fr) }, { className: 'key p', label: fr ? 'Protéines' : 'Protein', value: this.grams(t.prot, fr) },
+        { className: 'key fi', label: fr ? 'Fibres' : 'Fibre', value: this.grams(t.fib, fr, t.partial) }, { className: 'key f', label: fr ? 'Lipides' : 'Fat', value: this.grams(t.fat, fr) },
+      ],
+      cells: t.kcal > 0 ? { kcal: this.say(this.round(t.kcal), fr, 0), carb: this.exact(t.carb, fr), prot: this.exact(t.prot, fr), fib: `${t.partial ? '\u2265\u00a0' : ''}${this.exact(t.fib, fr)}`, fat: this.exact(t.fat, fr) } : {},
+    };
+  }
+  shortNames(names) { return names.map((n) => n.split(/[,(]/)[0].trim()).map((n, i) => (i ? n.slice(0, 1).toLowerCase() + n.slice(1) : n)).join(', '); }
+  mealView(meal, w, fr) {
+    const foods = meal.foods.filter(([id]) => w.foods[id]).map(([id, q]) => {
+      const f = w.foods[id], v = this.times(f, q / 100);
+      return { id, name: fr ? f.fr : f.en ?? f.fr, mine: f.mine, q: `${this.say(q, fr, 3)}\u00a0${f.unit === 'milliliter' ? 'ml' : 'g'}`, v, kcal: this.say(this.round(v.kcal), fr, 0), carb: this.exact(v.carb, fr), prot: this.exact(v.prot, fr), fib: this.exact(v.fib, fr), fat: this.exact(v.fat, fr) };
+    });
+    const takes = meal.supps.filter(([id]) => w.supps[id]).map(([id, q]) => {
+      const s = w.supps[id], v = s.nut ? this.times(s.nut, s.unit === 'gram' || s.unit === 'milliliter' ? q / 100 : q) : null;
+      return { id, name: s.name, img: s.img, noImg: !s.img, q: this.amount(q, s.unit, fr), v, ...(v ? { kcal: this.say(this.round(v.kcal), fr, 0), carb: this.exact(v.carb, fr), prot: this.exact(v.prot, fr), fib: this.exact(v.fib, fr), fat: this.exact(v.fat, fr) } : {}) };
+    });
+    const total = this.sum([...foods, ...takes].map((x) => x.v).filter(Boolean));
+    const weight = meal.foods.filter(([id]) => w.foods[id]).reduce((n, [, q]) => n + q, 0);
+    return {
+      ...meal, foods, takes, total, ...this.figures(total, fr), hasFoods: foods.length > 0, onlyTakes: foods.length === 0, hasTakes: takes.length > 0,
+      weight: weight ? (fr ? `${this.say(weight, fr)}\u00a0g d\u2019aliments` : `${this.say(weight, fr)}\u00a0g of food`) : fr ? 'compléments' : 'supplements',
+      sub: foods.length ? this.shortNames(foods.map((f) => f.name)) : fr ? 'Seulement des compléments' : 'Supplements only', takeNames: takes.map((t) => t.name).join(', '), official: foods.some((f) => !f.mine),
+    };
+  }
+  hours(times) {
+    const count = Array(24).fill(0);
+    for (const t of times) count[Number(t.split(':')[0])] += 1;
+    return count.map((n) => ({ className: n ? 'cap' : 'cap off', parts: Array(Math.min(Math.max(n, 1), 4)).fill(0) }));
+  }
+  dayView(day, w, fr) {
+    const slots = day.meals.filter(([, id]) => w.meals[id]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([at, id]) => ({ at, time: this.time(at, fr), ...this.mealView(w.meals[id], w, fr) }));
+    const n = slots.length, first = slots[0], last = slots.at(-1);
+    const total = this.sum(slots.map((s) => s.total));
+    const takes = Object.values(Object.fromEntries(slots.flatMap((s) => s.takes).map((x) => [x.id, x])));
+    const count = fr ? `${n} repas` : `${n} meal${n === 1 ? '' : 's'}`;
+    return {
+      ...day, slots, total, ...this.figures(total, fr), hours: this.hours(slots.map((s) => s.at)), takes: takes.slice(0, 10), takeNames: takes.map((x) => x.name).join(', '), hasTakes: takes.length > 0, top: slots.slice(0, 6), more: n > 6 ? (fr ? `et ${n - 6} autre${n > 7 ? 's' : ''}` : `and ${n - 6} more`) : '',
+      sub: n === 0 ? (fr ? 'Aucun repas' : 'No meals') : n === 1 ? `${count}, ${fr ? 'à' : 'at'} ${first.time}` : fr ? `${count}, de ${first.time} à ${last.time}` : `${count}, ${first.time} to ${last.time}`,
+    };
+  }
+  // The rule of src/domain/model/stock.py, with one dose: a day takes a seventh of what a week takes.
+  estimate(item) {
+    const bought = [...(item.restocks ?? [])].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    if (!bought.length) return {};
+    const dayOf = (iso) => Math.round(Date.parse(`${iso}T00:00Z`) / 864e5);
+    const weekly = item.amount * item.intakes * item.days, today = dayOf('2026-12-24');
+    let sevenths = 0, day = dayOf(bought[0][0]);
+    for (const [when, n] of bought) {
+      sevenths = Math.max(sevenths - (dayOf(when) - day) * weekly, 0) + n * 7;
+      day = dayOf(when);
+    }
+    const end = day + Math.floor(sevenths / weekly);
+    return { stock: Math.round(Math.max(sevenths - (today - day) * weekly, 0) / 7), left: end - today, out: new Date(end * 864e5).toISOString().slice(0, 10) };
+  }
+  people() {
+    return {
+      alice: ['Alice', '/_blob/6754d53ecb1167cef9d89f9d32edb841', '', ['d3', 'probiotiques', 'collagene']], camille: ['Camille', '/_blob/a0a27f1f845cf13d2c15c00817a2ce11', '/_blob/842a43f1ecb0db469a9590381d4b2945', ['magnesium', 'd3', 'creatine', 'omega', 'whey', 'electrolytes', 'zinc']],
+      emma: ['Emma', '', '', ['d3', 'magnesium']], hugo: ['Hugo', '/_blob/aa2a03bab817ab99a43946d992b059e5', '/_blob/6927a444508c3bfe7697fb1b08e691b7', ['creatine', 'whey', 'electrolytes', 'omega']],
+      ines: ['Inès', '/_blob/56814921168cf08f778b3f8bd1f16438', '/_blob/842a43f1ecb0db469a9590381d4b2945', ['magnesium', 'd3', 'zinc', 'spiruline']], jules: ['Jules', '', '', ['creatine', 'whey', 'zinc']],
+      maxime: ['Maxime', '/_blob/60b38e2c33df732216ea69b09d7a58da', '', ['wheyTheo', 'creatine']], nadia: ['Nadia', '/_blob/17f809d0b360dd979485e00a7f8fcbe1', '/_blob/842a43f1ecb0db469a9590381d4b2945', ['vitamineC', 'zinc', 'omega', 'collagene', 'd3']],
+      paul: ['Paul', '', '', ['vitamineC']], sarah: ['Sarah', '/_blob/56aa899a4467e2090ec57c01f9341888', '/_blob/6927a444508c3bfe7697fb1b08e691b7', ['electrolytes', 'magnesium', 'spiruline']],
+      theo: ['Théo', '/_blob/e2d6169931b6e2e8696620c14867a867', '/_blob/6927a444508c3bfe7697fb1b08e691b7', ['creatine', 'wheyTheo', 'spiruline', 'vitamineC', 'collagene', 'probiotiques', 'magnesium']], yanis: ['Yanis', '', '', ['whey', 'omega', 'electrolytes']],
+    };
+  }
+  // The supplements that someone still has.
+  suppsOf(data, who) {
+    const k = data ?? {}, ids = this.people()[who][3];
+    return who === 'camille' ? [...ids, ...(k.added ?? []).map((x) => x.id)].filter((id) => !(k.gone ?? {})[id]) : ids;
+  }
+  renderVals() {
+    const p = this.props, s = this.state, alone = !p.nested, fr = (p.lang ?? 'fr') === 'fr', say = (a, b) => (fr ? a : b);
+    const editing = !!(p.item && p.item.id);
+    const w = this.world(p.saved), mine = Object.values(w.meals).filter((m) => m.owner === 'camille');
+    const set = (k, at, id) => this.setState({ meals: s.meals.map((x, i) => (i === k ? [at ?? x[0], id ?? x[1]] : x)) });
+    const t = this.dayView({ id: 'draft', name: s.name, meals: s.meals.filter(([at]) => at) }, w, fr);
+    const keys = s.meals.map((x) => x.join()), twice = new Set(keys).size < keys.length;
+    const valid = s.name.trim() && s.meals.length && !twice && s.meals.every(([at]) => at);
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? 'fr' : undefined, editing, adding: !editing, onClose: p.onClose,
+      f: { name: s.name, text: s.text }, setName: (e) => this.setState({ name: e.target.value }), setText: (e) => this.setState({ text: e.target.value }),
+      nameMissing: s.tried && !s.name.trim(), nameClass: s.tried && !s.name.trim() ? 'input bad' : 'input',
+      meals: mine.map((m) => ({ id: m.id, name: m.name })), some: s.meals.length > 0, empty: s.tried && !s.meals.length, twice, t, scale: fr ? ['0 h', '6 h', '12 h', '18 h'] : ['12 AM', '6 AM', '12 PM', '6 PM'],
+      rows: s.meals.map(([at, id], k) => {
+        const m = this.mealView(w.meals[id], w, fr);
+        return { at, id, kcal: m.some ? m.kcal : '', setTime: (e) => set(k, e.target.value), setMeal: (e) => set(k, null, e.target.value), drop: () => this.setState({ meals: s.meals.filter((_, i) => i !== k) }), timeLabel: say(`Heure de ${m.name}`, `Time of ${m.name}`), mealLabel: say(`Repas de ${at}`, `Meal at ${at}`), dropLabel: say(`Retirer ${m.name}`, `Remove ${m.name}`) };
+      }),
+      add: () => {
+        const last = s.meals.at(-1), hour = last ? Math.min(Number(last[0].split(':')[0]) + 4, 23) : 8;
+        const next = mine.find((m) => !s.meals.some(([, id]) => id === m.id)) ?? mine[0];
+        this.setState({ meals: [...s.meals, [`${String(hour).padStart(2, '0')}:00`, next.id]] });
+      },
+      save: () => (valid ? p.onSave && p.onSave({ name: s.name.trim(), text: s.text.trim(), meals: s.meals }) : this.setState({ tried: true })),
+      a: fr ? { close: 'Fermer', title: 'Journée', name: 'Ex. : Journée ON', text: 'Ex. : les jours où tu la suis' } : { close: 'Close', title: 'Day', name: 'E.g. Training day', text: 'E.g. the days when you follow it' },
+    };
+  }
+}
+</script>
+</body>
+</html>

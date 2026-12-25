@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Modifier mon profil</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wdawt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{ rootClass }}" data-lang="{{ lang }}">
+<div class="scroll">
+  <dc-import name="Navbar" nested="{{ true }}" theme="{{ theme }}" lang="{{ lang }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ onRead }}" hint-size="100%,68px"></dc-import>
+  <main class="wrap settings">
+    <div class="page-head"><h1><span lang="fr">Modifier mon profil</span><span lang="en">Edit my profile</span></h1><button class="btn btn-outline" onClick="{{ goMine }}"><span lang="fr">Voir mon profil</span><span lang="en">View my profile</span></button></div>
+    <section class="set">
+      <div><h3>Photos</h3><p class="muted"><span lang="fr">JPEG, PNG ou WebP, 5 Mo maximum.</span><span lang="en">JPEG, PNG or WebP, 5 MB at most.</span></p></div>
+      <div class="panel">
+        <div class="photo-line">
+          <img class="avatar" src="/_blob/a0a27f1f845cf13d2c15c00817a2ce11" alt="">
+          <b class="grow"><span lang="fr">Photo de profil</span><span lang="en">Profile picture</span></b>
+          <div class="buy"><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a2 2 0 0 1 1.76 1.05l.49.9A2 2 0 0 0 18 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 0 1.76-1.05l.49-.9A2 2 0 0 1 10 4z"/><circle cx="12" cy="13" r="3"/></svg><span lang="fr">Changer</span><span lang="en">Change</span></button><button class="btn btn-ghost"><span lang="fr">Retirer</span><span lang="en">Remove</span></button></div>
+        </div>
+        <div class="photo-cover"><img class="cover" src="/_blob/842a43f1ecb0db469a9590381d4b2945" alt=""></div>
+        <div class="photo-line">
+          <b class="grow"><span lang="fr">Image de couverture</span><span lang="en">Cover image</span></b>
+          <div class="buy"><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a2 2 0 0 1 1.76 1.05l.49.9A2 2 0 0 0 18 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 0 1.76-1.05l.49-.9A2 2 0 0 1 10 4z"/><circle cx="12" cy="13" r="3"/></svg><span lang="fr">Changer</span><span lang="en">Change</span></button><button class="btn btn-ghost"><span lang="fr">Retirer</span><span lang="en">Remove</span></button></div>
+        </div>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3><span lang="fr">Identité</span><span lang="en">Identity</span></h3><p class="muted"><span lang="fr">Seul ton nom d'utilisateur est public.</span><span lang="en">Only your username is public.</span></p></div>
+      <div class="panel">
+        <div class="field"><label class="label" for="s-name"><span lang="fr">Nom d'utilisateur</span><span lang="en">Username</span></label><input class="input" id="s-name" maxlength="30" value="{{ username }}" onChange="{{ setUsername }}"><span class="hint"><span lang="fr">De 3 à 30 caractères.</span><span lang="en">3 to 30 characters.</span></span></div>
+        <div class="field"><label class="label" for="s-mail">E-mail</label><input class="input" id="s-mail" readonly value="camille@example.com"><span class="hint"><span lang="fr">Sert à te connecter. Il ne peut pas être changé.</span><span lang="en">Used to log in. It can't be changed.</span></span></div>
+        <button class="btn btn-primary save" onClick="{{ save }}"><span lang="fr">Enregistrer</span><span lang="en">Save</span></button>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3><span lang="fr">Mot de passe</span><span lang="en">Password</span></h3><p class="muted"><span lang="fr">Le changer déconnecte tes autres appareils.</span><span lang="en">Changing it logs out your other devices.</span></p></div>
+      <div class="panel">
+        <div class="two">
+          <div class="field"><label class="label" for="s-old"><span lang="fr">Mot de passe actuel</span><span lang="en">Current password</span></label><input class="input" id="s-old" type="password" autocomplete="off"></div>
+          <div class="field"><label class="label" for="s-new"><span lang="fr">Nouveau mot de passe</span><span lang="en">New password</span></label><input class="input" id="s-new" type="password" autocomplete="off"><span class="hint"><span lang="fr">Au moins 8 caractères.</span><span lang="en">At least 8 characters.</span></span></div>
+        </div>
+        <button class="btn btn-outline save" onClick="{{ save }}"><span lang="fr">Changer le mot de passe</span><span lang="en">Change password</span></button>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3><span lang="fr">Préférences</span><span lang="en">Preferences</span></h3></div>
+      <div class="panel">
+        <div class="row"><div><b><span lang="fr">Rappels de stock</span><span lang="en">Stock reminders</span></b><p class="muted"><span lang="fr">Une notification une semaine avant la fin d'un complément.</span><span lang="en">A notification one week before a supplement runs out.</span></p></div><button class="{{ switchClass }}" role="switch" aria-checked="{{ reminders }}" aria-label="{{ a.reminders }}" onClick="{{ flip }}"></button></div>
+        <div class="row wraps"><b><span lang="fr">Langue</span><span lang="en">Language</span></b><div class="segmented" role="group" aria-label="{{ a.lang }}"><button class="{{ frClass }}" onClick="{{ setFr }}">Français</button><button class="{{ enClass }}" onClick="{{ setEn }}">English</button></div></div>
+        <div class="row wraps"><b><span lang="fr">Thème</span><span lang="en">Theme</span></b><div class="segmented" role="group" aria-label="{{ a.theme }}"><button class="{{ lightClass }}" onClick="{{ setLight }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span lang="fr">Clair</span><span lang="en">Light</span></button><button class="{{ darkClass }}" onClick="{{ setDark }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"/></svg><span lang="fr">Sombre</span><span lang="en">Dark</span></button><button><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span lang="fr">Système</span><span lang="en">System</span></button></div></div>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3><span lang="fr">Supprimer mon compte</span><span lang="en">Delete my account</span></h3></div>
+      <div class="panel">
+        <div class="row wraps"><p class="muted" style="flex: 1; min-width: 220px"><span lang="fr">Ton profil, tes compléments, tes repas, tes journées et tes images seront effacés. C'est définitif.</span><span lang="en">Your profile, supplements, meals, days and pictures will be erased. This can't be undone.</span></p><button class="btn btn-danger" onClick="{{ ask }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span lang="fr">Supprimer mon compte</span><span lang="en">Delete my account</span></button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+  <div class="overlay">
+    <div class="dialog" role="alertdialog" style="max-width: 460px">
+      <div class="dialog-head"><h2><span lang="fr">Supprimer ton compte ?</span><span lang="en">Delete your account?</span></h2></div>
+      <div class="dialog-body"><p class="muted"><span lang="fr">Tout ce que tu as ajouté sera effacé, images comprises. C'est définitif.</span><span lang="en">Everything you added will be erased, pictures included. This can't be undone.</span></p></div>
+      <div class="dialog-foot"><button class="btn btn-outline" onClick="{{ cancel }}"><span lang="fr">Annuler</span><span lang="en">Cancel</span></button><button class="btn btn-destroy" onClick="{{ erase }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span lang="fr">Supprimer</span><span lang="en">Delete</span></button></div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span lang="fr">Modifications enregistrées</span><span lang="en">Changes saved</span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "shell": {"editor": null}, "go": {"editor": null}, "onTheme": {"editor": null}, "onLang": {"editor": null}, "read": {"editor": null}, "onRead": {"editor": null}, "$preview": {"width": 1440, "height": 1560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, lang: null, reminders: true, username: 'Camille' };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  renderVals() {
+    const p = this.props, s = this.state;
+    const theme = s.theme ?? p.theme ?? 'light';
+    const lang = s.lang ?? p.lang ?? 'fr';
+    const fr = lang === 'fr';
+    const go = (where, who) => { if (p.go) p.go(where, who); };
+    const setTheme = (v) => (p.onTheme ? p.onTheme(v) : this.setState({ theme: v }));
+    const setLang = (v) => (p.onLang ? p.onLang(v) : this.setState({ lang: v }));
+    return {
+      theme, lang, go, setTheme, setLang, goMine: () => go('mine'), read: p.read, onRead: p.onRead,
+      asking: s.asking || p.open === 'delete', ask: () => this.setState({ asking: true, toast: false }), cancel: () => this.setState({ asking: false }), erase: () => { this.setState({ asking: false }); go('login'); },
+      toast: s.toast, save: () => {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.setState({ toast: false }), 4000);
+        this.setState({ toast: true });
+      },
+      rootClass: ['app', theme === 'dark' && 'dark', p.shell && 'shell'].filter(Boolean).join(' '),
+      username: s.username, setUsername: (e) => this.setState({ username: e.target.value }),
+      reminders: s.reminders, switchClass: s.reminders ? 'switch on' : 'switch', flip: () => this.setState({ reminders: !s.reminders }),
+      frClass: fr ? 'on' : '', enClass: fr ? '' : 'on', setFr: () => setLang('fr'), setEn: () => setLang('en'),
+      lightClass: theme === 'dark' ? '' : 'on', darkClass: theme === 'dark' ? 'on' : '', setLight: () => setTheme('light'), setDark: () => setTheme('dark'),
+      a: fr ? { reminders: 'Rappels de stock', lang: 'Langue', theme: 'Thème' } : { reminders: 'Stock reminders', lang: 'Language', theme: 'Theme' },
+    };
+  }
+}
+</script>
+</body>
+</html>

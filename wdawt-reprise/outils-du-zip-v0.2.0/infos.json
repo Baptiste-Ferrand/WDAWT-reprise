@@ -1,0 +1,642 @@
+{
+ "login-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/login",
+  "how": "Visitor"
+ },
+ "login-error-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/login",
+  "how": "After a refused login (`wrong_credentials`)"
+ },
+ "login-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 900,
+  "route": "/login",
+  "how": "Visitor"
+ },
+ "register-errors-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/register",
+  "how": "After a refused registration (`username_taken`) and a password that is too short"
+ },
+ "register-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 900,
+  "route": "/register",
+  "how": "Visitor"
+ },
+ "home-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1840,
+  "route": "/",
+  "how": "Camille, who has three days. Whole page"
+ },
+ "home-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1840,
+  "route": "/",
+  "how": "Whole page"
+ },
+ "home-first-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1450,
+  "route": "/",
+  "how": "A member who has no day yet. Whole page"
+ },
+ "home-visitor-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1090,
+  "route": "/",
+  "how": "Visitor: no day of their own, no profile menu, no bell. Whole page"
+ },
+ "home-create-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/",
+  "how": "Click « Créer »"
+ },
+ "profile-menu-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/",
+  "how": "Click the avatar"
+ },
+ "notifications-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 900,
+  "route": "/",
+  "how": "Click the bell"
+ },
+ "public-profile-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1000,
+  "route": "/users/:userId",
+  "how": "Théo's page, as Camille. Whole page"
+ },
+ "public-profile-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1000,
+  "route": "/users/:userId",
+  "how": "Théo's page, as Camille. Whole page"
+ },
+ "public-profile-admin-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/users/:userId",
+  "how": "Théo's page, as an admin: adds the button that deletes the account"
+ },
+ "public-meals-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1090,
+  "route": "/users/:userId/meals",
+  "how": "Whole page"
+ },
+ "public-meals-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1090,
+  "route": "/users/:userId/meals",
+  "how": "Whole page"
+ },
+ "public-days-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/users/:userId/days",
+  "how": "Whole page"
+ },
+ "supplement-public-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/users/:userId?supplement=:id",
+  "how": "Click a card of Théo's page"
+ },
+ "supplement-public-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 900,
+  "route": "/users/:userId?supplement=:id",
+  "how": "Click a card of Théo's page"
+ },
+ "meal-public-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/users/:userId/meals?meal=:id",
+  "how": "Click a meal of Théo"
+ },
+ "day-public-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1180,
+  "route": "/users/:userId/days?day=:id",
+  "how": "Click a day of Théo"
+ },
+ "my-profile-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1030,
+  "route": "/me",
+  "how": "Camille's own page. Whole page"
+ },
+ "my-profile-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1030,
+  "route": "/me",
+  "how": "Camille's own page. Whole page"
+ },
+ "my-profile-english-light": {
+  "lang": "en",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me",
+  "how": "In English, with the profile menu open"
+ },
+ "my-profile-empty-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me",
+  "how": "New account: no picture, no cover, no supplement, reminders off, bell open"
+ },
+ "my-meals-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1120,
+  "route": "/me/meals",
+  "how": "Whole page"
+ },
+ "my-meals-empty-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 700,
+  "route": "/me/meals",
+  "how": "New account, without a meal"
+ },
+ "my-days-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1200,
+  "route": "/me/days",
+  "how": "Whole page"
+ },
+ "my-days-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1200,
+  "route": "/me/days",
+  "how": "Whole page"
+ },
+ "my-days-english-light": {
+  "lang": "en",
+  "theme": "light",
+  "w": 1440,
+  "h": 1200,
+  "route": "/me/days",
+  "how": "In English. Whole page"
+ },
+ "my-days-empty-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 760,
+  "route": "/me/days",
+  "how": "New account, without a meal: a day needs one first"
+ },
+ "supplement-mine-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me?supplement=:id",
+  "how": "Click one of your cards"
+ },
+ "supplement-nutrition-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me?supplement=:id",
+  "how": "A supplement with a nutrition, used in a meal"
+ },
+ "supplement-stock-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me?supplement=:id&tab=stock",
+  "how": "Second tab"
+ },
+ "supplement-stock-low-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 900,
+  "route": "/me?supplement=:id&tab=stock",
+  "how": "A supplement that runs out within 7 days"
+ },
+ "supplement-stock-first-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me?supplement=:id&tab=stock",
+  "how": "No purchase yet, and a supplement without a picture"
+ },
+ "supplement-add-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1080,
+  "route": "/me?add",
+  "how": "The « + » card, « Créer » or the profile menu. Shown while typing"
+ },
+ "supplement-edit-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1140,
+  "route": "/me?edit=:id",
+  "how": "« Modifier » in the sheet. The unit is locked: it has purchases, and a meal uses it"
+ },
+ "supplement-edit-nutrition-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1200,
+  "route": "/me?edit=:id",
+  "how": "The same form, for a supplement with a nutrition"
+ },
+ "supplement-delete-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me",
+  "how": "« Supprimer » in the sheet. A meal uses it"
+ },
+ "supplement-added-toast-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me",
+  "how": "Just after adding a supplement"
+ },
+ "meal-mine-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals?meal=:id",
+  "how": "Click one of your meals"
+ },
+ "meal-search-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals?add",
+  "how": "« Créer un repas », while looking for a food"
+ },
+ "meal-errors-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals?add",
+  "how": "After « Créer le repas » on an empty form"
+ },
+ "meal-edit-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1040,
+  "route": "/me/meals?edit=:id",
+  "how": "« Modifier » in the meal"
+ },
+ "meal-delete-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals",
+  "how": "« Supprimer » in a meal that days use"
+ },
+ "meal-added-toast-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals",
+  "how": "Just after duplicating a meal"
+ },
+ "food-add-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals?add",
+  "how": "« Créer » under a search that found nothing. Shown while typing"
+ },
+ "foods-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals?foods",
+  "how": "« Mes aliments »"
+ },
+ "food-delete-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/meals?foods",
+  "how": "The bin of a food that a meal uses"
+ },
+ "day-mine-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1180,
+  "route": "/me/days?day=:id",
+  "how": "Click one of your days"
+ },
+ "day-errors-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/days?add",
+  "how": "After « Créer la journée » on an empty form"
+ },
+ "day-edit-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1040,
+  "route": "/me/days?edit=:id",
+  "how": "« Modifier » in the day, or on the home page"
+ },
+ "day-delete-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/days",
+  "how": "« Supprimer » in the day"
+ },
+ "days-reorder-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/me/days?reorder",
+  "how": "« Ranger »"
+ },
+ "settings-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 1850,
+  "route": "/settings",
+  "how": "Whole page"
+ },
+ "settings-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 1440,
+  "h": 1850,
+  "route": "/settings",
+  "how": "Whole page"
+ },
+ "account-delete-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 1440,
+  "h": 900,
+  "route": "/settings",
+  "how": "Last button of the page"
+ },
+ "mobile-login-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 844,
+  "route": "/login",
+  "how": "Visitor"
+ },
+ "mobile-home-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 3340,
+  "route": "/",
+  "how": "Whole page"
+ },
+ "mobile-home-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 390,
+  "h": 844,
+  "route": "/",
+  "how": "Logged in"
+ },
+ "mobile-profile-menu-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 844,
+  "route": "/",
+  "how": "Tap the avatar"
+ },
+ "mobile-notifications-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 844,
+  "route": "/",
+  "how": "Tap the bell"
+ },
+ "mobile-public-profile-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 844,
+  "route": "/users/:userId",
+  "how": "Théo's page"
+ },
+ "mobile-public-days-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 1150,
+  "route": "/users/:userId/days",
+  "how": "Whole page"
+ },
+ "mobile-supplement-public-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 390,
+  "h": 844,
+  "route": "/users/:userId?supplement=:id",
+  "how": "Tap a card: the sheet comes from the bottom"
+ },
+ "mobile-meal-public-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 844,
+  "route": "/users/:userId/meals?meal=:id",
+  "how": "Tap a meal: the sheet comes from the bottom"
+ },
+ "mobile-my-profile-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 1840,
+  "route": "/me",
+  "how": "Whole page"
+ },
+ "mobile-my-profile-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 390,
+  "h": 1840,
+  "route": "/me",
+  "how": "Whole page"
+ },
+ "mobile-my-meals-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 2170,
+  "route": "/me/meals",
+  "how": "Whole page"
+ },
+ "mobile-my-days-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 390,
+  "h": 1770,
+  "route": "/me/days",
+  "how": "Whole page"
+ },
+ "mobile-supplement-stock-low-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 844,
+  "route": "/me?supplement=:id&tab=stock",
+  "how": "A supplement that runs out within 7 days"
+ },
+ "mobile-supplement-add-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 390,
+  "h": 844,
+  "route": "/me?add",
+  "how": "The form takes the whole screen"
+ },
+ "mobile-meal-search-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 390,
+  "h": 844,
+  "route": "/me/meals?add",
+  "how": "The form takes the whole screen, while looking for a food"
+ },
+ "mobile-meal-edit-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 1230,
+  "route": "/me/meals?edit=:id",
+  "how": "The whole form"
+ },
+ "mobile-food-add-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 844,
+  "route": "/me/meals?add",
+  "how": "« Créer » under a search that found nothing. Shown while typing"
+ },
+ "mobile-day-mine-dark": {
+  "lang": "fr",
+  "theme": "dark",
+  "w": 390,
+  "h": 844,
+  "route": "/me/days?day=:id",
+  "how": "Tap one of your days: the sheet comes from the bottom"
+ },
+ "mobile-day-edit-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 1240,
+  "route": "/me/days?edit=:id",
+  "how": "The whole form"
+ },
+ "mobile-settings-light": {
+  "lang": "fr",
+  "theme": "light",
+  "w": 390,
+  "h": 2264,
+  "route": "/settings",
+  "how": "Whole page"
+ }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./wdawt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%">
+<sc-if value="{{ at.auth }}" hint-placeholder-val="{{ false }}"><dc-import name="Auth" mode="{{ screen }}" theme="{{ theme }}" lang="{{ lang }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{ at.home }}" hint-placeholder-val="{{ true }}"><dc-import name="Home" shell="{{ true }}" guest="{{ guest }}" theme="{{ theme }}" lang="{{ lang }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ setRead }}" saved="{{ saved }}" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{ at.public }}" hint-placeholder-val="{{ false }}"><dc-import name="Profile" shell="{{ true }}" who="{{ who }}" view="{{ view }}" open="{{ open }}" guest="{{ guest }}" admin="{{ admin }}" theme="{{ theme }}" lang="{{ lang }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ setRead }}" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{ at.mine }}" hint-placeholder-val="{{ false }}"><dc-import name="Profile" shell="{{ true }}" mine="{{ true }}" view="{{ view }}" open="{{ open }}" tab="{{ tab }}" saved="{{ saved }}" on-saved="{{ setSaved }}" theme="{{ theme }}" lang="{{ lang }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ setRead }}" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{ at.settings }}" hint-placeholder-val="{{ false }}"><dc-import name="Settings" shell="{{ true }}" theme="{{ theme }}" lang="{{ lang }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ setRead }}" hint-size="100%,900px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "admin": {"editor": "boolean", "default": false}, "$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'home', who: 'theo', view: 'supplements', open: null, tab: null, guest: false, theme: null, lang: null, read: {}, saved: { gone: {}, edits: {}, restocks: {}, added: [], eat: { foods: {}, meals: {}, days: {} } } };
+  }
+  renderVals() {
+    const p = this.props, s = this.state;
+    return {
+      screen: s.screen, who: s.who, view: s.view, open: s.open, tab: s.tab, guest: s.guest,
+      admin: p.admin === true || p.admin === 'true',
+      theme: s.theme ?? p.theme ?? 'light', lang: s.lang ?? p.lang ?? 'fr',
+      at: { auth: s.screen === 'login' || s.screen === 'register', home: s.screen === 'home', public: s.screen === 'public', mine: s.screen === 'mine', settings: s.screen === 'settings' },
+      read: s.read, setRead: (v) => this.setState({ read: v }), saved: s.saved, setSaved: (v) => this.setState({ saved: v }),
+      setTheme: (v) => this.setState({ theme: v }), setLang: (v) => this.setState({ lang: v }),
+      go: (where, who) => {
+        if (where === 'visit') return this.setState({ screen: 'home', guest: true });
+        const fromDoor = s.screen === 'login' || s.screen === 'register';
+        const [word, id] = String(where).split(':');
+        // What opens on a profile, and the tab it is on.
+        const inside = { add: 'supplements', stock: 'supplements', 'add-meal': 'meals', meal: 'meals', 'add-day': 'days', day: 'days', 'edit-day': 'days' }[word];
+        this.setState({
+          screen: inside ? (who && who !== 'camille' ? 'public' : 'mine') : where,
+          view: inside ?? 'supplements', open: inside ? (word === 'stock' ? id : where) : null, tab: word === 'stock' ? 'stock' : null,
+          who: who ?? s.who,
+          guest: fromDoor && where === 'home' ? false : s.guest,
+        });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

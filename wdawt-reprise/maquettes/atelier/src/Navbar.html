@@ -1,0 +1,167 @@
+{"title": "Barre de navigation", "size": [1440, 560], "props": {"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "open": {"editor": "enum", "options": ["none", "menu", "notifications"], "default": "menu"}, "guest": {"editor": "boolean", "default": false}, "quiet": {"editor": null}, "nested": {"editor": null}, "go": {"editor": null}, "onTheme": {"editor": null}, "onLang": {"editor": null}, "read": {"editor": null}, "onRead": {"editor": null}}}
+---
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<header class="nav">
+  <sc-if value="{{ anyOpen }}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" aria-label="{{ a.close }}" onClick="{{ closeAll }}"></button>
+  </sc-if>
+  <div class="nav-side">
+    <sc-if value="{{ member }}" hint-placeholder-val="{{ true }}">
+      <div class="nav-pop">
+        <button class="nav-user" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" aria-label="{{ a.menu }}" onClick="{{ toggleMenu }}">
+          <sc-if value="{{ photo }}" hint-placeholder-val="{{ true }}"><img class="avatar" src="{{ photo }}" alt=""></sc-if><sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ false }}"><span class="avatar" aria-hidden="true">C</span></sc-if>
+          [[i:down]]
+        </button>
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="pop menu" role="menu">
+            <div class="menu-head">
+              <sc-if value="{{ photo }}" hint-placeholder-val="{{ true }}"><img class="avatar" src="{{ photo }}" alt=""></sc-if><sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ false }}"><span class="avatar" aria-hidden="true">C</span></sc-if>
+              <div><b>Camille</b><span class="muted">camille@example.com</span></div>
+            </div>
+            <button class="menu-item" role="menuitem" onClick="{{ goMine }}">[[i:user]][[t:Voir mon profil|View my profile]]</button>
+            <button class="menu-item" role="menuitem" onClick="{{ goSettings }}">[[i:pencil]][[t:Modifier mon profil|Edit my profile]]</button>
+            <hr>
+            <button class="menu-item" role="menuitem" onClick="{{ goAdd }}">[[i:pill]][[t:Ajouter un complément|Add a supplement]]</button>
+            <button class="menu-item" role="menuitem" onClick="{{ goAddMeal }}">[[i:utensils]][[t:Créer un repas|Create a meal]]</button>
+            <button class="menu-item" role="menuitem" onClick="{{ goAddDay }}">[[i:days]][[t:Créer une journée|Create a day]]</button>
+            <hr>
+            <div class="menu-row">
+              <span>[[i:languages]][[t:Langue|Language]]</span>
+              <div class="segmented" role="group" aria-label="{{ a.lang }}">
+                <button class="{{ frClass }}" onClick="{{ setFr }}">FR</button>
+                <button class="{{ enClass }}" onClick="{{ setEn }}">EN</button>
+              </div>
+            </div>
+            <hr>
+            <button class="menu-item" role="menuitem" onClick="{{ goOut }}">[[i:out]][[t:Se déconnecter|Log out]]</button>
+          </div>
+        </sc-if>
+      </div>
+      <div class="nav-pop">
+        <button class="icon-btn" aria-haspopup="dialog" aria-expanded="{{ notifsOpen }}" aria-label="{{ a.bell }}" onClick="{{ toggleNotifs }}">
+          [[i:bell]]
+          <sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span class="badge-count">{{ unread }}</span></sc-if>
+        </button>
+        <sc-if value="{{ notifsOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="pop notifs" role="dialog" aria-label="Notifications">
+            <div class="notifs-head">
+              <h3>Notifications</h3>
+              <sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}">
+                <button class="link-btn" onClick="{{ readAll }}">[[t:Tout marquer comme lu|Mark all as read]]</button>
+              </sc-if>
+            </div>
+            <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="3">
+              <article class="{{ n.className }}">
+                <button class="notif-open" onClick="{{ n.show }}">
+                  <b><span lang="fr">{{ n.titleFr }}</span><span lang="en">{{ n.titleEn }}</span></b>
+                  <span class="notif-text"><span lang="fr">{{ n.textFr }}</span><span lang="en">{{ n.textEn }}</span></span>
+                </button>
+                <div class="notif-side">
+                  <time><span lang="fr">{{ n.agoFr }}</span><span lang="en">{{ n.agoEn }}</span></time>
+                  <div class="notif-tools">
+                    <sc-if value="{{ n.isNew }}" hint-placeholder-val="{{ true }}"><button class="icon-btn" title="{{ a.read }}" aria-label="{{ a.read }}" onClick="{{ n.read }}">[[i:check]]</button></sc-if>
+                    <button class="icon-btn" title="{{ a.drop }}" aria-label="{{ a.drop }}" onClick="{{ n.drop }}">[[i:trash]]</button>
+                  </div>
+                </div>
+                <sc-if value="{{ n.isNew }}" hint-placeholder-val="{{ true }}">
+                  <div class="notif-actions">
+                    <button class="link-btn">[[t:Racheter|Buy again]][[i:external]]</button>
+                    <button class="code" aria-label="{{ a.copy }}" onClick="{{ n.copy }}">Code <b>CAMILLE10</b>
+                      <sc-if value="{{ n.copied }}" hint-placeholder-val="{{ false }}">[[i:check]]</sc-if>
+                      <sc-if value="{{ n.notCopied }}" hint-placeholder-val="{{ true }}">[[i:copy]]</sc-if>
+                    </button>
+                  </div>
+                </sc-if>
+              </article>
+            </sc-for>
+            <sc-if value="{{ noNotifs }}" hint-placeholder-val="{{ false }}">
+              <div class="notif none">
+                <div>
+                  <b>[[t:Rien pour l'instant|Nothing yet]]</b>
+                  <sc-if value="{{ remindersOff }}" hint-placeholder-val="{{ true }}"><p>[[t:Active les rappels : on te préviendra une semaine avant la fin d'un complément.|Turn on reminders and we'll tell you a week before a supplement runs out.]]</p></sc-if>
+                  <sc-if value="{{ remindersOn }}" hint-placeholder-val="{{ false }}"><p>[[t:On te préviendra une semaine avant la fin d'un complément.|We'll tell you a week before a supplement runs out.]]</p></sc-if>
+                </div>
+                <sc-if value="{{ remindersOff }}" hint-placeholder-val="{{ true }}"><div class="notif-actions"><button class="link-btn">[[t:Activer les rappels|Turn on reminders]]</button></div></sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}">
+      <button class="btn btn-primary" onClick="{{ goLogin }}">[[t:Se connecter|Log in]]</button>
+      <button class="btn btn-ghost" onClick="{{ goRegister }}">[[t:Créer un compte|Sign up]]</button>
+    </sc-if>
+  </div>
+  <button class="wordmark" aria-label="{{ a.home }}" onClick="{{ goHome }}">[[logo]]<span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+  <div class="nav-side end">
+    <sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}">
+      <button class="btn btn-ghost" aria-label="{{ a.lang }}" onClick="{{ swapLang }}">[[i:languages]]{{ langCode }}</button>
+    </sc-if>
+    <button class="icon-btn" aria-label="{{ a.theme }}" onClick="{{ swapTheme }}">
+      <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">[[i:moon]]</sc-if>
+      <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">[[i:sun]]</sc-if>
+    </button>
+  </div>
+</header>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null, theme: null, lang: null, read: {}, copied: null };
+  }
+  renderVals() {
+    const p = this.props, s = this.state;
+    const theme = s.theme ?? p.theme ?? 'light';
+    const lang = s.lang ?? p.lang ?? 'fr';
+    const fr = lang === 'fr';
+    const open = s.open ?? p.open ?? (p.nested ? 'none' : 'menu');
+    const guest = p.guest === true || p.guest === 'true';
+    const go = (where) => () => { this.setState({ open: 'none' }); if (p.go) p.go(where); };
+    const setTheme = (v) => { if (p.onTheme) p.onTheme(v); else this.setState({ theme: v }); };
+    const setLang = (v) => { if (p.onLang) p.onLang(v); else this.setState({ lang: v }); };
+    const read = p.read ?? s.read;
+    const setRead = (v) => { if (p.onRead) p.onRead(v); else this.setState({ read: v }); };
+    const all = p.quiet ? [] : [
+      { id: 'd3', name: 'Vitamine D3', out: '29 décembre 2026', agoFr: 'il y a 2 j', agoEn: '2 days ago' },
+      { id: 'omega', name: 'Oméga-3', out: '21 décembre 2026', agoFr: 'il y a 10 j', agoEn: '10 days ago' },
+      { id: 'creatine', name: 'Créatine monohydrate', out: '9 novembre 2026', old: true, agoFr: '2 nov.', agoEn: 'Nov 2' },
+    ];
+    const notifs = all.filter((n) => read[n.id] !== 'gone').map((n) => {
+      const isNew = !n.old && !read[n.id];
+      return {
+        ...n, isNew, className: isNew ? 'notif new' : 'notif',
+        // In French, the exact text of the API (src/domain/model/notification.py). In English, the site writes its own.
+        titleFr: `${n.name}\u00a0: pense à en racheter`, titleEn: `${n.name}: time to buy more`,
+        textFr: `D'après tes achats et ta dose, la rupture de stock est estimée au ${n.out}.`, textEn: 'See what you have left and when it runs out.',
+        copied: s.copied === n.id, notCopied: s.copied !== n.id, copy: () => this.setState({ copied: n.id }),
+        read: () => setRead({ ...read, [n.id]: true }), drop: () => setRead({ ...read, [n.id]: 'gone' }),
+        show: () => { setRead({ ...read, [n.id]: true }); go(`stock:${n.id}`)(); },
+      };
+    });
+    const unread = notifs.filter((n) => n.isNew).length;
+    return {
+      wrapClass: p.nested ? 'nested' : 'app' + (theme === 'dark' ? ' dark' : ''),
+      ownLang: p.nested ? undefined : lang,
+      guest, member: !guest, photo: p.quiet ? '' : '@@avatar-camille@@', noPhoto: !!p.quiet,
+      menuOpen: !guest && open === 'menu',
+      notifsOpen: !guest && open === 'notifications',
+      anyOpen: !guest && open !== 'none',
+      closeAll: () => this.setState({ open: 'none' }),
+      toggleMenu: () => this.setState({ open: open === 'menu' ? 'none' : 'menu' }),
+      toggleNotifs: () => this.setState({ open: open === 'notifications' ? 'none' : 'notifications' }),
+      notifs, unread, noNotifs: notifs.length === 0, remindersOff: !!p.quiet, remindersOn: !p.quiet,
+      readAll: () => setRead(Object.fromEntries(all.map((n) => [n.id, read[n.id] ?? true]))),
+      goHome: go('home'), goMine: go('mine'), goSettings: go('settings'), goAdd: go('add'), goAddMeal: go('add-meal'), goAddDay: go('add-day'),
+      goOut: go('login'), goLogin: go('login'), goRegister: go('register'),
+      setFr: () => setLang('fr'), setEn: () => setLang('en'), swapLang: () => setLang(fr ? 'en' : 'fr'),
+      frClass: fr ? 'on' : '', enClass: fr ? '' : 'on', langCode: fr ? 'FR' : 'EN',
+      isLight: theme !== 'dark', isDark: theme === 'dark',
+      swapTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark'),
+      a: fr
+        ? { close: 'Fermer', menu: 'Ouvrir le menu du profil', bell: `Notifications, ${unread} non lues`, home: 'Accueil', theme: theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre', lang: 'Changer de langue', read: 'Marquer comme lue', drop: 'Supprimer', copy: 'Copier le code' }
+        : { close: 'Close', menu: 'Open the profile menu', bell: `Notifications, ${unread} unread`, home: 'Home', theme: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', lang: 'Change language', read: 'Mark as read', drop: 'Delete', copy: 'Copy the code' },
+    };
+  }
+}

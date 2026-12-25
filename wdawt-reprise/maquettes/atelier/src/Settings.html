@@ -1,0 +1,99 @@
+{"title": "Modifier mon profil", "size": [1440, 1560], "props": {"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "lang": {"editor": "enum", "options": ["fr", "en"], "default": "fr"}, "shell": {"editor": null}, "go": {"editor": null}, "onTheme": {"editor": null}, "onLang": {"editor": null}, "read": {"editor": null}, "onRead": {"editor": null}}}
+---
+<div class="{{ rootClass }}" data-lang="{{ lang }}">
+<div class="scroll">
+  <dc-import name="Navbar" nested="{{ true }}" theme="{{ theme }}" lang="{{ lang }}" go="{{ go }}" on-theme="{{ setTheme }}" on-lang="{{ setLang }}" read="{{ read }}" on-read="{{ onRead }}" hint-size="100%,68px"></dc-import>
+  <main class="wrap settings">
+    <div class="page-head"><h1>[[t:Modifier mon profil|Edit my profile]]</h1><button class="btn btn-outline" onClick="{{ goMine }}">[[t:Voir mon profil|View my profile]]</button></div>
+    <section class="set">
+      <div><h3>Photos</h3><p class="muted">[[t:JPEG, PNG ou WebP, 5 Mo maximum.|JPEG, PNG or WebP, 5 MB at most.]]</p></div>
+      <div class="panel">
+        <div class="photo-line">
+          <img class="avatar" src="@@avatar-camille@@" alt="">
+          <b class="grow">[[t:Photo de profil|Profile picture]]</b>
+          <div class="buy"><button class="btn btn-outline">[[i:camera]][[t:Changer|Change]]</button><button class="btn btn-ghost">[[t:Retirer|Remove]]</button></div>
+        </div>
+        <div class="photo-cover"><img class="cover" src="@@couverture-collines@@" alt=""></div>
+        <div class="photo-line">
+          <b class="grow">[[t:Image de couverture|Cover image]]</b>
+          <div class="buy"><button class="btn btn-outline">[[i:camera]][[t:Changer|Change]]</button><button class="btn btn-ghost">[[t:Retirer|Remove]]</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3>[[t:Identité|Identity]]</h3><p class="muted">[[t:Seul ton nom d'utilisateur est public.|Only your username is public.]]</p></div>
+      <div class="panel">
+        <div class="field"><label class="label" for="s-name">[[t:Nom d'utilisateur|Username]]</label><input class="input" id="s-name" maxlength="30" value="{{ username }}" onChange="{{ setUsername }}"><span class="hint">[[t:De 3 à 30 caractères.|3 to 30 characters.]]</span></div>
+        <div class="field"><label class="label" for="s-mail">E-mail</label><input class="input" id="s-mail" readonly value="camille@example.com"><span class="hint">[[t:Sert à te connecter. Il ne peut pas être changé.|Used to log in. It can't be changed.]]</span></div>
+        <button class="btn btn-primary save" onClick="{{ save }}">[[t:Enregistrer|Save]]</button>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3>[[t:Mot de passe|Password]]</h3><p class="muted">[[t:Le changer déconnecte tes autres appareils.|Changing it logs out your other devices.]]</p></div>
+      <div class="panel">
+        <div class="two">
+          <div class="field"><label class="label" for="s-old">[[t:Mot de passe actuel|Current password]]</label><input class="input" id="s-old" type="password" autocomplete="off"></div>
+          <div class="field"><label class="label" for="s-new">[[t:Nouveau mot de passe|New password]]</label><input class="input" id="s-new" type="password" autocomplete="off"><span class="hint">[[t:Au moins 8 caractères.|At least 8 characters.]]</span></div>
+        </div>
+        <button class="btn btn-outline save" onClick="{{ save }}">[[t:Changer le mot de passe|Change password]]</button>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3>[[t:Préférences|Preferences]]</h3></div>
+      <div class="panel">
+        <div class="row"><div><b>[[t:Rappels de stock|Stock reminders]]</b><p class="muted">[[t:Une notification une semaine avant la fin d'un complément.|A notification one week before a supplement runs out.]]</p></div><button class="{{ switchClass }}" role="switch" aria-checked="{{ reminders }}" aria-label="{{ a.reminders }}" onClick="{{ flip }}"></button></div>
+        <div class="row wraps"><b>[[t:Langue|Language]]</b><div class="segmented" role="group" aria-label="{{ a.lang }}"><button class="{{ frClass }}" onClick="{{ setFr }}">Français</button><button class="{{ enClass }}" onClick="{{ setEn }}">English</button></div></div>
+        <div class="row wraps"><b>[[t:Thème|Theme]]</b><div class="segmented" role="group" aria-label="{{ a.theme }}"><button class="{{ lightClass }}" onClick="{{ setLight }}">[[i:sun]][[t:Clair|Light]]</button><button class="{{ darkClass }}" onClick="{{ setDark }}">[[i:moon]][[t:Sombre|Dark]]</button><button>[[i:monitor]][[t:Système|System]]</button></div></div>
+      </div>
+    </section>
+    <section class="set">
+      <div><h3>[[t:Supprimer mon compte|Delete my account]]</h3></div>
+      <div class="panel">
+        <div class="row wraps"><p class="muted" style="flex: 1; min-width: 220px">[[t:Ton profil, tes compléments, tes repas, tes journées et tes images seront effacés. C'est définitif.|Your profile, supplements, meals, days and pictures will be erased. This can't be undone.]]</p><button class="btn btn-danger" onClick="{{ ask }}">[[i:trash]][[t:Supprimer mon compte|Delete my account]]</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+  <div class="overlay">
+    <div class="dialog" role="alertdialog" style="max-width: 460px">
+      <div class="dialog-head"><h2>[[t:Supprimer ton compte ?|Delete your account?]]</h2></div>
+      <div class="dialog-body"><p class="muted">[[t:Tout ce que tu as ajouté sera effacé, images comprises. C'est définitif.|Everything you added will be erased, pictures included. This can't be undone.]]</p></div>
+      <div class="dialog-foot"><button class="btn btn-outline" onClick="{{ cancel }}">[[t:Annuler|Cancel]]</button><button class="btn btn-destroy" onClick="{{ erase }}">[[i:trash]][[t:Supprimer|Delete]]</button></div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">[[i:check]][[t:Modifications enregistrées|Changes saved]]</div></sc-if>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, lang: null, reminders: true, username: 'Camille' };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  renderVals() {
+    const p = this.props, s = this.state;
+    const theme = s.theme ?? p.theme ?? 'light';
+    const lang = s.lang ?? p.lang ?? 'fr';
+    const fr = lang === 'fr';
+    const go = (where, who) => { if (p.go) p.go(where, who); };
+    const setTheme = (v) => (p.onTheme ? p.onTheme(v) : this.setState({ theme: v }));
+    const setLang = (v) => (p.onLang ? p.onLang(v) : this.setState({ lang: v }));
+    return {
+      theme, lang, go, setTheme, setLang, goMine: () => go('mine'), read: p.read, onRead: p.onRead,
+      asking: s.asking || p.open === 'delete', ask: () => this.setState({ asking: true, toast: false }), cancel: () => this.setState({ asking: false }), erase: () => { this.setState({ asking: false }); go('login'); },
+      toast: s.toast, save: () => {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.setState({ toast: false }), 4000);
+        this.setState({ toast: true });
+      },
+      rootClass: ['app', theme === 'dark' && 'dark', p.shell && 'shell'].filter(Boolean).join(' '),
+      username: s.username, setUsername: (e) => this.setState({ username: e.target.value }),
+      reminders: s.reminders, switchClass: s.reminders ? 'switch on' : 'switch', flip: () => this.setState({ reminders: !s.reminders }),
+      frClass: fr ? 'on' : '', enClass: fr ? '' : 'on', setFr: () => setLang('fr'), setEn: () => setLang('en'),
+      lightClass: theme === 'dark' ? '' : 'on', darkClass: theme === 'dark' ? 'on' : '', setLight: () => setTheme('light'), setDark: () => setTheme('dark'),
+      a: fr ? { reminders: 'Rappels de stock', lang: 'Langue', theme: 'Thème' } : { reminders: 'Stock reminders', lang: 'Language', theme: 'Theme' },
+    };
+  }
+}

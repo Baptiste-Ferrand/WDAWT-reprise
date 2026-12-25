@@ -1,0 +1,147 @@
+{"title": "Fiche d'un complément", "size": [1440, 860], "props": {"tab": {"editor": "enum", "options": ["details", "stock"], "default": "details"}, "item": {"editor": null}, "mine": {"editor": null}, "admin": {"editor": null}, "lang": {"editor": null}, "nested": {"editor": null}, "reminders": {"editor": null}, "onClose": {"editor": null}, "onEdit": {"editor": null}, "onDelete": {"editor": null}, "onRecord": {"editor": null}, "onForget": {"editor": null}}}
+---
+<div class="{{ wrapClass }}" data-lang="{{ ownLang }}">
+<div class="overlay">
+  <button class="scrim" aria-label="{{ a.close }}" onClick="{{ onClose }}"></button>
+  <div class="dialog on-img" role="dialog" aria-modal="true" aria-label="{{ v.name }}" style="max-width: 880px">
+    <button class="icon-btn dialog-close" aria-label="{{ a.close }}" onClick="{{ onClose }}">[[i:x]]</button>
+    <div class="{{ viewClass }}">
+      <div class="sheet-side">
+        <div class="sheet-img">
+          <sc-if value="{{ v.img }}" hint-placeholder-val="{{ true }}"><img src="{{ v.img }}" alt=""></sc-if>
+          <sc-if value="{{ v.noImg }}" hint-placeholder-val="{{ false }}">[[i:sachet]]</sc-if>
+        </div>
+        <div class="sheet-dose">
+          <span class="rack big" aria-hidden="true">
+            <sc-for list="{{ v.week }}" as="d" hint-placeholder-count="7"><span class="{{ d.className }}"><sc-for list="{{ d.parts }}" as="q" hint-placeholder-count="1"><i></i></sc-for></span></sc-for>
+          </span>
+          <div><b><span lang="fr">{{ v.amountFr }}</span><span lang="en">{{ v.amountEn }}</span></b><span class="muted"><span lang="fr">{{ v.fullFr }}</span><span lang="en">{{ v.fullEn }}</span></span></div>
+        </div>
+      </div>
+      <div class="sheet-main">
+        <div class="sheet-title">
+          <h2>{{ v.name }}</h2>
+          <sc-if value="{{ v.strength }}" hint-placeholder-val="{{ true }}"><p class="muted">{{ v.strength }}</p></sc-if>
+        </div>
+        <sc-if value="{{ mine }}" hint-placeholder-val="{{ false }}">
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="{{ onDetails }}" class="{{ detailsClass }}" onClick="{{ pickDetails }}">[[t:Fiche|Details]]</button>
+            <button role="tab" aria-selected="{{ onStock }}" class="{{ stockClass }}" onClick="{{ pickStock }}">[[t:Stock et achats|Stock and purchases]]</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onDetails }}" hint-placeholder-val="{{ true }}">
+          <dl class="facts">
+            <sc-if value="{{ v.timing }}" hint-placeholder-val="{{ true }}"><dt>[[t:Moment|When]]</dt><dd>{{ v.timing }}</dd></sc-if>
+            <sc-if value="{{ v.nutText }}" hint-placeholder-val="{{ false }}"><dt>[[t:Valeurs|Nutrition]]</dt><dd>{{ v.nutText }}</dd></sc-if>
+            <sc-if value="{{ v.used }}" hint-placeholder-val="{{ true }}"><dt>[[t:Repas|Meals]]</dt><dd>{{ v.used }}</dd></sc-if>
+            <sc-if value="{{ v.description }}" hint-placeholder-val="{{ true }}"><dt>Description</dt><dd>{{ v.description }}</dd></sc-if>
+          </dl>
+          <sc-if value="{{ v.shop }}" hint-placeholder-val="{{ true }}">
+            <div class="buy">
+              <button class="btn btn-primary"><span>[[t:Acheter sur&nbsp;|Buy at&nbsp;]]{{ v.shop }}</span>[[i:external]]</button>
+              <sc-if value="{{ v.code }}" hint-placeholder-val="{{ true }}">
+                <button class="code" aria-label="{{ a.copy }}" onClick="{{ copy }}">Code <b>{{ v.code }}</b>
+                  <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}">[[i:check]]</sc-if>
+                  <sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}">[[i:copy]]</sc-if>
+                </button>
+              </sc-if>
+            </div>
+          </sc-if>
+        </sc-if>
+        <sc-if value="{{ onStock }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ known }}" hint-placeholder-val="{{ true }}">
+            <div class="left-now">
+              <div class="tile"><span class="muted">[[t:Il te reste|You have left]]</span><strong><span lang="fr">{{ v.stockFr }}</span><span lang="en">{{ v.stockEn }}</span></strong><span class="muted">[[t:estimation du jour|estimated today]]</span></div>
+              <div class="{{ tileClass }}"><span class="muted">[[t:Rupture prévue|Runs out on]]</span><strong><span lang="fr">{{ v.outFr }}</span><span lang="en">{{ v.outEn }}</span></strong><span class="muted"><span lang="fr">{{ inFr }}</span><span lang="en">{{ inEn }}</span></span></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ unknown }}" hint-placeholder-val="{{ false }}">
+            <p class="muted">[[t:Note ton premier achat pour connaître ton stock et la date de rupture.|Add your first purchase to see your stock and when it runs out.]]</p>
+          </sc-if>
+          <div class="buy-form">
+            <div class="field"><label class="label" for="bought-on">[[t:Date d'achat|Purchase date]]</label><span class="input-wrap"><input class="input" id="bought-on" value="{{ when }}" onChange="{{ setWhen }}"><span class="suffix">[[i:calendar]]</span></span></div>
+            <div class="field"><label class="label" for="bought-n">[[t:Quantité|Quantity]]</label><span class="input-wrap"><input class="input" id="bought-n" inputmode="decimal" value="{{ quantity }}" style="padding-right: 96px" onChange="{{ setQuantity }}"><span class="suffix"><span lang="fr">{{ v.unitFr }}</span><span lang="en">{{ v.unitEn }}</span></span></span></div>
+            <button class="btn btn-primary" onClick="{{ record }}">[[t:Ajouter|Add]]</button>
+          </div>
+          <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p class="error">[[i:alert]]{{ error }}</p></sc-if>
+          <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+            <table class="table">
+              <thead><tr><th scope="col" style="width: 48%">[[t:Achat du|Bought on]]</th><th scope="col" style="width: 38%">[[t:Quantité|Quantity]]</th><th scope="col" style="width: 14%"><br></th></tr></thead>
+              <tbody>
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+                  <tr><th scope="row"><span lang="fr">{{ r.dayFr }}</span><span lang="en">{{ r.dayEn }}</span></th><td><span lang="fr">{{ r.nFr }}</span><span lang="en">{{ r.nEn }}</span></td><td class="act"><button class="icon-btn" aria-label="{{ a.remove }}" onClick="{{ r.drop }}">[[i:trash]]</button></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </sc-if>
+          <sc-if value="{{ remindersOn }}" hint-placeholder-val="{{ true }}"><p class="notice">[[i:bell]][[t:Rappel activé, une semaine avant la rupture.|Reminder on, one week before it runs out.]]</p></sc-if>
+          <sc-if value="{{ remindersOff }}" hint-placeholder-val="{{ false }}"><p class="notice">[[i:bell]][[t:Les rappels sont désactivés.|Reminders are off.]]<button class="link-btn">[[t:Activer les rappels|Turn on reminders]]</button></p></sc-if>
+        </sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ footer }}" hint-placeholder-val="{{ false }}">
+      <div class="dialog-foot">
+        <button class="btn btn-danger left" onClick="{{ onDelete }}">[[i:trash]][[t:Supprimer|Delete]]</button>
+        <sc-if value="{{ mine }}" hint-placeholder-val="{{ true }}"><button class="btn btn-outline" onClick="{{ onEdit }}">[[i:pencil]][[t:Modifier|Edit]]</button></sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</div>
+---
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: null, copied: false, quantity: null, when: null, error: '' };
+  }
+  sample() {
+    const full = Array.from({ length: 7 }, () => ({ className: 'cap', parts: [0] }));
+    return {
+      name: 'Magnésium bisglycinate', strength: '100 mg de magnésium par gélule', img: '@@produit-magnesium@@', week: full, level: 'ok', left: 25,
+      amountFr: '2 gélules', amountEn: '2 capsules', fullFr: '1 fois par jour, tous les jours', fullEn: 'once a day, every day', timing: 'Au coucher', used: 'Avant de dormir',
+      description: 'Bisglycinate, plus doux pour le ventre que l\'oxyde. Je le prends depuis novembre.', shop: 'boutique.example', code: 'CAMILLE10',
+      stock: 50, lastCount: 60, stockFr: '50 gélules', stockEn: '50 capsules', outFr: '18 janvier 2027', outEn: 'January 18, 2027', unitFr: 'gélules', unitEn: 'capsules',
+      bought: [{ dayFr: '3 décembre 2026', dayEn: 'December 3, 2026', nFr: '60 gélules', nEn: '60 capsules' }, { dayFr: '4 novembre 2026', dayEn: 'November 4, 2026', nFr: '90 gélules', nEn: '90 capsules' }],
+    };
+  }
+  renderVals() {
+    const p = this.props, s = this.state;
+    const alone = !p.nested;
+    const v = p.item ?? this.sample();
+    const mine = alone || p.mine === true;
+    const lang = p.lang ?? 'fr', fr = lang === 'fr';
+    const tab = mine ? s.tab ?? p.tab ?? 'details' : 'details';
+    const d = Math.abs(v.left ?? 0);
+    const quantity = s.quantity ?? String(v.lastCount ?? '');
+    const rows = (v.bought ?? []).map((r, k) => ({ ...r, drop: () => p.onForget && p.onForget(k) }));
+    const when = s.when ?? (fr ? '24/12/2026' : '12/24/2026');
+    const record = () => {
+      const [a, b, year] = when.split('/').map(Number);
+      const [dd, mm] = fr ? [a, b] : [b, a];
+      const iso = `${year}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      const count = Number(String(quantity).replace(',', '.'));
+      if (Number.isNaN(Date.parse(iso)) || !(count > 0)) return this.setState({ error: fr ? 'Vérifie la date et la quantité.' : 'Check the date and the quantity.' });
+      if (iso > '2026-12-24') return this.setState({ error: fr ? 'La date d\'achat ne peut pas être dans le futur.' : 'The purchase date can\'t be in the future.' });
+      if (p.onRecord) p.onRecord(iso, count);
+      this.setState({ error: '', when: null, quantity: null });
+    };
+    const known = v.stock != null;
+    return {
+      wrapClass: alone ? 'app' : 'nested', ownLang: alone ? lang : undefined,
+      v, mine, footer: mine || p.admin === true, remindersOff: p.reminders === false, remindersOn: p.reminders !== false,
+      onClose: p.onClose, onEdit: p.onEdit, onDelete: p.onDelete,
+      onDetails: tab === 'details', onStock: tab === 'stock',
+      detailsClass: tab === 'details' ? 'on' : '', stockClass: tab === 'stock' ? 'on' : '',
+      pickDetails: () => this.setState({ tab: 'details' }), pickStock: () => this.setState({ tab: 'stock' }),
+      copied: s.copied, notCopied: !s.copied, copy: () => this.setState({ copied: true }),
+      known, unknown: !known,
+      tileClass: `tile ${v.level}`, viewClass: tab === 'stock' ? 'sheet-view stock-view' : 'sheet-view',
+      inFr: v.level === 'out' ? `épuisé depuis ${d} jour${d > 1 ? 's' : ''}` : `dans ${d} jour${d > 1 ? 's' : ''}`,
+      inEn: v.level === 'out' ? `out for ${d} day${d > 1 ? 's' : ''}` : `in ${d} day${d > 1 ? 's' : ''}`,
+      when, error: s.error, setWhen: (e) => this.setState({ when: e.target.value }),
+      quantity, setQuantity: (e) => this.setState({ quantity: e.target.value }),
+      record, rows, hasRows: rows.length > 0,
+      a: fr ? { close: 'Fermer', copy: 'Copier le code', remove: 'Supprimer cet achat' } : { close: 'Close', copy: 'Copy the code', remove: 'Delete this purchase' },
+    };
+  }
+}
